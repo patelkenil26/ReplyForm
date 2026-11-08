@@ -3,15 +3,11 @@
 import {
   IconCheck,
   IconX,
-  IconSparkles,
-  IconAlertTriangle,
-  IconBolt,
   IconMoodSmile,
   IconMoodSad,
   IconArrowRight,
   IconCornerDownLeft,
 } from "@tabler/icons-react";
-import { Badge } from "~/components/ui/badge";
 
 export function ComparisonSection() {
   const comparisonRows = [
@@ -55,20 +51,9 @@ export function ComparisonSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <Badge
-            variant="outline"
-            className="text-xs px-3.5 py-1 border-lime-600/30 dark:border-[#CCFF00]/30 bg-gradient-to-r from-lime-500/10 via-emerald-500/10 to-lime-500/5 dark:from-[#CCFF00]/15 dark:via-[#CCFF00]/10 dark:to-[#CCFF00]/5 text-lime-800 dark:text-[#CCFF00] gap-1.5 mb-4 shadow-xs"
-          >
-            <IconSparkles className="size-3.5" />
-            <span>Visual Benchmark</span>
-          </Badge>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            <span className="bg-gradient-to-b from-foreground via-foreground/95 to-foreground/75 bg-clip-text text-transparent">
-              Why modern teams abandon{" "}
-            </span>
-            <span className="bg-gradient-to-r from-rose-500 via-amber-500 to-rose-600 dark:from-rose-400 dark:via-amber-300 dark:to-rose-400 bg-clip-text text-transparent">
-              static web forms.
-            </span>
+            <span className="text-foreground">Why modern teams abandon </span>
+            <span className="text-foreground">static web forms.</span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
             Legacy forms create cognitive friction and respondent fatigue. ChaiForm turns forms into
@@ -137,7 +122,6 @@ export function ComparisonSection() {
           {/* Card B: The ChaiForm Conversational Flow */}
           <div className="rounded-2xl border-2 border-lime-600/40 dark:border-[#CCFF00]/50 bg-gradient-to-b from-primary/[0.08] via-card to-card p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-2xl shadow-primary/10">
             {/* Top Chamfered Light Sheen */}
-            <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-lime-600/80 dark:via-[#CCFF00]/90 to-transparent" />
 
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-border/60">
@@ -190,9 +174,7 @@ export function ComparisonSection() {
             {/* Upside Stats */}
             <div className="mt-8 pt-4 border-t border-border/60 grid grid-cols-2 gap-4">
               <div>
-                <div className="text-2xl font-extrabold bg-gradient-to-r from-lime-600 via-emerald-600 to-lime-700 dark:from-[#CCFF00] dark:via-[#E2FF66] dark:to-[#A3E635] bg-clip-text text-transparent font-mono">
-                  89.4%
-                </div>
+                <div className="text-2xl font-extrabold font-mono text-foreground">89.4%</div>
                 <div className="text-xs text-muted-foreground mt-0.5">Verified Completion Rate</div>
               </div>
               <div>

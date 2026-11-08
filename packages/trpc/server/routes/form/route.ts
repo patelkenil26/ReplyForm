@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { authenticatedProcedure, publicProcedure, router } from "../../trpc";
+import { authenticatedProcedure, optionalAuthProcedure, publicProcedure, router } from "../../trpc";
 import { generatePath } from "../../utils/path-generator";
 import { formService } from "../../services";
 import {
@@ -43,6 +43,7 @@ export const formProcedures = {
       const {
         title,
         description,
+        category,
         visibility,
         isPublished,
         closesAt,
@@ -53,6 +54,7 @@ export const formProcedures = {
       const { id } = await formService.createForm({
         title,
         description,
+        category,
         createdBy: ctx.user.id,
         visibility,
         isPublished,
@@ -79,19 +81,23 @@ export const formProcedures = {
       return await formService.listFormsByUserId({ userId: ctx.user.id });
     }),
 
-  getForm: authenticatedProcedure
+  // Public: respondents (not logged in) load a form through this endpoint. If the caller
+  // happens to be the owner, drafts and password-protected forms are fully visible to them.
+  getForm: optionalAuthProcedure
     .meta({
       openapi: {
         method: "GET",
         path: getPath("/getForm"),
         tags: TAGS,
-        protect: true,
       },
     })
     .input(getFormInputModel)
     .output(getFormOutputModel)
-    .query(async ({ input }) => {
-      return await formService.getFormById({ formId: input.formId, password: input.password });
+    .query(async ({ input, ctx }) => {
+      return await formService.getFormById(
+        { formId: input.formId, password: input.password },
+        ctx.user?.id,
+      );
     }),
 
   updateFormVisibility: authenticatedProcedure

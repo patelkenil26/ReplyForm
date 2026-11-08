@@ -90,9 +90,9 @@ export default function FormsPage() {
   const MAX_FORMS_LIMIT = 14;
 
   const handleOpenCreateModal = () => {
-    if ((forms?.length ?? 0) >= MAX_FORMS_LIMIT) {
+    if (activeForms.length >= MAX_FORMS_LIMIT) {
       toast.error(
-        `Workspace form limit reached (${MAX_FORMS_LIMIT}/${MAX_FORMS_LIMIT}). Please delete an older form to create a new one.`,
+        `Workspace form limit reached (${MAX_FORMS_LIMIT}/${MAX_FORMS_LIMIT}). Please archive an older form to create a new one.`,
       );
       return;
     }

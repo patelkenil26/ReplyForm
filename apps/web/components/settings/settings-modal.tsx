@@ -6,7 +6,6 @@ import { useTheme } from "next-themes";
 import {
   IconSettings,
   IconUser,
-  IconCreditCard,
   IconPalette,
   IconKeyboard,
   IconSparkles,
@@ -18,7 +17,6 @@ import {
   IconBolt,
   IconArrowUpRight,
   IconCopy,
-  IconForms,
   IconLayoutList,
   IconLock,
 } from "@tabler/icons-react";
@@ -443,7 +441,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                 </div>
 
                 {/* Pro Tier Card (Coming Soon) */}
-                <div className="rounded-xl border border-border/80 bg-gradient-to-br from-card via-muted/20 to-card p-4 space-y-3">
+                <div className="rounded-xl border border-border/80 p-4 space-y-3 bg-card">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div className="flex size-7 items-center justify-center rounded-lg bg-lime-500/10 text-lime-600 dark:text-[#CCFF00] border border-lime-500/20">

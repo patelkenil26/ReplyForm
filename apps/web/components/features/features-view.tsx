@@ -5,18 +5,10 @@ import {
   IconSparkles,
   IconCheck,
   IconArrowRight,
-  IconForms,
-  IconQrcode,
   IconLock,
-  IconChartBar,
   IconFileSpreadsheet,
-  IconKeyboard,
-  IconTerminal2,
-  IconStarFilled,
   IconShieldCheck,
-  IconBolt,
   IconClock,
-  IconDeviceLaptop,
   IconStar,
   IconCircleDot,
   IconCheckbox,
@@ -132,9 +124,7 @@ export function FeaturesView() {
   return (
     <div className="py-12 sm:py-16 md:py-20 relative bg-background text-foreground">
       {/* Background Glow */}
-      <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
-        <div className="h-[460px] w-[800px] rounded-full bg-lime-500/[0.08] dark:bg-[#CCFF00]/[0.06] blur-[160px]" />
-      </div>
+      <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center"></div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Hero */}

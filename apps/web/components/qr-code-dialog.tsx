@@ -9,7 +9,6 @@ import {
   CheckIcon,
   PrinterIcon,
   FileCodeIcon,
-  ExternalLinkIcon,
   PaletteIcon,
   CodeIcon,
   Share2Icon,

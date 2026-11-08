@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LandingNavbar } from "~/components/landing/navbar";
 import { LandingFooter } from "~/components/landing/footer";
 import { Badge } from "~/components/ui/badge";

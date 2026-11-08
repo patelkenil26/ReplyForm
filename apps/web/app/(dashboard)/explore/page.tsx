@@ -94,7 +94,7 @@ export default function DashboardExplorePage() {
   const router = useRouter();
   const { user } = useUser();
   const { forms } = useListForms();
-  const { useTemplateAsync } = useUseTemplate();
+  const { applyTemplateAsync } = useUseTemplate();
 
   const [selectedFolder, setSelectedFolder] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -107,7 +107,10 @@ export default function DashboardExplorePage() {
 
   // Fetch all public templates once with 5m cache
   const { publicForms: allPublicForms, isLoading: isAllLoading } = useListPublicForms();
-  const allForms = (allPublicForms as PublicTemplateItem[] | undefined) ?? [];
+  const allForms = useMemo(
+    () => (allPublicForms as PublicTemplateItem[] | undefined) ?? [],
+    [allPublicForms],
+  );
 
   // Count items per category
   const folderCounts = useMemo(() => {
@@ -163,16 +166,16 @@ export default function DashboardExplorePage() {
     }
 
     const MAX_FORMS_LIMIT = 14;
-    if ((forms?.length ?? 0) >= MAX_FORMS_LIMIT) {
+    if ((forms?.filter((f) => !f.isArchived).length ?? 0) >= MAX_FORMS_LIMIT) {
       toast.error(
-        `Workspace form limit reached (${MAX_FORMS_LIMIT}/${MAX_FORMS_LIMIT}). Please delete an older form to clone or use a new template.`,
+        `Workspace form limit reached (${MAX_FORMS_LIMIT}/${MAX_FORMS_LIMIT}). Please archive an older form to clone or use a new template.`,
       );
       return;
     }
 
     setCloningId(templateId);
     try {
-      const res = await useTemplateAsync({ formId: templateId });
+      const res = await applyTemplateAsync({ formId: templateId });
       toast.success("Template cloned to your forms!");
       setPreviewOpen(false);
       router.push(`/forms/${res.id}`);

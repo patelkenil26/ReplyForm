@@ -2,12 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import {
-  IconAlertTriangle,
-  IconRefresh,
-  IconHome,
-  IconLayoutDashboard,
-} from "@tabler/icons-react";
+import { IconAlertTriangle, IconRefresh, IconHome, IconLayoutDashboard } from "@tabler/icons-react";
 import { Button } from "~/components/ui/button";
 import { Badge } from "~/components/ui/badge";
 import { getSafeErrorMessage } from "~/lib/error";
@@ -27,9 +22,7 @@ export default function GlobalError({
 
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center p-6 text-center overflow-hidden bg-background">
-      <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
-        <div className="h-[360px] w-[560px] rounded-full bg-gradient-to-tr from-destructive/10 via-amber-500/10 to-transparent blur-[120px]" />
-      </div>
+      <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center"></div>
 
       <div className="flex max-w-md flex-col items-center gap-6">
         <div className="flex aspect-square size-12 items-center justify-center rounded-2xl bg-destructive/10 text-destructive border border-destructive/20 shadow-md">
@@ -50,7 +43,7 @@ export default function GlobalError({
           <p className="text-sm text-muted-foreground leading-relaxed">
             {getSafeErrorMessage(
               error,
-              "We encountered an issue while loading this page. You can try refreshing or returning to safety."
+              "We encountered an issue while loading this page. You can try refreshing or returning to safety.",
             )}
           </p>
         </div>
@@ -73,7 +66,10 @@ export default function GlobalError({
         </div>
 
         <div className="flex items-center gap-4 text-xs text-muted-foreground pt-4 border-t border-border/40 w-full justify-center">
-          <Link href="/" className="inline-flex items-center gap-1 hover:text-foreground transition-colors">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+          >
             <IconHome className="size-3.5" />
             <span>Return to ChaiForm Home</span>
           </Link>

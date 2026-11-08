@@ -11,8 +11,6 @@ import {
   IconClock,
   IconClipboardCheck,
   IconDownload,
-  IconHelpCircle,
-  IconSend,
   IconFingerprint,
 } from "@tabler/icons-react";
 import { toast } from "sonner";

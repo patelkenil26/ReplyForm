@@ -1,13 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  IconSparkles,
-  IconArrowUpRight,
-  IconShieldCheck,
-  IconCpu,
-  IconInfoCircle,
-} from "@tabler/icons-react";
+import { IconSparkles, IconArrowUpRight, IconCpu } from "@tabler/icons-react";
 import { Card } from "~/components/ui/card";
 import { Button } from "~/components/ui/button";
 import { Progress } from "~/components/ui/progress";

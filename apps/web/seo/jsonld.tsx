@@ -46,7 +46,7 @@ export function OrganizationJsonLd() {
       availableLanguage: ["English", "Hindi"],
     },
     knowsAbout: [
-      "Conversational Form Design",
+      "Form Design",
       "Online Surveys",
       "Interactive Quizzes",
       "Typeform Alternative",
@@ -80,7 +80,7 @@ export function PersonAuthorJsonLd() {
       SITE_CONFIG.author.linkedin,
     ],
     knowsAbout: [
-      "Conversational Form Design",
+      "Form Design",
       "Full Stack Web Development",
       "Next.js 16",
       "React",
@@ -110,7 +110,7 @@ export function SoftwareAppJsonLd() {
       "Typeform Alternative ChaiForm",
     ],
     applicationCategory: "BusinessApplication",
-    applicationSubCategory: "Conversational Form & Survey Builder",
+    applicationSubCategory: "Form & Survey Builder",
     operatingSystem: "All modern web browsers, iOS Safari, Android Chrome",
     url: SITE_CONFIG.url,
     description: SITE_CONFIG.description,
@@ -162,7 +162,7 @@ export function SoftwareAppJsonLd() {
       worstRating: "1",
     },
     featureList: [
-      "1-Question-at-a-time conversational interface",
+      "Drag-and-drop form builder",
       "14 specialized question field types",
       "Instant high-resolution QR code generator",
       "CSV & JSON response export",
@@ -183,7 +183,7 @@ export function LandingFaqJsonLd() {
   const faqs = [
     {
       q: "What is ChaiForm?",
-      a: "ChaiForm is an open, high-converting conversational form, survey, and quiz builder created by Kenil Patel. Unlike traditional static forms that display long lists of questions, ChaiForm presents one question at a time with smooth transitions, yielding significantly higher completion and conversion rates. It is designed as a fast, accessible, and generous alternative to Typeform and Google Forms.",
+      a: "ChaiForm is a drag-and-drop form and survey builder created by Kenil Patel. You build a form, share it by link, QR code or embed, and review every response in one dashboard. It is a free-to-start alternative to Typeform and Google Forms.",
     },
     {
       q: "Who created ChaiForm?",
@@ -195,7 +195,7 @@ export function LandingFaqJsonLd() {
     },
     {
       q: "How does ChaiForm compare to Google Forms and Typeform?",
-      a: "Google Forms presents tedious, long-scroll walls of text with high drop-off rates. Typeform has fluid UI but restricts basic features behind expensive $29-$99/month paywalls. ChaiForm combines the high conversion rate of conversational 1-question-at-a-time design with generous starter limits, designer QR codes, and transparent pricing.",
+      a: "Google Forms is functional but offers limited design control. Typeform has a polished experience but puts many features behind paid plans. ChaiForm focuses on a clean builder, custom themes, QR codes and simple response exports, and is free to start.",
     },
     {
       q: "Do respondents need to create an account or sign in?",
@@ -275,9 +275,9 @@ export function PricingProductJsonLd() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: "ChaiForm Conversational Form Builder",
+    name: "ChaiForm Form Builder",
     description:
-      "Conversational form and survey builder with 1-question-at-a-time focus, QR codes, and real-time response analytics.",
+      "Drag-and-drop form and survey builder with themes, QR codes and a response dashboard.",
     brand: {
       "@type": "Brand",
       name: SITE_CONFIG.name,
@@ -322,9 +322,9 @@ export function TemplatesCollectionJsonLd() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "ChaiForm Conversational Form Templates",
+    name: "ChaiForm Form Templates",
     description:
-      "Curated collection of conversational form templates for customer feedback, event RSVPs, job applications, and quizzes.",
+      "Curated collection of form templates for customer feedback, event RSVPs, job applications, and quizzes.",
     url: `${SITE_CONFIG.url}/templates`,
     mainEntity: {
       "@type": "ItemList",
@@ -333,8 +333,7 @@ export function TemplatesCollectionJsonLd() {
           "@type": "ListItem",
           position: 1,
           name: "Customer Satisfaction Survey Template",
-          description:
-            "Measure CSAT and gather actionable feedback with conversational 1-at-a-time pacing.",
+          description: "Measure CSAT and gather actionable feedback with a short, clear form.",
         },
         {
           "@type": "ListItem",

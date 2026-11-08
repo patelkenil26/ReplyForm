@@ -73,7 +73,6 @@ export function CodeEditorWindow({
       className={`rounded-2xl border border-border/80 bg-card shadow-2xl overflow-hidden relative ${className}`}
     >
       {/* Top Chamfered Light Sheen */}
-      <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-lime-600/70 dark:via-[#CCFF00]/80 to-transparent" />
 
       {/* Top Bar with Platform Switcher */}
       <div className="flex flex-wrap items-center justify-between p-3.5 sm:p-4 border-b border-border/80 bg-muted/40 gap-3 backdrop-blur-md">

@@ -19,7 +19,6 @@ import { DashboardChart } from "~/components/dashboard/dashboard-chart";
 import { DashboardRecentForms } from "~/components/dashboard/dashboard-recent-forms";
 import { DashboardQuota } from "~/components/dashboard/dashboard-quota";
 import { DashboardActivityFeed } from "~/components/dashboard/dashboard-activity-feed";
-import { DashboardShortcuts } from "~/components/dashboard/dashboard-shortcuts";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -31,9 +30,9 @@ export default function DashboardPage() {
   const MAX_FORMS_LIMIT = 14;
 
   const handleOpenCreate = (title?: string) => {
-    if ((forms?.length ?? 0) >= MAX_FORMS_LIMIT) {
+    if ((forms?.filter((f) => !f.isArchived).length ?? 0) >= MAX_FORMS_LIMIT) {
       toast.error(
-        `Workspace form limit reached (${MAX_FORMS_LIMIT}/${MAX_FORMS_LIMIT}). Please delete an older form to create a new one.`,
+        `Workspace form limit reached (${MAX_FORMS_LIMIT}/${MAX_FORMS_LIMIT}). Please archive an older form to create a new one.`,
       );
       return;
     }
@@ -55,6 +54,8 @@ export default function DashboardPage() {
 
   // Aggregate Metrics
   const totalForms = forms?.length ?? 0;
+  // The 14-form workspace limit only counts non-archived forms
+  const activeFormsCount = useMemo(() => forms?.filter((f) => !f.isArchived).length ?? 0, [forms]);
   const totalSubmissions = stats?.totalSubmissions ?? 0;
   const publishedCount = useMemo(() => forms?.filter((f) => f.isPublished).length ?? 0, [forms]);
   const draftCount = useMemo(() => forms?.filter((f) => !f.isPublished).length ?? 0, [forms]);
@@ -126,13 +127,8 @@ export default function DashboardPage() {
               className={`text-[11px] px-2.5 py-0.5 gap-1.5 font-medium ${landingTheme.badge}`}
             >
               <IconSparkles className={`size-3 ${landingTheme.iconColor}`} />
-              <span>Workspace Cockpit</span>
+              <span>Overview</span>
             </Badge>
-
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground bg-muted/30 px-2 py-0.5 rounded-full border border-border/50">
-              <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Operational</span>
-            </span>
           </div>
 
           <h1 className="text-2xl font-bold tracking-tight md:text-3xl text-foreground">
@@ -143,7 +139,7 @@ export default function DashboardPage() {
             !
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-            Live telemetry, response velocity, and forms management — at a glance.
+            Your forms and latest responses, at a glance.
           </p>
         </div>
 
@@ -217,7 +213,7 @@ export default function DashboardPage() {
             <DashboardQuota
               isDataLoading={isDataLoading}
               totalSubmissions={totalSubmissions}
-              totalForms={totalForms}
+              totalForms={activeFormsCount}
               publishedCount={publishedCount}
             />
           </div>
@@ -228,11 +224,6 @@ export default function DashboardPage() {
               submissions={stats?.recentSubmissions}
               isLoading={isStatsLoading}
             />
-          </div>
-
-          {/* Pro Action Launcher Shortcuts */}
-          <div className="w-full md:col-span-2 lg:col-span-1">
-            <DashboardShortcuts onCreateOpen={() => handleOpenCreate()} />
           </div>
         </div>
       </div>

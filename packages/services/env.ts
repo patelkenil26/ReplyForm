@@ -1,7 +1,13 @@
 import { z } from "zod";
 
 const envSchema = z.object({
-  JWT_SECRET: z.string().describe('Secret key for JWT Tokens'),
+  JWT_SECRET: z.string().describe("Secret key for JWT Tokens"),
+  EXPOSE_RESET_TOKEN: z
+    .string()
+    .optional()
+    .describe(
+      'Set to "true" to return password-reset tokens in API responses (no email provider configured)',
+    ),
   GOOGLE_OAUTH_CLIENT_ID: z.string().optional(),
   GOOGLE_OAUTH_CLIENT_SECRET: z.string().optional(),
   GOOGLE_OAUTH_REDIRECT_URI: z.string().optional(),

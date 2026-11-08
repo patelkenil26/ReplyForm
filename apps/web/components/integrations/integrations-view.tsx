@@ -1,21 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  IconSparkles,
-  IconArrowRight,
-  IconCode,
-  IconTerminal2,
-  IconFileSpreadsheet,
-  IconBrandSlack,
-  IconWebhook,
-  IconMail,
-  IconBrandNextjs,
-  IconWorld,
-  IconShieldCheck,
-  IconBolt,
-  IconCheck,
-} from "@tabler/icons-react";
+import { IconSparkles, IconArrowRight, IconCheck } from "@tabler/icons-react";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import { IntegrationsSection } from "~/components/landing/integrations-section";
@@ -48,9 +34,7 @@ export function IntegrationsView() {
   return (
     <div className="py-12 sm:py-16 md:py-20 relative bg-background text-foreground">
       {/* Ambient Glow */}
-      <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
-        <div className="h-[460px] w-[800px] rounded-full bg-lime-500/[0.08] dark:bg-[#CCFF00]/[0.06] blur-[160px]" />
-      </div>
+      <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center"></div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Hero */}

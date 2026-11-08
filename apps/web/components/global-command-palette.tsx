@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   IconSearch,
@@ -11,7 +11,6 @@ import {
   IconPlus,
   IconFolder,
   IconArrowRight,
-  IconCheck,
   IconSparkles,
   IconSettings,
 } from "@tabler/icons-react";
@@ -46,14 +45,6 @@ export function GlobalCommandPalette({
   const isControlled = externalOpen !== undefined;
   const open = isControlled ? externalOpen : internalOpen;
 
-  const handleToggle = () => {
-    if (isControlled && setExternalOpen) {
-      setExternalOpen(!externalOpen);
-    } else {
-      setInternalOpen((prev) => !prev);
-    }
-  };
-
   const handleOpenChange = (newVal: boolean) => {
     if (isControlled && setExternalOpen) {
       setExternalOpen(newVal);
@@ -67,7 +58,11 @@ export function GlobalCommandPalette({
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
-        handleToggle();
+        if (isControlled && setExternalOpen) {
+          setExternalOpen(!externalOpen);
+        } else {
+          setInternalOpen((prev) => !prev);
+        }
       }
     };
     document.addEventListener("keydown", handleKeyDown);

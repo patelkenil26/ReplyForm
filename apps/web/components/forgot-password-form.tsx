@@ -49,7 +49,7 @@ export function ForgotPasswordForm({ className, ...props }: React.ComponentProps
       if (res.resetToken) {
         setResetToken(res.resetToken);
       }
-      toast.success("Password reset link ready!");
+      toast.success("Password reset request received");
     } catch (err: unknown) {
       const parsed = parseAuthErrorMessage(err);
       setErrorBanner(parsed);
@@ -78,8 +78,9 @@ export function ForgotPasswordForm({ className, ...props }: React.ComponentProps
         <div>
           <h2 className="text-xl font-bold tracking-tight text-foreground">Check your email</h2>
           <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-            We have generated a password reset link for{" "}
-            <span className="font-semibold text-foreground">{submittedEmail}</span>.
+            If an account exists for{" "}
+            <span className="font-semibold text-foreground">{submittedEmail}</span>, a password
+            reset link has been generated.
           </p>
         </div>
 

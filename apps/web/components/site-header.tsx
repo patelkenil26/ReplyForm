@@ -17,7 +17,6 @@ import { ThemesComingSoonButton } from "~/components/themes/themes-modal";
 import { GlobalCommandPalette, CommandSearchTrigger } from "~/components/global-command-palette";
 import { WorkspaceQuotaPill } from "~/components/workspace/workspace-quota-pill";
 import { ThemeToggle } from "~/components/theme-toggle";
-import { landingTheme } from "~/config/landing-theme";
 
 export function SiteHeader() {
   const pathname = usePathname();

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { IconSparkles, IconMail } from "@tabler/icons-react";
+import { IconMail } from "@tabler/icons-react";
 import { landingTheme } from "~/config/landing-theme";
 import { ChaiFormLogo } from "~/components/brand/chaiform-logo";
 
@@ -17,12 +17,12 @@ export function LandingFooter() {
               <span className="font-bold text-foreground text-base tracking-tight">ChaiForm</span>
             </Link>
             <p className="text-xs text-muted-foreground max-w-sm leading-relaxed">
-              Create fluid, conversational forms that people actually enjoy filling.
-              1-question-at-a-time focus, instant QR codes, and real-time response analytics.
+              A friendly form builder. Create forms with drag and drop, share them by link, QR code
+              or embed, and review every response in one place.
             </p>
             <div className="flex items-center gap-2 text-[11px] text-muted-foreground pt-1">
               <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>All systems operational • SSL Encrypted</span>
+              <span>Free to start • No credit card needed</span>
             </div>
           </div>
 
@@ -133,7 +133,7 @@ export function LandingFooter() {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px]">
-          <p>© {new Date().getFullYear()} ChaiForm. Beautiful conversational forms that convert.</p>
+          <p>© {new Date().getFullYear()} ChaiForm. Forms people love to fill in.</p>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="hover:text-foreground transition-colors">
               Privacy

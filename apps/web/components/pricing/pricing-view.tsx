@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   IconCheck,
-  IconArrowRight,
   IconShieldCheck,
   IconBolt,
   IconFlame,
@@ -21,7 +20,6 @@ import {
   IconTerminal2,
 } from "@tabler/icons-react";
 import { Button } from "~/components/ui/button";
-import { landingTheme } from "~/config/landing-theme";
 
 export function PricingView() {
   const [isYearly, setIsYearly] = useState(true);
@@ -144,7 +142,7 @@ export function PricingView() {
               onClick={() => setIsYearly(false)}
               className={`px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
                 !isYearly
-                  ? "bg-foreground text-background shadow-xs font-bold"
+                  ? "bg-foreground text-primary-foreground shadow-xs font-bold"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -155,7 +153,7 @@ export function PricingView() {
               onClick={() => setIsYearly(true)}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
                 isYearly
-                  ? "bg-foreground text-background shadow-xs font-bold"
+                  ? "bg-foreground text-primary-foreground shadow-xs font-bold"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >

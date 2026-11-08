@@ -1,9 +1,18 @@
 import z from "zod";
 
 export const createUserWithEmailAndPasswordInputModel = z.object({
-  fullName: z.string().describe("name of the user"),
-  email: z.email().describe("email of the user"),
-  password: z.string().describe("password of the user"),
+  fullName: z
+    .string()
+    .trim()
+    .min(2, "Name must be at least 2 characters")
+    .max(80)
+    .describe("name of the user"),
+  email: z.email().trim().toLowerCase().describe("email of the user"),
+  password: z
+    .string()
+    .min(8, "Password must be at least 8 characters")
+    .max(128)
+    .describe("password of the user"),
 });
 
 export const createUserWithEmailAndPasswordOutputModel = z.object({
@@ -11,8 +20,8 @@ export const createUserWithEmailAndPasswordOutputModel = z.object({
 });
 
 export const signInUserWithEmailAndPasswordInputModel = z.object({
-  email: z.email().describe("email of the user"),
-  password: z.string().describe("password of the user"),
+  email: z.email().trim().toLowerCase().describe("email of the user"),
+  password: z.string().min(1, "Password is required").describe("password of the user"),
 });
 
 export const signInUserWithEmailAndPasswordOutputModel = z.object({
@@ -41,7 +50,7 @@ export const signOutOutputModel = z.object({
 });
 
 export const requestPasswordResetInputModel = z.object({
-  email: z.string().email().describe("email of the user requesting password reset"),
+  email: z.email().trim().toLowerCase().describe("email of the user requesting password reset"),
 });
 
 export const requestPasswordResetOutputModel = z.object({
@@ -52,7 +61,11 @@ export const requestPasswordResetOutputModel = z.object({
 
 export const resetPasswordInputModel = z.object({
   token: z.string().min(1, "Reset token is required").describe("password reset token"),
-  newPassword: z.string().min(6, "Password must be at least 6 characters").describe("new password"),
+  newPassword: z
+    .string()
+    .min(8, "Password must be at least 8 characters")
+    .max(128)
+    .describe("new password"),
 });
 
 export const resetPasswordOutputModel = z.object({

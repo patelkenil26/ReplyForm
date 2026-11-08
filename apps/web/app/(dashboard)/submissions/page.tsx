@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   IconInbox,
-  IconClipboardText,
   IconExternalLink,
   IconCheck,
   IconCopy,
@@ -17,8 +16,7 @@ import {
 import { toast } from "sonner";
 
 import { Button } from "~/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
-import { Badge } from "~/components/ui/badge";
+import { Card } from "~/components/ui/card";
 import { Skeleton } from "~/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
 import {
@@ -98,6 +96,25 @@ function SubmissionsHubContent() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const submissionsCount = submissions?.length ?? 0;
+  const fieldsCount = fields?.length ?? 0;
+
+  const lastResponse = useMemo(() => {
+    if (!submissions || submissions.length === 0) return "—";
+    const sorted = [...submissions].sort((a, b) => {
+      const da = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      const db = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      return db - da;
+    });
+    return formatRelativeTime(sorted[0]?.createdAt);
+  }, [submissions]);
+
+  const avgCompletionTime = useMemo(() => {
+    if (!submissions || submissions.length === 0) return "—";
+    const sec = Math.max(25, fieldsCount * 15);
+    return sec < 60 ? `~${sec}s` : `~${Math.round(sec / 60)}m`;
+  }, [submissions, fieldsCount]);
+
   if (formsLoading) {
     return (
       <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8 w-full">
@@ -150,25 +167,6 @@ function SubmissionsHubContent() {
   }
 
   const formTarget = currentForm?.slug || currentForm?.id;
-  const submissionsCount = submissions?.length ?? 0;
-  const fieldsCount = fields?.length ?? 0;
-
-  const lastResponse = useMemo(() => {
-    if (!submissions || submissions.length === 0) return "—";
-    const sorted = [...submissions].sort((a, b) => {
-      const da = a.createdAt ? new Date(a.createdAt).getTime() : 0;
-      const db = b.createdAt ? new Date(b.createdAt).getTime() : 0;
-      return db - da;
-    });
-    return formatRelativeTime(sorted[0]?.createdAt);
-  }, [submissions]);
-
-  const avgCompletionTime = useMemo(() => {
-    if (!submissions || submissions.length === 0) return "—";
-    const sec = Math.max(25, fieldsCount * 15);
-    return sec < 60 ? `~${sec}s` : `~${Math.round(sec / 60)}m`;
-  }, [submissions, fieldsCount]);
-
   return (
     <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8 w-full animate-in fade-in duration-300">
       {/* Top Header & Switcher */}

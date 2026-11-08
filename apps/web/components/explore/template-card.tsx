@@ -9,7 +9,6 @@ import { getSafeErrorMessage } from "~/lib/error";
 import {
   TemplateCard as BaseTemplateCard,
   type PublicTemplateItem,
-  type TemplateCardProps as BaseTemplateCardProps,
 } from "~/components/templates/template-card";
 import { TemplatePreviewSheet } from "~/components/templates/template-preview-sheet";
 
@@ -28,7 +27,7 @@ export interface TemplateCardProps {
 export function TemplateCard({ template, onPreview, onUseTemplate, isCloning }: TemplateCardProps) {
   const router = useRouter();
   const { user } = useUser();
-  const { useTemplateAsync, isLoading: internalCloning } = useUseTemplate();
+  const { applyTemplateAsync, isLoading: internalCloning } = useUseTemplate();
   const [localPreviewOpen, setLocalPreviewOpen] = useState(false);
 
   const effectiveIsCloning = isCloning ?? internalCloning;
@@ -41,7 +40,7 @@ export function TemplateCard({ template, onPreview, onUseTemplate, isCloning }: 
     }
 
     try {
-      const res = await useTemplateAsync({ formId: templateId });
+      const res = await applyTemplateAsync({ formId: templateId });
       toast.success("Template cloned to your forms!");
       router.push(`/forms/${res.id}`);
     } catch (err: unknown) {

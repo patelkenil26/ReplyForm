@@ -4,9 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import {
-  IconSettings,
   IconUser,
-  IconCreditCard,
   IconPalette,
   IconKeyboard,
   IconSparkles,
@@ -18,11 +16,9 @@ import {
   IconBolt,
   IconArrowUpRight,
   IconCopy,
-  IconForms,
   IconLock,
   IconWebhook,
   IconKey,
-  IconBell,
 } from "@tabler/icons-react";
 import { toast } from "sonner";
 
@@ -354,7 +350,7 @@ export default function SettingsPage() {
                 </div>
 
                 {/* Pro Tier Upgrade Card */}
-                <div className="rounded-2xl border border-border/80 bg-gradient-to-br from-card via-muted/20 to-card p-5 space-y-4">
+                <div className="rounded-2xl border border-border/80 p-5 space-y-4 bg-card">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="flex size-8 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500 border border-amber-500/20">

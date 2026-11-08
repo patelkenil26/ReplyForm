@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  IconClipboardText,
-  IconSend,
-  IconEye,
-  IconTrendingUp,
-  IconInfoCircle,
-} from "@tabler/icons-react";
+import { IconClipboardText, IconSend, IconEye, IconTrendingUp } from "@tabler/icons-react";
 import { Card } from "~/components/ui/card";
 import { Skeleton } from "~/components/ui/skeleton";
 import { landingTheme } from "~/config/landing-theme";

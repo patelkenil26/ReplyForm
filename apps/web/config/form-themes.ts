@@ -23,7 +23,7 @@ export const FORM_THEME_PRESETS: FormThemeConfig[] = [
     tag: "Signature Dark",
     description: "Deep obsidian canvas with high-energy electric lime accents",
     isDark: true,
-    background: "radial-gradient(ellipse at 50% -20%, #182012 0%, #090B0D 70%, #060708 100%)",
+    background: "radial-gradient(ellipse at 50% -20%, #2a1608 0%, #08090a 62%, #050606 100%)",
     textColor: "#F4F4F5",
     textMutedColor: "#A1A1AA",
     accentColor: "#CCFF00",

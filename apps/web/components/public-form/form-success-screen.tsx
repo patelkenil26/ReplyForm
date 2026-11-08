@@ -14,6 +14,7 @@ import {
 import Link from "next/link";
 import { Button } from "~/components/ui/button";
 import { landingTheme } from "~/config/landing-theme";
+import { safeHttpUrl } from "~/lib/utils";
 import type { FormThemeConfig } from "~/config/form-themes";
 
 interface FormSuccessScreenProps {
@@ -33,11 +34,13 @@ export function FormSuccessScreen({
   customTitle,
   customDescription,
   buttonText,
-  buttonUrl,
-  autoRedirectUrl,
+  buttonUrl: rawButtonUrl,
+  autoRedirectUrl: rawAutoRedirectUrl,
   theme,
 }: FormSuccessScreenProps) {
-  const [hasCelebrated, setHasCelebrated] = useState(false);
+  // User-configured links are untrusted: only plain http(s) URLs are ever followed.
+  const buttonUrl = safeHttpUrl(rawButtonUrl);
+  const autoRedirectUrl = safeHttpUrl(rawAutoRedirectUrl);
   const [countdown, setCountdown] = useState<number | null>(autoRedirectUrl ? 3 : null);
   const [isRedirectCancelled, setIsRedirectCancelled] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
@@ -74,33 +77,26 @@ export function FormSuccessScreen({
 
   useEffect(() => {
     fireConfetti();
-    setHasCelebrated(true);
   }, []);
 
   // Handle auto-redirect countdown
   useEffect(() => {
-    if (!autoRedirectUrl || isRedirectCancelled) {
-      if (timerRef.current) clearInterval(timerRef.current);
-      return;
-    }
+    if (!autoRedirectUrl || isRedirectCancelled) return;
 
     const interval = setInterval(() => {
-      setCountdown((prev) => {
-        if (prev === null || prev <= 1) {
-          clearInterval(interval);
-          if (typeof window !== "undefined") {
-            window.location.href = autoRedirectUrl;
-          }
-          return 0;
-        }
-        return prev - 1;
-      });
+      setCountdown((prev) => (prev === null ? prev : Math.max(prev - 1, 0)));
     }, 1000);
-
     timerRef.current = interval;
 
     return () => clearInterval(interval);
   }, [autoRedirectUrl, isRedirectCancelled]);
+
+  // Navigate once the countdown reaches zero (kept out of the state updater: side effects there run twice in StrictMode)
+  useEffect(() => {
+    if (autoRedirectUrl && !isRedirectCancelled && countdown === 0) {
+      window.location.href = autoRedirectUrl;
+    }
+  }, [countdown, autoRedirectUrl, isRedirectCancelled]);
 
   const handleCancelRedirect = () => {
     setIsRedirectCancelled(true);

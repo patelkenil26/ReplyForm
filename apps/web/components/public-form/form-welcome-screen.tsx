@@ -1,13 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import {
-  IconArrowRight,
-  IconClock,
-  IconFileText,
-  IconSparkles,
-  IconCornerDownLeft,
-} from "@tabler/icons-react";
+import { IconArrowRight, IconClock, IconFileText, IconCornerDownLeft } from "@tabler/icons-react";
 import { Button } from "~/components/ui/button";
 import { Badge } from "~/components/ui/badge";
 import { landingTheme } from "~/config/landing-theme";

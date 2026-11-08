@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useState, useEffect } from "react";
+import { use, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { ClockIcon, UsersIcon, LockIcon, Loader2Icon, CornerDownLeft } from "lucide-react";
@@ -50,6 +50,8 @@ export default function PublicFormPage({
   useEffect(() => {
     if (!isEmbed) return;
 
+    const hadDarkClass = document.documentElement.classList.contains("dark");
+
     if (themeMode === "transparent") {
       document.documentElement.style.backgroundColor = "transparent";
       document.body.style.backgroundColor = "transparent";
@@ -74,7 +76,8 @@ export default function PublicFormPage({
       ro.disconnect();
       document.documentElement.style.backgroundColor = "";
       document.body.style.backgroundColor = "";
-      document.documentElement.classList.add("dark");
+      // Restore whatever theme class the page had before (do not force dark)
+      document.documentElement.classList.toggle("dark", hadDarkClass);
     };
   }, [isEmbed, themeMode, form, submitted]);
 
@@ -113,42 +116,46 @@ export default function PublicFormPage({
     formState: { errors, isSubmitting },
   } = useForm();
 
-  const onSubmit = async (data: Record<string, unknown>) => {
-    if (!form) return;
-    try {
-      const values = (form.fields ?? [])
-        .filter((field) => data[field.labelKey] !== undefined && data[field.labelKey] !== "")
-        .map((field) => {
-          const rawVal = data[field.labelKey];
-          const stringVal = Array.isArray(rawVal) ? rawVal.join(", ") : String(rawVal);
-          return {
-            formFieldId: field.id,
-            value: stringVal,
-          };
-        });
+  const onSubmit = useCallback(
+    async (data: Record<string, unknown>) => {
+      if (!form) return;
+      try {
+        const values = (form.fields ?? [])
+          .filter((field) => data[field.id] !== undefined && data[field.id] !== "")
+          .map((field) => {
+            const rawVal = data[field.id];
+            const stringVal = Array.isArray(rawVal) ? rawVal.join(", ") : String(rawVal);
+            return {
+              formFieldId: field.id,
+              value: stringVal,
+            };
+          });
 
-      await submitFormAsync({
-        formId: form.id,
-        values,
-        password: enteredPassword,
-      });
-      setSubmitted(true);
-    } catch (err: unknown) {
-      toast.error(getSafeErrorMessage(err, "Failed to submit form"));
-    }
-  };
+        await submitFormAsync({
+          formId: form.id,
+          values,
+          password: enteredPassword,
+        });
+        setSubmitted(true);
+      } catch (err: unknown) {
+        toast.error(getSafeErrorMessage(err, "Failed to submit form"));
+      }
+    },
+    [form, enteredPassword, submitFormAsync],
+  );
 
   // Hotkey support: Ctrl+Enter or Cmd+Enter to submit form from anywhere
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
         e.preventDefault();
+        if (isSubmitting) return; // avoid duplicate submissions from key repeat
         handleSubmit(onSubmit as Parameters<typeof handleSubmit>[0])();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleSubmit, onSubmit]);
+  }, [handleSubmit, onSubmit, isSubmitting]);
 
   if (isLoading) {
     return (

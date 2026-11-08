@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   IconArrowRight,
   IconSparkles,
@@ -47,7 +46,7 @@ export function LandingNavbar() {
               </Badge>
             </div>
             <span className="text-[10px] text-muted-foreground font-medium hidden sm:block">
-              Conversational Form Builder
+              Simple form builder
             </span>
           </div>
         </Link>

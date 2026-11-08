@@ -11,7 +11,6 @@ import {
   IconCopy,
   IconCheck,
   IconPencil,
-  IconSparkles,
 } from "@tabler/icons-react";
 import { toast } from "sonner";
 import { Button } from "~/components/ui/button";

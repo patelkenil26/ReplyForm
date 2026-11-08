@@ -1,4 +1,4 @@
-import { createHmac, randomBytes } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 /**
  * Generates a cryptographically secure random salt hex string.
@@ -13,4 +13,14 @@ export function generateSalt(length = 16): string {
  */
 export function generateHash(salt: string, value: string): string {
   return createHmac("sha256", salt).update(value).digest("hex");
+}
+
+/**
+ * Constant-time comparison of two strings (e.g. password hashes) to avoid timing attacks.
+ */
+export function safeEqual(a: string, b: string): boolean {
+  const bufA = Buffer.from(a);
+  const bufB = Buffer.from(b);
+  if (bufA.length !== bufB.length) return false;
+  return timingSafeEqual(bufA, bufB);
 }

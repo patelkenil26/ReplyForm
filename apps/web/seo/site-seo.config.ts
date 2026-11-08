@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
   url: "https://chaiform.kenilpatel.in",
   tagline: "Forms that feel like conversations, not interrogations",
   description:
-    "Build fluid, high-converting conversational forms, surveys, and quizzes with 1-question-at-a-time focus. 14 field types, instant QR codes, real-time analytics, and zero-friction mobile completion.",
+    "Build forms, surveys and quizzes with drag and drop. 14 field types, instant QR codes, real-time analytics, and mobile-friendly forms.",
 
   // Creator / Author Identity (for Google Knowledge Graph & Author Authority)
   author: {
@@ -57,7 +57,7 @@ export const SITE_CONFIG = {
     "typeform alternative free",
     "google forms alternative",
     "open source typeform",
-    "conversational form builder",
+    "form builder",
     "conversational survey builder",
     "1 question at a time form",
     "one question at a time form",

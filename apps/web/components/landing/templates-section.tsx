@@ -36,7 +36,7 @@ const LANDING_CATEGORIES = [
 export function TemplatesSection() {
   const router = useRouter();
   const { user } = useUser();
-  const { useTemplateAsync } = useUseTemplate();
+  const { applyTemplateAsync } = useUseTemplate();
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [cloningId, setCloningId] = useState<string | null>(null);
 
@@ -73,7 +73,7 @@ export function TemplatesSection() {
 
     setCloningId(templateId);
     try {
-      const res = await useTemplateAsync({ formId: templateId });
+      const res = await applyTemplateAsync({ formId: templateId });
       toast.success("Template cloned to your forms!");
       router.push(`/forms/${res.id}`);
     } catch (err: unknown) {

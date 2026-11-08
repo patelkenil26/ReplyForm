@@ -25,15 +25,14 @@ export function AuthBrandPanel({
       <span className="text-lime-800 dark:text-[#CCFF00]">convert 3.4× higher</span>
     </>
   ),
-  subtitle = "Replace intimidating static walls of inputs with fluid, 1-question-at-a-time flows that respondents love completing.",
+  subtitle = "Drag and drop your questions, share a link or QR code, and review every response in one place.",
 }: AuthBrandPanelProps) {
   // Visual interactive choice preview
   const [selectedGoal, setSelectedGoal] = useState<"leads" | "events" | "feedback">("leads");
 
   return (
-    <div className="hidden lg:flex lg:col-span-6 xl:col-span-7 flex-col justify-between p-5 xl:p-6 rounded-2xl sm:rounded-3xl border border-border/80 bg-gradient-to-b from-card/90 via-card/60 to-card/90 backdrop-blur-2xl relative overflow-hidden h-full min-h-0 shadow-2xl">
+    <div className="hidden lg:flex lg:col-span-6 xl:col-span-7 flex-col justify-between p-5 xl:p-6 rounded-2xl sm:rounded-3xl border border-border/80 backdrop-blur-2xl relative overflow-hidden h-full min-h-0 shadow-2xl bg-card">
       {/* Top Hairline Beam Glow */}
-      <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-lime-600/50 dark:via-[#CCFF00]/60 to-transparent" />
 
       {/* Header & Narrative */}
       <div className="space-y-3">
@@ -169,17 +168,17 @@ export function AuthBrandPanel({
           <div className="p-2 sm:p-2.5 rounded-lg border border-border/80 bg-card/60 backdrop-blur-md">
             <div className="flex items-center gap-1 text-lime-800 dark:text-[#CCFF00] font-mono text-sm sm:text-base font-extrabold">
               <IconTrendingUp className="size-3.5 text-emerald-500" />
-              <span>89.4%</span>
+              <span>14</span>
             </div>
-            <div className="text-[10px] text-muted-foreground">Avg Completion</div>
+            <div className="text-[10px] text-muted-foreground">Question types</div>
           </div>
 
           <div className="p-2 sm:p-2.5 rounded-lg border border-border/80 bg-card/60 backdrop-blur-md">
             <div className="flex items-center gap-1 text-lime-800 dark:text-[#CCFF00] font-mono text-sm sm:text-base font-extrabold">
               <IconBolt className="size-3.5 text-amber-500" />
-              <span>3.4×</span>
+              <span>8</span>
             </div>
-            <div className="text-[10px] text-muted-foreground">Faster Pace</div>
+            <div className="text-[10px] text-muted-foreground">Themes</div>
           </div>
 
           <div className="p-2 sm:p-2.5 rounded-lg border border-border/80 bg-card/60 backdrop-blur-md">

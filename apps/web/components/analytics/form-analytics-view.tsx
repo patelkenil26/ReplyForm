@@ -20,13 +20,12 @@ import {
   IconTrendingUp,
   IconFileSpreadsheet,
   IconFileCode,
-  IconCalendar,
   IconChartBar,
   IconStarFilled,
   IconSparkles,
 } from "@tabler/icons-react";
 import { toast } from "sonner";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "~/components/ui/card";
+import { Card, CardHeader, CardTitle, CardDescription } from "~/components/ui/card";
 import { Button } from "~/components/ui/button";
 import { Badge } from "~/components/ui/badge";
 import { Skeleton } from "~/components/ui/skeleton";

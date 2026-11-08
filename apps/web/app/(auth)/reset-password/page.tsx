@@ -25,8 +25,6 @@ export default async function ResetPasswordPage({
   return (
     <div className="h-screen max-h-screen w-full bg-background text-foreground flex flex-col justify-between p-3 sm:p-4 lg:p-6 relative overflow-hidden">
       {/* Background Ambient Glows */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[400px] w-[700px] rounded-full bg-gradient-to-tr from-lime-500/10 dark:from-[#CCFF00]/10 via-primary/5 to-transparent blur-[120px] -z-10" />
-
       {/* TOP AUTH NAVBAR STRIP */}
       <header className="w-full max-w-md mx-auto flex items-center justify-between py-1 shrink-0">
         <Link href="/" className="inline-flex items-center gap-2 group">
@@ -59,7 +57,6 @@ export default async function ResetPasswordPage({
       {/* CARD CONTAINER */}
       <main className="w-full max-w-md mx-auto my-auto flex-1 min-h-0 flex items-center justify-center">
         <div className="w-full rounded-2xl sm:rounded-3xl border border-border/80 bg-card/90 backdrop-blur-2xl shadow-2xl p-5 sm:p-6 relative overflow-hidden">
-          <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-lime-600/50 dark:via-[#CCFF00]/60 to-transparent" />
           <ResetPasswordForm initialToken={token} />
         </div>
       </main>

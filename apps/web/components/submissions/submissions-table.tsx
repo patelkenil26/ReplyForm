@@ -8,11 +8,7 @@ import {
   IconCopy,
   IconArrowRight,
   IconExternalLink,
-  IconHelpCircle,
-  IconCheck,
   IconInbox,
-  IconEye,
-  IconSparkles,
 } from "@tabler/icons-react";
 import { toast } from "sonner";
 import { Skeleton } from "~/components/ui/skeleton";
@@ -185,6 +181,13 @@ export function SubmissionsTable({
     return filteredSubmissions.slice(startIndex, startIndex + pageSize);
   }, [filteredSubmissions, safeCurrentPage, pageSize]);
 
+  // Quote a CSV cell and neutralise spreadsheet formula injection (=, +, -, @ prefixes)
+  const toCsvCell = (value: unknown) => {
+    let text = String(value ?? "");
+    if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+    return `"${text.replace(/"/g, '""')}"`;
+  };
+
   // Export to CSV Function
   const handleExportCsv = () => {
     if (!filteredSubmissions || filteredSubmissions.length === 0) return;
@@ -193,7 +196,7 @@ export function SubmissionsTable({
       const headers = [
         "Submission ID",
         "Submitted At",
-        ...sortedFields.map((f) => `"${f.label.replace(/"/g, '""')}"`),
+        ...sortedFields.map((f) => toCsvCell(f.label)),
       ];
 
       const rows = filteredSubmissions.map((sub) => {
@@ -202,16 +205,19 @@ export function SubmissionsTable({
 
         const colVals = sortedFields.map((f) => {
           const val = valMap.get(f.id) ?? "";
-          return `"${String(val).replace(/"/g, '""')}"`;
+          return toCsvCell(val);
         });
 
-        return [`"${sub.id}"`, `"${dateStr}"`, ...colVals].join(",");
+        return [toCsvCell(sub.id), toCsvCell(dateStr), ...colVals].join(",");
       });
 
-      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
-      const encodedUri = encodeURI(csvContent);
+      // Blob (not a data: URI) so characters like # or % cannot truncate the file;
+      // the BOM keeps Excel happy with unicode text.
+      const csvContent = "﻿" + [headers.join(","), ...rows].join("\r\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const blobUrl = URL.createObjectURL(blob);
       const link = document.createElement("a");
-      link.setAttribute("href", encodedUri);
+      link.setAttribute("href", blobUrl);
       const fileName = formTitle
         ? `${formTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-submissions.csv`
         : "form-submissions.csv";
@@ -219,6 +225,7 @@ export function SubmissionsTable({
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      URL.revokeObjectURL(blobUrl);
 
       toast.success("Submissions exported as CSV!");
     } catch {

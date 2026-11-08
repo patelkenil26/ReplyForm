@@ -32,8 +32,6 @@ export default async function LoginPage({
       {/* ========================================================= */}
       <div className="hidden lg:flex lg:col-span-6 xl:col-span-7 flex-col justify-between p-8 xl:p-12 border-r border-border/70 bg-muted/20 relative overflow-hidden">
         {/* Subtle Ambient Citron Glow */}
-        <div className="pointer-events-none absolute -top-32 -left-32 size-96 rounded-full bg-lime-500/10 dark:bg-[#CCFF00]/10 blur-[130px] -z-10" />
-
         {/* Top Header */}
         <div className="flex items-center justify-between shrink-0">
           <Link href="/" className="inline-flex items-center gap-2.5 group">
@@ -53,7 +51,7 @@ export default async function LoginPage({
 
           <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-muted-foreground bg-background/80 px-2.5 py-1 rounded-full border border-border/60">
             <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Conversational OS</span>
+            <span>Welcome back</span>
           </span>
         </div>
 
@@ -65,8 +63,8 @@ export default async function LoginPage({
               <span className="text-lime-800 dark:text-[#CCFF00]">convert 3.4× higher</span>
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Replace boring questionnaires with fluid, one-question-at-a-time flows that
-              respondents love completing.
+              Drag and drop your questions, share a link or QR code, and review every response in
+              one place.
             </p>
           </div>
 
@@ -163,17 +161,17 @@ export default async function LoginPage({
             <div className="p-2.5 rounded-xl border border-border/80 bg-card/60">
               <div className="flex items-center gap-1 text-lime-800 dark:text-[#CCFF00] font-mono text-sm sm:text-base font-extrabold">
                 <IconTrendingUp className="size-3.5 text-emerald-500" />
-                <span>89.4%</span>
+                <span>14</span>
               </div>
-              <div className="text-[10px] text-muted-foreground">Avg Completion</div>
+              <div className="text-[10px] text-muted-foreground">Question types</div>
             </div>
 
             <div className="p-2.5 rounded-xl border border-border/80 bg-card/60">
               <div className="flex items-center gap-1 text-lime-800 dark:text-[#CCFF00] font-mono text-sm sm:text-base font-extrabold">
                 <IconBolt className="size-3.5 text-amber-500" />
-                <span>3.4×</span>
+                <span>8</span>
               </div>
-              <div className="text-[10px] text-muted-foreground">Faster Pace</div>
+              <div className="text-[10px] text-muted-foreground">Themes</div>
             </div>
 
             <div className="p-2.5 rounded-xl border border-border/80 bg-card/60">
@@ -258,7 +256,7 @@ export default async function LoginPage({
             <IconShieldCheck className="size-3.5 text-emerald-500" />
             <span>256-bit SSL encrypted • Zero telemetry tracking</span>
           </div>
-          <p>© {new Date().getFullYear()} ChaiForm • Conversational Form OS</p>
+          <p>© {new Date().getFullYear()} ChaiForm</p>
         </div>
       </div>
     </div>

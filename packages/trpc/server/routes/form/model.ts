@@ -11,6 +11,16 @@ export const formCategoryEnum = z.enum([
   "APPLICATIONS",
 ]);
 
+/** Only http(s) URLs are allowed (blocks javascript:, data: etc.). Empty string means "unset". */
+const httpUrl = (max: number) =>
+  z
+    .string()
+    .max(max)
+    .refine(
+      (v) => v === "" || /^https?:\/\/[^\s]+$/i.test(v),
+      "URL must start with http:// or https://",
+    );
+
 export const slugModel = z
   .string()
   .min(3, "Slug must be at least 3 characters")
@@ -178,49 +188,42 @@ export const updateFormSettingsInputModel = z.object({
     .nullable()
     .optional()
     .describe("Password to protect form (null to remove, undefined to keep unchanged)"),
-  submitButtonText: z.string().max(50).nullable().optional().describe("Custom submit button text"),
-  thankYouTitle: z.string().max(255).nullable().optional().describe("Custom Thank You title"),
+  submitButtonText: z.string().max(60).nullable().optional().describe("Custom submit button text"),
+  thankYouTitle: z.string().max(120).nullable().optional().describe("Custom Thank You title"),
   thankYouDescription: z
     .string()
-    .max(2000)
+    .max(500)
     .nullable()
     .optional()
     .describe("Custom Thank You description"),
   thankYouButtonText: z
     .string()
-    .max(50)
+    .max(60)
     .nullable()
     .optional()
     .describe("Button text on Thank You screen"),
-  thankYouButtonUrl: z
-    .string()
-    .max(1000)
-    .nullable()
-    .optional()
-    .describe("Button URL on Thank You screen"),
-  autoRedirectUrl: z
-    .string()
-    .max(1000)
+  thankYouButtonUrl: httpUrl(500).nullable().optional().describe("Button URL on Thank You screen"),
+  autoRedirectUrl: httpUrl(500)
     .nullable()
     .optional()
     .describe("Auto-redirect URL after submission"),
   showWelcomeScreen: z.boolean().optional().describe("Whether to show intro welcome screen"),
-  welcomeTitle: z.string().max(255).nullable().optional().describe("Welcome screen title"),
+  welcomeTitle: z.string().max(120).nullable().optional().describe("Welcome screen title"),
   welcomeDescription: z
     .string()
-    .max(2000)
+    .max(500)
     .nullable()
     .optional()
     .describe("Welcome screen description"),
   welcomeButtonText: z
     .string()
-    .max(50)
+    .max(60)
     .nullable()
     .optional()
     .describe("Welcome screen start button text"),
   estimatedTime: z
     .string()
-    .max(50)
+    .max(30)
     .nullable()
     .optional()
     .describe("Estimated completion time badge"),

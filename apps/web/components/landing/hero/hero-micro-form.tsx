@@ -85,7 +85,6 @@ export function HeroMicroForm({ className }: HeroMicroFormProps) {
     <div className={className}>
       <div className="rounded-2xl border border-border/80 bg-card p-5 sm:p-7 shadow-2xl relative overflow-hidden">
         {/* Top Hairline Beam Sheen */}
-        <div className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-lime-600/70 dark:via-[#CCFF00]/80 to-transparent" />
 
         {/* Header Info */}
         <div className="flex items-center justify-between pb-4 border-b border-border/60 text-xs">
@@ -194,7 +193,7 @@ export function HeroMicroForm({ className }: HeroMicroFormProps) {
                   <span className="size-6 rounded-md bg-muted border border-border flex items-center justify-center font-mono text-xs font-bold text-lime-800 dark:text-[#CCFF00]">
                     C
                   </span>
-                  <span>Need clean embeddable conversational forms in Next.js</span>
+                  <span>Need a clean, embeddable form for Next.js</span>
                 </div>
                 <IconCornerDownLeft className="size-3.5 text-muted-foreground opacity-60" />
               </button>
@@ -258,7 +257,7 @@ export function HeroMicroForm({ className }: HeroMicroFormProps) {
               <IconCheck className="size-6 stroke-[3]" />
             </div>
             <h3 className="text-xl font-bold text-foreground tracking-tight">
-              That’s the power of Conversational Forms!
+              That’s how simple a ChaiForm feels to fill in!
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
               Notice how effortless that felt? No overwhelming page reload. Zero manual mouse

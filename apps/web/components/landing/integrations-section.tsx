@@ -8,10 +8,8 @@ import {
   IconMail,
   IconBrandNextjs,
   IconWorld,
-  IconSparkles,
   IconCode,
 } from "@tabler/icons-react";
-import { Badge } from "~/components/ui/badge";
 import { CodeEditorWindow } from "~/components/common/code-editor-window";
 import { EMBED_TABS_CONFIG } from "./integrations/snippets-data";
 
@@ -33,27 +31,14 @@ export function IntegrationsSection() {
       className="py-20 md:py-28 relative bg-background text-foreground border-t border-border/40 overflow-hidden"
     >
       {/* Ambient Atmospheric Light Beam */}
-      <div className="pointer-events-none absolute inset-0 -z-10 flex flex-col items-center overflow-hidden">
-        <div className="h-64 w-[85%] max-w-4xl rounded-full bg-gradient-to-b from-lime-500/10 via-emerald-500/5 to-transparent dark:from-[#CCFF00]/12 dark:via-[#CCFF00]/3 dark:to-transparent blur-[120px] -translate-y-1/2" />
-      </div>
+      <div className="pointer-events-none absolute inset-0 -z-10 flex flex-col items-center overflow-hidden"></div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <Badge
-            variant="outline"
-            className="text-xs px-3.5 py-1 border-lime-600/30 dark:border-[#CCFF00]/30 bg-gradient-to-r from-lime-500/10 via-emerald-500/10 to-lime-500/5 dark:from-[#CCFF00]/15 dark:via-[#CCFF00]/10 dark:to-[#CCFF00]/5 text-lime-800 dark:text-[#CCFF00] gap-1.5 mb-4 shadow-xs font-semibold"
-          >
-            <IconSparkles className="size-3.5" />
-            <span>Developer Friendly &amp; Embeddable</span>
-          </Badge>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            <span className="bg-gradient-to-b from-foreground via-foreground/95 to-foreground/75 bg-clip-text text-transparent">
-              Embed anywhere.{" "}
-            </span>
-            <span className="bg-gradient-to-r from-lime-600 via-emerald-600 to-lime-700 dark:from-[#CCFF00] dark:via-[#E2FF66] dark:to-[#A3E635] bg-clip-text text-transparent">
-              Export to everything.
-            </span>
+            <span className="text-foreground">Embed anywhere. </span>
+            <span className="text-foreground">Export to everything.</span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
             Drop your conversational form into Next.js, Webflow, or Framer with a 1-line snippet.

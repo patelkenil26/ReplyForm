@@ -4,9 +4,7 @@ import { useEffect, useState } from "react";
 import {
   IconPalette,
   IconCheck,
-  IconSparkles,
   IconLoader2,
-  IconEye,
   IconColorSwatch,
   IconAdjustments,
 } from "@tabler/icons-react";
@@ -20,7 +18,6 @@ import {
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "~/components/ui/tabs";
 import { FieldLabel } from "~/components/ui/field";
 import { Input } from "~/components/ui/input";
-import { Label } from "~/components/ui/label";
 import { Button } from "~/components/ui/button";
 import { Badge } from "~/components/ui/badge";
 import { FORM_THEME_PRESETS, resolveFormTheme, type FormThemeConfig } from "~/config/form-themes";

@@ -25,7 +25,7 @@ export interface EmbedCodeTabProps {
   slug?: string | null;
 }
 
-export function EmbedCodeTab({ url, title, slug }: EmbedCodeTabProps) {
+export function EmbedCodeTab({ url, title }: EmbedCodeTabProps) {
   const [embedMode, setEmbedMode] = useState<"responsive" | "iframe">("responsive");
   const [theme, setTheme] = useState<"transparent" | "dark" | "light">("transparent");
   const [hideTitle, setHideTitle] = useState(false);

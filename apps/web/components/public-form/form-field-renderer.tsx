@@ -42,33 +42,33 @@ export function FormFieldRenderer({
 }: FormFieldRendererProps) {
   const rules = field.isRequired ? { required: `${field.label} is required` } : {};
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const error = (errors as Record<string, any>)[field.labelKey];
+  const error = (errors as Record<string, any>)[field.id];
   const [hoverRating, setHoverRating] = useState(0);
 
   // 1. Yes / No Switch
   if (field.type === "YES_NO") {
-    const value = watch(field.labelKey) as string;
+    const value = watch(field.id) as string;
     return (
       <Field data-invalid={!!error}>
-        <FieldLabel htmlFor={field.labelKey}>
+        <FieldLabel htmlFor={field.id}>
           {field.label}
           {field.isRequired && <span className="text-destructive ml-0.5">*</span>}
         </FieldLabel>
         {field.description && <FieldDescription>{field.description}</FieldDescription>}
         <RadioGroup
           value={value}
-          onValueChange={(val) => setValue(field.labelKey, val, { shouldValidate: true })}
+          onValueChange={(val) => setValue(field.id, val, { shouldValidate: true })}
           className="flex gap-6 mt-1"
         >
           <div className="flex items-center gap-2">
-            <RadioGroupItem value="yes" id={`${field.labelKey}_yes`} />
-            <Label htmlFor={`${field.labelKey}_yes`} className="cursor-pointer">
+            <RadioGroupItem value="yes" id={`${field.id}_yes`} />
+            <Label htmlFor={`${field.id}_yes`} className="cursor-pointer">
               Yes
             </Label>
           </div>
           <div className="flex items-center gap-2">
-            <RadioGroupItem value="no" id={`${field.labelKey}_no`} />
-            <Label htmlFor={`${field.labelKey}_no`} className="cursor-pointer">
+            <RadioGroupItem value="no" id={`${field.id}_no`} />
+            <Label htmlFor={`${field.id}_no`} className="cursor-pointer">
               No
             </Label>
           </div>
@@ -80,11 +80,11 @@ export function FormFieldRenderer({
 
   // 2. Long Text / Textarea
   if (field.type === "TEXTAREA") {
-    const val = (watch(field.labelKey) as string) || "";
+    const val = (watch(field.id) as string) || "";
     return (
       <Field data-invalid={!!error}>
         <div className="flex items-center justify-between">
-          <FieldLabel htmlFor={field.labelKey}>
+          <FieldLabel htmlFor={field.id}>
             {field.label}
             {field.isRequired && <span className="text-destructive ml-0.5">*</span>}
           </FieldLabel>
@@ -92,12 +92,12 @@ export function FormFieldRenderer({
         </div>
         {field.description && <FieldDescription>{field.description}</FieldDescription>}
         <Textarea
-          id={field.labelKey}
+          id={field.id}
           placeholder={field.placeholder ?? undefined}
           rows={4}
           maxLength={2000}
           aria-invalid={!!error}
-          {...register(field.labelKey, {
+          {...register(field.id, {
             ...rules,
             maxLength: {
               value: 2000,
@@ -112,19 +112,19 @@ export function FormFieldRenderer({
 
   // 3. Dropdown Select
   if (field.type === "SELECT") {
-    const value = watch(field.labelKey) as string;
+    const value = watch(field.id) as string;
     return (
       <Field data-invalid={!!error}>
-        <FieldLabel htmlFor={field.labelKey}>
+        <FieldLabel htmlFor={field.id}>
           {field.label}
           {field.isRequired && <span className="text-destructive ml-0.5">*</span>}
         </FieldLabel>
         {field.description && <FieldDescription>{field.description}</FieldDescription>}
         <Select
           value={value || ""}
-          onValueChange={(val) => setValue(field.labelKey, val, { shouldValidate: true })}
+          onValueChange={(val) => setValue(field.id, val, { shouldValidate: true })}
         >
-          <SelectTrigger id={field.labelKey} className="w-full">
+          <SelectTrigger id={field.id} className="w-full">
             <SelectValue placeholder={field.placeholder || "Select an option..."} />
           </SelectTrigger>
           <SelectContent>
@@ -142,26 +142,23 @@ export function FormFieldRenderer({
 
   // 4. Radio Group (Single Choice)
   if (field.type === "RADIO") {
-    const value = watch(field.labelKey) as string;
+    const value = watch(field.id) as string;
     return (
       <Field data-invalid={!!error}>
-        <FieldLabel htmlFor={field.labelKey}>
+        <FieldLabel htmlFor={field.id}>
           {field.label}
           {field.isRequired && <span className="text-destructive ml-0.5">*</span>}
         </FieldLabel>
         {field.description && <FieldDescription>{field.description}</FieldDescription>}
         <RadioGroup
           value={value}
-          onValueChange={(val) => setValue(field.labelKey, val, { shouldValidate: true })}
+          onValueChange={(val) => setValue(field.id, val, { shouldValidate: true })}
           className="flex flex-col gap-2.5 mt-1"
         >
           {(field.options || []).map((opt, i) => (
             <div key={i} className="flex items-center gap-2.5">
-              <RadioGroupItem value={opt} id={`${field.labelKey}_${i}`} />
-              <Label
-                htmlFor={`${field.labelKey}_${i}`}
-                className="cursor-pointer font-normal text-sm"
-              >
+              <RadioGroupItem value={opt} id={`${field.id}_${i}`} />
+              <Label htmlFor={`${field.id}_${i}`} className="cursor-pointer font-normal text-sm">
                 {opt}
               </Label>
             </div>
@@ -174,17 +171,17 @@ export function FormFieldRenderer({
 
   // 5. Multi-Select Checkboxes
   if (field.type === "CHECKBOX") {
-    const currentValues = (watch(field.labelKey) as string[] | undefined) ?? [];
+    const currentValues = (watch(field.id) as string[] | undefined) ?? [];
     const handleToggle = (opt: string) => {
       const next = currentValues.includes(opt)
         ? currentValues.filter((v) => v !== opt)
         : [...currentValues, opt];
-      setValue(field.labelKey, next, { shouldValidate: true });
+      setValue(field.id, next, { shouldValidate: true });
     };
 
     return (
       <Field data-invalid={!!error}>
-        <FieldLabel htmlFor={field.labelKey}>
+        <FieldLabel htmlFor={field.id}>
           {field.label}
           {field.isRequired && <span className="text-destructive ml-0.5">*</span>}
         </FieldLabel>
@@ -193,14 +190,11 @@ export function FormFieldRenderer({
           {(field.options || []).map((opt, i) => (
             <div key={i} className="flex items-center gap-2.5">
               <Checkbox
-                id={`${field.labelKey}_${i}`}
+                id={`${field.id}_${i}`}
                 checked={currentValues.includes(opt)}
                 onCheckedChange={() => handleToggle(opt)}
               />
-              <Label
-                htmlFor={`${field.labelKey}_${i}`}
-                className="cursor-pointer font-normal text-sm"
-              >
+              <Label htmlFor={`${field.id}_${i}`} className="cursor-pointer font-normal text-sm">
                 {opt}
               </Label>
             </div>
@@ -213,11 +207,11 @@ export function FormFieldRenderer({
 
   // 6. Interactive Star Rating (1-5)
   if (field.type === "RATING") {
-    const currentRating = Number(watch(field.labelKey) || 0);
+    const currentRating = Number(watch(field.id) || 0);
 
     return (
       <Field data-invalid={!!error}>
-        <FieldLabel htmlFor={field.labelKey}>
+        <FieldLabel htmlFor={field.id}>
           {field.label}
           {field.isRequired && <span className="text-destructive ml-0.5">*</span>}
         </FieldLabel>
@@ -232,7 +226,7 @@ export function FormFieldRenderer({
                 className="p-1 rounded-md transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
                 onMouseEnter={() => setHoverRating(star)}
                 onMouseLeave={() => setHoverRating(0)}
-                onClick={() => setValue(field.labelKey, String(star), { shouldValidate: true })}
+                onClick={() => setValue(field.id, String(star), { shouldValidate: true })}
                 title={`${star} star`}
               >
                 <StarIcon
@@ -270,13 +264,13 @@ export function FormFieldRenderer({
   };
 
   const inputType = inputTypeMap[field.type] || "text";
-  const textVal = (watch(field.labelKey) as string) || "";
+  const textVal = (watch(field.id) as string) || "";
   const isTextType = field.type === "TEXT";
 
   return (
     <Field data-invalid={!!error}>
       <div className="flex items-center justify-between">
-        <FieldLabel htmlFor={field.labelKey}>
+        <FieldLabel htmlFor={field.id}>
           {field.label}
           {field.isRequired && <span className="text-destructive ml-0.5">*</span>}
         </FieldLabel>
@@ -284,12 +278,12 @@ export function FormFieldRenderer({
       </div>
       {field.description && <FieldDescription>{field.description}</FieldDescription>}
       <Input
-        id={field.labelKey}
+        id={field.id}
         type={inputType}
         placeholder={field.placeholder ?? undefined}
         maxLength={isTextType ? 250 : undefined}
         aria-invalid={!!error}
-        {...register(field.labelKey, {
+        {...register(field.id, {
           ...rules,
           ...(isTextType
             ? {

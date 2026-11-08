@@ -3,7 +3,6 @@
 import { useState } from "react";
 import {
   IconQrcode,
-  IconSparkles,
   IconTerminal2,
   IconForms,
   IconLock,
@@ -34,27 +33,14 @@ export function FeaturesBentoSection() {
       className="py-20 md:py-28 relative bg-background text-foreground border-t border-border/40 overflow-hidden"
     >
       {/* Ambient Atmospheric Light Beam */}
-      <div className="pointer-events-none absolute inset-0 -z-10 flex flex-col items-center overflow-hidden">
-        <div className="h-64 w-[80%] max-w-4xl rounded-full bg-gradient-to-b from-lime-500/10 via-emerald-500/5 to-transparent dark:from-[#CCFF00]/12 dark:via-[#CCFF00]/3 dark:to-transparent blur-[120px] -translate-y-1/2" />
-      </div>
+      <div className="pointer-events-none absolute inset-0 -z-10 flex flex-col items-center overflow-hidden"></div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header with Metallic & Citron Text Gradients */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <Badge
-            variant="outline"
-            className="text-xs px-3.5 py-1 border-lime-600/30 dark:border-[#CCFF00]/30 bg-gradient-to-r from-lime-500/10 via-emerald-500/10 to-lime-500/5 dark:from-[#CCFF00]/15 dark:via-[#CCFF00]/10 dark:to-[#CCFF00]/5 text-lime-800 dark:text-[#CCFF00] gap-1.5 mb-4 shadow-xs font-medium"
-          >
-            <IconSparkles className="size-3.5" />
-            <span>Living Micro-Tools</span>
-          </Badge>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            <span className="bg-gradient-to-b from-foreground via-foreground/95 to-foreground/75 bg-clip-text text-transparent">
-              Engineered for high engagement &amp;{" "}
-            </span>
-            <span className="bg-gradient-to-r from-lime-600 via-emerald-600 to-lime-700 dark:from-[#CCFF00] dark:via-[#E2FF66] dark:to-[#A3E635] bg-clip-text text-transparent">
-              zero drop-off.
-            </span>
+            <span className="text-foreground">Engineered for high engagement &amp; </span>
+            <span className="text-foreground">zero drop-off.</span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
             Everything you need to craft viral conversational surveys, print high-res QR codes, and
@@ -67,7 +53,6 @@ export function FeaturesBentoSection() {
           {/* WIDGET 1: Interactive Live QR Code Studio (Spans 2 cols on md) */}
           <div className="md:col-span-2 rounded-2xl border border-border/80 bg-card p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 transition-all duration-300 shadow-xs">
             {/* Top Chamfered Light Sheen */}
-            <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-lime-600/60 dark:via-[#CCFF00]/70 to-transparent opacity-75 group-hover:opacity-100 transition-opacity" />
 
             <div>
               <div className="flex items-center justify-between mb-4">
@@ -187,11 +172,10 @@ export function FeaturesBentoSection() {
           {/* WIDGET 2: Simulated Live Webhook Terminal */}
           <div className="rounded-2xl border border-border/80 bg-card p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 transition-all duration-300 shadow-xs">
             {/* Top Chamfered Light Sheen */}
-            <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent opacity-75 group-hover:opacity-100 transition-opacity" />
 
             <div>
               <div className="flex items-center gap-3 mb-4">
-                <div className="size-10 rounded-xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 text-emerald-500 border border-emerald-500/30 flex items-center justify-center">
+                <div className="size-10 rounded-xl text-emerald-500 border border-emerald-500/30 flex items-center justify-center bg-muted">
                   <IconTerminal2 className="size-5" />
                 </div>
                 <div>
@@ -227,7 +211,6 @@ export function FeaturesBentoSection() {
           {/* WIDGET 3: 14 Field Types Cloud */}
           <div className="rounded-2xl border border-border/80 bg-card p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 transition-all duration-300 shadow-xs">
             {/* Top Chamfered Light Sheen */}
-            <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent opacity-75 group-hover:opacity-100 transition-opacity" />
 
             <div>
               <div className="flex items-center gap-3 mb-4">
@@ -278,7 +261,6 @@ export function FeaturesBentoSection() {
           {/* WIDGET 4: Kinetic Keyboard Navigation */}
           <div className="rounded-2xl border border-border/80 bg-card p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 transition-all duration-300 shadow-xs">
             {/* Top Chamfered Light Sheen */}
-            <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-lime-600/60 dark:via-[#CCFF00]/70 to-transparent opacity-75 group-hover:opacity-100 transition-opacity" />
 
             <div>
               <div className="flex items-center gap-3 mb-4">
@@ -320,11 +302,10 @@ export function FeaturesBentoSection() {
           {/* WIDGET 5: Access Protection & Capacity Caps */}
           <div className="rounded-2xl border border-border/80 bg-card p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 transition-all duration-300 shadow-xs">
             {/* Top Chamfered Light Sheen */}
-            <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-amber-500/50 to-transparent opacity-75 group-hover:opacity-100 transition-opacity" />
 
             <div>
               <div className="flex items-center gap-3 mb-4">
-                <div className="size-10 rounded-xl bg-gradient-to-br from-amber-500/20 to-amber-500/5 text-amber-500 border border-amber-500/30 flex items-center justify-center">
+                <div className="size-10 rounded-xl text-amber-500 border border-amber-500/30 flex items-center justify-center bg-muted">
                   <IconLock className="size-5" />
                 </div>
                 <div>

@@ -13,7 +13,7 @@ import {
   IconSparkles,
 } from "@tabler/icons-react";
 import { toast } from "sonner";
-import { cn } from "~/lib/utils";
+import { cn, safeRedirectPath } from "~/lib/utils";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Badge } from "~/components/ui/badge";
@@ -42,7 +42,7 @@ export function LoginForm({
 
   useEffect(() => {
     if (!isUserLoading && user) {
-      router.replace(redirectUrl.startsWith("/") ? redirectUrl : "/dashboard");
+      router.replace(safeRedirectPath(redirectUrl));
     }
   }, [user, isUserLoading, router, redirectUrl]);
 
@@ -65,7 +65,7 @@ export function LoginForm({
         password: values.password,
       });
       toast.success("Welcome back! Redirecting to dashboard...");
-      router.replace(redirectUrl.startsWith("/") ? redirectUrl : "/dashboard");
+      router.replace(safeRedirectPath(redirectUrl));
     } catch (err: unknown) {
       const parsed = parseAuthErrorMessage(err);
       setErrorBanner(parsed);

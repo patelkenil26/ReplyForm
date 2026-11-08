@@ -21,7 +21,7 @@
         if (iframe.contentWindow === event.source) {
           iframe.style.height = newHeight + 8 + "px";
         }
-      } catch (e) {
+      } catch {
         // Fallback matching if cross-origin access restricts contentWindow comparison
         iframe.style.height = newHeight + 8 + "px";
       }

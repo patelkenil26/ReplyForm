@@ -98,7 +98,7 @@ export function createSeoMetadata({
 export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: "Conversational Form Builder | ChaiForm by Kenil Patel",
+    default: "Form Builder | ChaiForm by Kenil Patel",
     template: "%s | ChaiForm",
   },
   description: SITE_CONFIG.description,
@@ -118,13 +118,13 @@ export const rootMetadata: Metadata = {
 
 /** Homepage (Landing Page) Metadata */
 export const homeMetadata: Metadata = createSeoMetadata({
-  title: "Conversational Form Builder | ChaiForm by Kenil Patel",
+  title: "Form Builder | ChaiForm by Kenil Patel",
   description:
-    "Build fluid conversational forms, surveys, and quizzes with 1-question-at-a-time focus. 14 input field types, instant QR codes, and live analytics. Try free.",
+    "Build forms, surveys and quizzes with drag and drop. 14 input field types, instant QR codes, and live analytics. Try free.",
   path: "",
   keywords: [
     "chaiform kenil patel",
-    "conversational form builder free",
+    "form builder free",
     "typeform alternative open source",
     "google forms alternative modern",
   ],
@@ -132,9 +132,9 @@ export const homeMetadata: Metadata = createSeoMetadata({
 
 /** Templates Gallery Page Metadata */
 export const templatesMetadata: Metadata = createSeoMetadata({
-  title: "Free Conversational Form & Survey Templates | ChaiForm",
+  title: "Free Form & Survey Templates | ChaiForm",
   description:
-    "Free conversational form templates for customer feedback, event RSVPs, job applications, and quizzes. Preview and clone to your account in 1 click.",
+    "Free form templates for customer feedback, event RSVPs, job applications, and quizzes. Preview and clone to your account in 1 click.",
   path: "/templates",
   keywords: [
     "free form templates",
@@ -154,7 +154,7 @@ export const pricingMetadata: Metadata = createSeoMetadata({
   keywords: [
     "chaiform pricing",
     "typeform alternative cheap",
-    "free conversational form builder",
+    "free form builder",
     "pro form builder plan",
   ],
 });
@@ -163,7 +163,7 @@ export const pricingMetadata: Metadata = createSeoMetadata({
 export const featuresMetadata: Metadata = createSeoMetadata({
   title: "ChaiForm Features: 14 Input Types, QR Studio & Logic | ChaiForm",
   description:
-    "Explore the complete ChaiForm conversational feature suite: 14 field types, keyboard-first navigation, print-ready QR codes, and password gating.",
+    "Explore the complete ChaiForm feature suite: 14 field types, keyboard-first navigation, print-ready QR codes, and password gating.",
   path: "/features",
   keywords: [
     "conversational form features",
@@ -200,15 +200,14 @@ export const loginMetadata: Metadata = createSeoMetadata({
 export const signupMetadata: Metadata = createSeoMetadata({
   title: "Sign Up Free: Build Conversational Forms | ChaiForm",
   description:
-    "Create your free ChaiForm account in under 60 seconds. Build conversational forms with zero credit card required.",
+    "Create your free ChaiForm account in minutes. Build forms with no credit card required.",
   path: "/signup",
 });
 
 /** Terms of Service Page Metadata */
 export const termsMetadata: Metadata = createSeoMetadata({
   title: "Terms of Service | ChaiForm",
-  description:
-    "Read the Terms of Service governing your use of ChaiForm's conversational form builder.",
+  description: "Read the Terms of Service governing your use of ChaiForm's form builder.",
   path: "/terms",
 });
 

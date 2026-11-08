@@ -1,5 +1,5 @@
-import db, { and, asc, count, desc, eq, ilike, inArray, ne, or } from "@repo/database";
-import { generateSalt, generateHash } from "../utils/crypto";
+import db, { and, asc, count, desc, eq, ilike, inArray, isNull, ne, or, sql } from "@repo/database";
+import { generateSalt, generateHash, safeEqual } from "../utils/crypto";
 import {
   createFormInput,
   CreateFormInputType,
@@ -74,12 +74,12 @@ class FormService {
     const existingFormsRes = await db
       .select({ count: count() })
       .from(formsTable)
-      .where(eq(formsTable.createdBy, createdBy));
+      .where(and(eq(formsTable.createdBy, createdBy), eq(formsTable.isArchived, false)));
 
     const currentFormsCount = Number(existingFormsRes[0]?.count ?? 0);
     if (currentFormsCount >= MAX_USER_FORMS_LIMIT) {
       throw new BadRequestError(
-        `Workspace form limit reached. You can create up to ${MAX_USER_FORMS_LIMIT} forms in beta. Please delete an older form to create a new one.`,
+        `Workspace form limit reached. You can create up to ${MAX_USER_FORMS_LIMIT} forms in beta. Please archive an older form to create a new one.`,
       );
     }
 
@@ -179,7 +179,7 @@ class FormService {
     }));
   }
 
-  public async getFormById(payload: GetFormByIdInputType) {
+  public async getFormById(payload: GetFormByIdInputType, viewerId?: string) {
     const { formId, password } = await getFormByIdInput.parseAsync(payload);
 
     // Check if formId is a UUID or a custom slug
@@ -203,6 +203,7 @@ class FormService {
         slug: formsTable.slug,
         passwordHash: formsTable.passwordHash,
         passwordSalt: formsTable.passwordSalt,
+        createdBy: formsTable.createdBy,
         views: formsTable.views,
         submitButtonText: formsTable.submitButtonText,
         thankYouTitle: formsTable.thankYouTitle,
@@ -253,6 +254,7 @@ class FormService {
       slug,
       passwordHash,
       passwordSalt,
+      createdBy,
       views,
       submitButtonText,
       thankYouTitle,
@@ -273,16 +275,18 @@ class FormService {
       updatedAt,
     } = rows[0]!;
 
+    const isOwner = Boolean(viewerId && createdBy === viewerId);
     const isPasswordProtected = Boolean(passwordHash);
     let isUnlocked = true;
+    // With a LEFT JOIN, a form without fields yields a null `field` object.
     let fields = rows
-      .filter((r) => r.field?.id !== null)
-      .map((r) => r.field as NonNullable<typeof r.field>);
+      .map((r) => r.field)
+      .filter((f): f is NonNullable<typeof f> => Boolean(f && f.id));
 
-    if (isPasswordProtected) {
+    if (isPasswordProtected && !isOwner) {
       if (password) {
         const enteredHash = generateHash(passwordSalt!, password);
-        if (enteredHash !== passwordHash) {
+        if (!safeEqual(enteredHash, passwordHash!)) {
           throw new UnauthorizedError("Invalid form password");
         }
         isUnlocked = true;
@@ -302,6 +306,9 @@ class FormService {
     const isExpired = closesAt ? new Date() > new Date(closesAt) : false;
     const isLimitReached = responseLimit ? submissionCount >= responseLimit : false;
     const isOpen = isPublished && !isExpired && !isLimitReached && !isArchived;
+
+    // Drafts / closed forms must not leak their questions to anyone but the owner.
+    if (!isOpen && !isOwner) fields = [];
 
     return {
       id,
@@ -455,6 +462,10 @@ class FormService {
       }
     }
 
+    if (Object.keys(updateData).length === 0) {
+      throw new BadRequestError("No changes provided");
+    }
+
     const result = await db
       .update(formsTable)
       .set(updateData)
@@ -526,6 +537,7 @@ class FormService {
       eq(formsTable.visibility, "PUBLIC"),
       eq(formsTable.isPublished, true),
       eq(formsTable.isArchived, false),
+      isNull(formsTable.passwordHash),
     ];
 
     if (filter?.category && filter.category !== "ALL") {
@@ -533,7 +545,7 @@ class FormService {
     }
 
     if (filter?.search && filter.search.trim() !== "") {
-      const term = `%${filter.search.trim()}%`;
+      const term = `%${filter.search.trim().replace(/[\\%_]/g, "\\$&")}%`;
       conditions.push(or(ilike(formsTable.title, term), ilike(formsTable.description, term))!);
     }
 
@@ -586,12 +598,12 @@ class FormService {
     const existingFormsRes = await db
       .select({ count: count() })
       .from(formsTable)
-      .where(eq(formsTable.createdBy, userId));
+      .where(and(eq(formsTable.createdBy, userId), eq(formsTable.isArchived, false)));
 
     const currentFormsCount = Number(existingFormsRes[0]?.count ?? 0);
     if (currentFormsCount >= MAX_USER_FORMS_LIMIT) {
       throw new BadRequestError(
-        `Workspace form limit reached. You can create up to ${MAX_USER_FORMS_LIMIT} forms in beta. Please delete an older form to clone or use a template.`,
+        `Workspace form limit reached. You can create up to ${MAX_USER_FORMS_LIMIT} forms in beta. Please archive an older form to clone or use a template.`,
       );
     }
 
@@ -603,6 +615,8 @@ class FormService {
             eq(formsTable.id, formId),
             eq(formsTable.visibility, "PUBLIC"),
             eq(formsTable.isPublished, true),
+            eq(formsTable.isArchived, false),
+            isNull(formsTable.passwordHash),
           ),
         )
       : and(eq(formsTable.id, formId), eq(formsTable.createdBy, userId));
@@ -630,11 +644,27 @@ class FormService {
         category: original.category,
         visibility: "UNLISTED",
         isPublished: false, // Start as draft for safety
-        closesAt: original.closesAt,
+        // An already-expired close date would make the copy unusable immediately
+        closesAt: original.closesAt && original.closesAt > new Date() ? original.closesAt : null,
         responseLimit: original.responseLimit,
         slug: null, // Slugs must be unique, creator can customize later
         isArchived: false,
         createdBy: userId,
+        submitButtonText: original.submitButtonText,
+        thankYouTitle: original.thankYouTitle,
+        thankYouDescription: original.thankYouDescription,
+        thankYouButtonText: original.thankYouButtonText,
+        thankYouButtonUrl: original.thankYouButtonUrl,
+        autoRedirectUrl: original.autoRedirectUrl,
+        showWelcomeScreen: original.showWelcomeScreen,
+        welcomeTitle: original.welcomeTitle,
+        welcomeDescription: original.welcomeDescription,
+        welcomeButtonText: original.welcomeButtonText,
+        estimatedTime: original.estimatedTime,
+        themePreset: original.themePreset,
+        customBgColor: original.customBgColor,
+        customTextColor: original.customTextColor,
+        customAccentColor: original.customAccentColor,
       })
       .returning({ id: formsTable.id });
 
@@ -692,17 +722,17 @@ class FormService {
       ? or(eq(formsTable.id, formId), eq(formsTable.slug, formId))
       : eq(formsTable.slug, formId);
 
-    const [form] = await db
-      .select({ id: formsTable.id, views: formsTable.views })
-      .from(formsTable)
-      .where(condition);
+    // Single atomic UPDATE so concurrent visitors never overwrite each other's increment.
+    // Views of drafts/archived forms are not counted.
+    const [updated] = await db
+      .update(formsTable)
+      .set({ views: sql`${formsTable.views} + 1` })
+      .where(and(condition, eq(formsTable.isPublished, true), eq(formsTable.isArchived, false)))
+      .returning({ views: formsTable.views });
 
-    if (!form) return { success: false, views: 0 };
+    if (!updated) return { success: false, views: 0 };
 
-    const nextViews = (form.views ?? 0) + 1;
-    await db.update(formsTable).set({ views: nextViews }).where(eq(formsTable.id, form.id));
-
-    return { success: true, views: nextViews };
+    return { success: true, views: updated.views };
   }
 }
 

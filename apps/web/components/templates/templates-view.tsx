@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   IconSearch,
@@ -9,7 +8,6 @@ import {
   IconSparkles,
   IconFilter,
   IconX,
-  IconPlus,
   IconChartBar,
   IconMessageDots,
   IconCalendarEvent,
@@ -51,7 +49,7 @@ export function TemplatesView() {
   const router = useRouter();
   const { user } = useUser();
   const { forms } = useListForms();
-  const { useTemplateAsync } = useUseTemplate();
+  const { applyTemplateAsync } = useUseTemplate();
 
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState("");
@@ -64,7 +62,10 @@ export function TemplatesView() {
 
   // Fetch all templates with React Query
   const { publicForms, isLoading } = useListPublicForms();
-  const allForms = (publicForms as PublicTemplateItem[] | undefined) ?? [];
+  const allForms = useMemo(
+    () => (publicForms as PublicTemplateItem[] | undefined) ?? [],
+    [publicForms],
+  );
 
   // Count items per category
   const folderCounts = useMemo(() => {
@@ -131,7 +132,7 @@ export function TemplatesView() {
 
     setCloningId(templateId);
     try {
-      const res = await useTemplateAsync({ formId: templateId });
+      const res = await applyTemplateAsync({ formId: templateId });
       toast.success("Template cloned to your forms!");
       setPreviewOpen(false);
       router.push(`/forms/${res.id}`);

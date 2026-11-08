@@ -13,6 +13,16 @@ export const formCategorySchema = z.enum([
 ]);
 export type FormCategoryType = z.infer<typeof formCategorySchema>;
 
+/** Only http(s) URLs are allowed (blocks javascript:, data: etc.). Empty string means "unset". */
+const httpUrl = (max: number) =>
+  z
+    .string()
+    .max(max)
+    .refine(
+      (v) => v === "" || /^https?:\/\/[^\s]+$/i.test(v),
+      "URL must start with http:// or https://",
+    );
+
 export const slugSchema = z
   .string()
   .min(3, "Slug must be at least 3 characters")
@@ -116,15 +126,11 @@ export const updateFormSettingsInput = z.object({
     .nullable()
     .optional()
     .describe("Custom action button text on Thank You screen"),
-  thankYouButtonUrl: z
-    .string()
-    .max(500)
+  thankYouButtonUrl: httpUrl(500)
     .nullable()
     .optional()
     .describe("Custom action button URL on Thank You screen"),
-  autoRedirectUrl: z
-    .string()
-    .max(500)
+  autoRedirectUrl: httpUrl(500)
     .nullable()
     .optional()
     .describe("Auto-redirect URL after form submission"),

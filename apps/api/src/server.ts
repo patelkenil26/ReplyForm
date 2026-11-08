@@ -26,7 +26,9 @@ const allowedOrigins = [
   "https://kenilpatel.in",
   "https://chaiform.kenilpatel.in",
   "http://localhost:3000",
-].filter(Boolean);
+]
+  .filter(Boolean)
+  .map((o) => o.replace(/\/+$/, ""));
 
 const corsOptions: cors.CorsOptions = {
   origin: (origin, callback) => {
@@ -34,7 +36,8 @@ const corsOptions: cors.CorsOptions = {
     if (!origin || allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
-    return callback(null, true);
+    // Unknown origins must NOT receive credentialed CORS access
+    return callback(null, false);
   },
   credentials: true,
   methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
@@ -54,7 +57,7 @@ app.use(cors(corsOptions));
 
 app.use(cookieParser());
 
-app.use(express.json());
+app.use(express.json({ limit: "1mb" }));
 
 app.get("/", (req, res) => {
   return res.json({ message: " is up and running..." });

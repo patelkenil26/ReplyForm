@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import {
   IconLoader2,
@@ -32,7 +31,6 @@ export function ResetPasswordForm({
   initialToken = "",
   ...props
 }: React.ComponentProps<"div"> & { initialToken?: string }) {
-  const router = useRouter();
   const tokenFromUrl = initialToken;
 
   const { resetPasswordAsync } = useResetPassword();
@@ -175,15 +173,15 @@ export function ResetPasswordForm({
             <Input
               id="newPassword"
               type={showPassword ? "text" : "password"}
-              placeholder="Minimum 6 characters"
+              placeholder="Minimum 8 characters"
               required
               minLength={6}
               className="h-11 pr-11 border-border/80 bg-background/80 text-sm focus-visible:ring-2 focus-visible:ring-lime-600/40 dark:focus-visible:ring-[#CCFF00]/40 transition-all font-sans rounded-xl"
               {...register("newPassword", {
                 required: "New password is required",
                 minLength: {
-                  value: 6,
-                  message: "Password must be at least 6 characters",
+                  value: 8,
+                  message: "Password must be at least 8 characters",
                 },
               })}
             />

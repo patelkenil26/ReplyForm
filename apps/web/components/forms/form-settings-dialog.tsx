@@ -12,7 +12,6 @@ import {
   IconLoader2,
   IconSparkles,
   IconSend,
-  IconExternalLink,
   IconHourglass,
   IconCheck,
   IconShieldLock,

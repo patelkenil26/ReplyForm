@@ -9,13 +9,11 @@ import {
   IconBriefcase,
   IconCheck,
   IconArrowRight,
-  IconSparkles,
   IconCornerDownLeft,
   IconStarFilled,
   IconQrcode,
   IconUpload,
   IconShieldCheck,
-  IconDeviceLaptop,
 } from "@tabler/icons-react";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
@@ -120,13 +118,6 @@ export function UseCasesSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <Badge
-            variant="outline"
-            className="text-xs px-3.5 py-1 border-lime-600/30 dark:border-[#CCFF00]/30 bg-lime-500/10 dark:bg-[#CCFF00]/10 text-lime-800 dark:text-[#CCFF00] gap-1.5 mb-4 shadow-xs font-semibold"
-          >
-            <IconSparkles className="size-3.5" />
-            <span>Built For Your Workflow</span>
-          </Badge>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
             Built for how you collect data.
           </h2>
@@ -173,7 +164,6 @@ export function UseCasesSection() {
         {/* Dual-Column Interactive Stage */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center rounded-2xl border border-border/80 bg-card p-6 sm:p-10 shadow-xl relative overflow-hidden">
           {/* Top Hairline Beam Glow */}
-          <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-lime-600/60 dark:via-[#CCFF00]/60 to-transparent" />
 
           {/* Left Column: Persona Details & Bullets */}
           <div className="lg:col-span-5 space-y-5">

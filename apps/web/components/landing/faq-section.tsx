@@ -1,41 +1,40 @@
 "use client";
 
 import { useState } from "react";
-import { IconChevronDown, IconHelpCircle } from "@tabler/icons-react";
-import { Badge } from "~/components/ui/badge";
+import { IconChevronDown } from "@tabler/icons-react";
 
 const FAQS = [
   {
-    q: "What is ChaiForm and how does it work?",
-    a: "ChaiForm is an open, high-converting conversational form and survey engine. Unlike traditional static forms that dump 20+ questions at once, ChaiForm presents one question at a time with smooth transitions and keyboard-first navigation (Enter, 1-9 shortcuts), producing up to 3.4x higher completion rates.",
+    q: "What is ChaiForm?",
+    a: "ChaiForm is a drag-and-drop form builder. You create a form, share it with a link, QR code or embed, and collect responses in a clean dashboard where you can search, filter and export them.",
   },
   {
-    q: "Is ChaiForm really a free alternative to Typeform?",
-    a: "Yes. ChaiForm offers a 100% free Starter tier with unlimited forms, 14 field types, instant QR codes, and 250 monthly submissions with zero credit card required. There are no surprise paywalls or hidden feature lock-ins.",
+    q: "Is it free?",
+    a: "Yes. You can sign up and start building without a credit card. While ChaiForm is in beta, each workspace can have up to 14 active forms — archive an older form to free up a slot.",
   },
   {
-    q: "What happens when I reach the 250 monthly response limit?",
-    a: "Your submissions are never deleted or discarded. Your quota automatically resets every 30 days. If your volume grows, you will receive an email notification and can upgrade to Pro for 10,000 monthly verified responses at any time.",
+    q: "Do people need an account to fill in my form?",
+    a: "No. Anyone with your form link can open it and submit answers on mobile or desktop, with no login or sign-up.",
   },
   {
-    q: "How does ChaiForm compare to Google Forms?",
-    a: "Google Forms presents tedious, long-scroll walls of text with high drop-off rates and zero branding control. ChaiForm combines distraction-free conversational UX, custom dark/light themes, print-ready QR codes, and real-time webhook streaming.",
+    q: "What kinds of questions can I add?",
+    a: "14 question types: short and long text, number, email, phone, URL, date, time, yes/no, password, dropdown, single choice, multiple choice and star rating. Any question can be marked required.",
   },
   {
-    q: "Do my respondents need to create an account or sign in?",
-    a: "No! Anyone with your form link can view, navigate, and submit answers instantly on mobile or desktop without any login, signup, or friction.",
+    q: "Can I embed a form on my own website?",
+    a: "Yes. Each form comes with an embed snippet (iframe) that resizes automatically, so it blends into Next.js, Webflow, WordPress or any page that accepts HTML.",
   },
   {
-    q: "Can I embed ChaiForm on my own website (Next.js, Webflow, WordPress)?",
-    a: "Yes! Every form generates a 1-line responsive embed snippet. We support React/Next.js native components, HTML iframes, and Webflow script blocks that match your typography with zero layout shifts.",
+    q: "Can I limit who can respond?",
+    a: "Yes. You can protect a form with a password, set a close date, cap the total number of responses, or unpublish it at any time.",
   },
   {
-    q: "Can I password-protect sensitive surveys or internal forms?",
-    a: "Yes. You can lock any form with a secure passcode. Respondents must enter the correct password before questions are revealed, making it ideal for internal executive surveys and confidential beta feedback.",
+    q: "How do I get my data out?",
+    a: "Open a form’s responses page and export everything as CSV (works with Excel and Google Sheets) or JSON with one click.",
   },
   {
-    q: "How do I export my data to Excel or Google Sheets?",
-    a: "In your creator dashboard response hub, you can export all submissions with 1-click as clean CSV (compatible with Google Sheets, Microsoft Excel, and Apple Numbers) or raw JSON payloads.",
+    q: "Can I start from a template?",
+    a: "Yes. Browse the templates gallery, preview the questions, and clone one into your workspace. Then edit it however you like.",
   },
 ];
 
@@ -54,13 +53,6 @@ export function FaqSection() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <Badge
-            variant="outline"
-            className="text-xs px-3.5 py-1 border-lime-600/30 dark:border-[#CCFF00]/30 bg-lime-500/10 dark:bg-[#CCFF00]/10 text-lime-800 dark:text-[#CCFF00] gap-1.5 mb-4 shadow-xs"
-          >
-            <IconHelpCircle className="size-3.5" />
-            <span>Got Questions?</span>
-          </Badge>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
             Frequently Asked Questions
           </h2>

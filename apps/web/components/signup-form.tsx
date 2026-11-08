@@ -15,7 +15,7 @@ import {
   IconArrowRight,
 } from "@tabler/icons-react";
 import { toast } from "sonner";
-import { cn } from "~/lib/utils";
+import { cn, safeRedirectPath } from "~/lib/utils";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Badge } from "~/components/ui/badge";
@@ -46,7 +46,7 @@ export function SignupForm({
 
   useEffect(() => {
     if (!isUserLoading && user) {
-      router.replace(redirectUrl.startsWith("/") ? redirectUrl : "/dashboard");
+      router.replace(safeRedirectPath(redirectUrl));
     }
   }, [user, isUserLoading, router, redirectUrl]);
 
@@ -106,7 +106,7 @@ export function SignupForm({
         password: values.password,
       });
       toast.success("Account created successfully! Welcome to ChaiForm.");
-      router.replace(redirectUrl.startsWith("/") ? redirectUrl : "/dashboard");
+      router.replace(safeRedirectPath(redirectUrl));
     } catch (err: unknown) {
       const parsed = parseAuthErrorMessage(err);
       setErrorBanner(parsed);

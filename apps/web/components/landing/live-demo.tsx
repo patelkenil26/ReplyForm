@@ -11,7 +11,6 @@ import {
   IconRefresh,
   IconLock,
   IconCode,
-  IconDeviceLaptop,
   IconBolt,
   IconCornerDownLeft,
 } from "@tabler/icons-react";
@@ -41,7 +40,9 @@ export function LiveDemoSection() {
           spread: 70,
           origin: { y: 0.6 },
         });
-      } catch {}
+      } catch {
+        // confetti is purely decorative; ignore failures
+      }
     }
   };
 

@@ -41,7 +41,7 @@ export interface NavUserProps {
   onOpenSettings?: () => void;
 }
 
-export function NavUser({ user, onOpenSettings }: NavUserProps) {
+export function NavUser({ user }: NavUserProps) {
   const { isMobile, setOpenMobile } = useSidebar();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const { signOutAsync } = useSignOut();

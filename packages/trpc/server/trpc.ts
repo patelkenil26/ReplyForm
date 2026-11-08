@@ -1,7 +1,7 @@
 import { initTRPC, TRPCError } from "@trpc/server";
 import { OpenApiMeta } from "trpc-to-openapi";
 
-import { createContext } from "./context";
+import { createContext, type TRPCCtxUser } from "./context";
 import { getAuthenticationCookie } from "./utils/cookie";
 import { userService } from "./services";
 import { isAppError } from "@repo/services/errors";
@@ -71,7 +71,7 @@ export const router = tRPCContext.router;
 
 export const publicProcedure = tRPCContext.procedure.use(domainErrorMiddleware);
 
-export const authenticatedProcedure = publicProcedure.use(async options => {
+export const authenticatedProcedure = publicProcedure.use(async (options) => {
   const { ctx } = options;
 
   const userToken = getAuthenticationCookie(ctx);
@@ -91,4 +91,25 @@ export const authenticatedProcedure = publicProcedure.use(async options => {
       user: { id },
     },
   });
+});
+
+/**
+ * Like `publicProcedure`, but if a valid session cookie is present the user is attached to
+ * `ctx.user`. A missing or invalid cookie is NOT an error (anonymous visitors are allowed).
+ */
+export const optionalAuthProcedure = publicProcedure.use(async (options) => {
+  const { ctx } = options;
+  const userToken = getAuthenticationCookie(ctx);
+
+  let user: TRPCCtxUser | undefined;
+  if (userToken) {
+    try {
+      const { id } = await userService.verifyAndDecodeUserToken(userToken);
+      user = { id };
+    } catch {
+      user = undefined;
+    }
+  }
+
+  return options.next({ ctx: { ...ctx, user } });
 });
