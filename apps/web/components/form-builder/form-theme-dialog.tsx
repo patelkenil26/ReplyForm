@@ -146,7 +146,7 @@ export function FormThemeDialog({
         <DialogHeader className="space-y-1">
           <div className="flex items-center justify-between">
             <DialogTitle className="flex items-center gap-2 text-base sm:text-lg font-bold tracking-tight">
-              <IconPalette className="size-5 text-lime-600 dark:text-brand" />
+              <IconPalette className="size-5 text-foreground" />
               <span>Form Design & Theme Customizer</span>
             </DialogTitle>
           </div>
@@ -244,7 +244,7 @@ export function FormThemeDialog({
                 value="presets"
                 className="text-xs font-medium gap-1.5 py-1.5 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-2xs rounded-lg cursor-pointer truncate"
               >
-                <IconColorSwatch className="size-3.5 text-lime-600 dark:text-brand shrink-0" />
+                <IconColorSwatch className="size-3.5 text-foreground shrink-0" />
                 <span className="truncate">Presets ({FORM_THEME_PRESETS.length})</span>
               </TabsTrigger>
               <TabsTrigger
@@ -268,7 +268,7 @@ export function FormThemeDialog({
                       onClick={() => setSelectedPresetId(preset.id)}
                       className={`relative flex flex-col justify-between p-3 rounded-xl border cursor-pointer transition-all duration-200 select-none group hover:scale-[1.01] ${
                         isSelected
-                          ? "ring-2 ring-lime-500 border-lime-500 shadow-md bg-card"
+                          ? "ring-2 ring-foreground border-foreground shadow-md bg-card"
                           : "border-border/70 hover:border-border/90 bg-card/70 hover:bg-card"
                       }`}
                     >
@@ -285,7 +285,7 @@ export function FormThemeDialog({
                         <div
                           className={`size-4.5 rounded-full flex items-center justify-center shrink-0 transition-all ${
                             isSelected
-                              ? "bg-lime-500 text-black dark:text-black shadow-xs"
+                              ? "bg-foreground text-background shadow-xs"
                               : "border border-border/80 text-transparent group-hover:border-border"
                           }`}
                         >
@@ -386,7 +386,7 @@ export function FormThemeDialog({
                       <Badge
                         key={swatch.label}
                         variant="outline"
-                        className="text-[10px] cursor-pointer hover:border-lime-500/60 transition gap-1"
+                        className="text-[10px] cursor-pointer hover:border-foreground/40 transition gap-1"
                         onClick={() => setCustomBg(swatch.css)}
                       >
                         <span

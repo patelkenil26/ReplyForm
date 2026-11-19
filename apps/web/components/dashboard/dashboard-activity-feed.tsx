@@ -40,10 +40,8 @@ export function DashboardActivityFeed({ submissions, isLoading }: DashboardActiv
               <IconInbox className="size-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold tracking-tight text-foreground">
-                Recent Submissions
-              </h3>
-              <p className="text-[11px] text-muted-foreground">Live respondent answers stream</p>
+              <h3 className="text-sm font-bold tracking-tight text-foreground">Latest responses</h3>
+              <p className="text-[11px] text-muted-foreground">Newest answers from your forms</p>
             </div>
           </div>
         </div>
@@ -84,10 +82,9 @@ export function DashboardActivityFeed({ submissions, isLoading }: DashboardActiv
           >
             <IconInbox className="size-4.5" />
           </div>
-          <h4 className="text-xs font-semibold text-foreground">No submissions recorded yet</h4>
+          <h4 className="text-xs font-semibold text-foreground">No responses yet</h4>
           <p className="text-[11px] text-muted-foreground mt-0.5 max-w-xs leading-relaxed">
-            When someone completes any of your live forms, their submitted answers will appear here
-            in real-time.
+            When someone completes one of your live forms, it will show up here.
           </p>
         </div>
       ) : (
@@ -99,7 +96,7 @@ export function DashboardActivityFeed({ submissions, isLoading }: DashboardActiv
                 key={sub.id}
                 href={inspectHref}
                 title="Click to view full answer sheet"
-                className="group flex items-center justify-between p-2.5 rounded-xl border border-border/40 bg-muted/20 hover:bg-muted/40 hover:border-lime-500/30 transition-all cursor-pointer"
+                className="group flex items-center justify-between p-2.5 rounded-xl border border-border/40 bg-secondary/40 hover:bg-secondary hover:border-foreground/20 transition-all cursor-pointer"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="relative flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground group-hover:text-foreground transition-colors">
@@ -108,7 +105,7 @@ export function DashboardActivityFeed({ submissions, isLoading }: DashboardActiv
                   </div>
                   <div className="flex flex-col min-w-0">
                     <span
-                      className="font-semibold text-xs text-foreground truncate max-w-[140px] sm:max-w-[170px] group-hover:text-lime-400 transition-colors"
+                      className="font-semibold text-xs text-foreground truncate max-w-[140px] sm:max-w-[170px] transition-colors"
                       title={sub.formTitle || "Untitled Form"}
                     >
                       {sub.formTitle || "Untitled Form"}
@@ -120,7 +117,7 @@ export function DashboardActivityFeed({ submissions, isLoading }: DashboardActiv
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1 text-[11px] font-semibold text-muted-foreground group-hover:text-lime-400 transition-colors pl-2 shrink-0">
+                <div className="flex items-center gap-1 text-[11px] font-semibold text-muted-foreground group-hover:text-foreground transition-colors pl-2 shrink-0">
                   <span className="hidden sm:inline">Review</span>
                   <IconChevronRight className="size-3 group-hover:translate-x-0.5 transition-transform" />
                 </div>

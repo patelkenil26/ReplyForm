@@ -112,11 +112,11 @@ export function DashboardRecentForms({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <IconFolder className={`size-4.5 ${landingTheme.iconColor}`} />
-            <h2 className="text-base sm:text-lg font-bold tracking-tight">Your Forms</h2>
+            <IconFolder className="size-4.5 text-foreground" />
+            <h2 className="text-base sm:text-lg font-bold tracking-tight">Your forms</h2>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Manage questions, review incoming answers, and share public form links.
+            Edit, share, or check the answers for each form.
           </p>
         </div>
 
@@ -139,13 +139,13 @@ export function DashboardRecentForms({
       {totalForms > 0 && !isLoading && (
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
           {/* Segmented Filter Tabs */}
-          <div className="grid grid-cols-3 sm:inline-flex items-center rounded-lg border border-border/70 bg-muted/30 p-0.5 text-xs">
+          <div className="grid grid-cols-3 sm:inline-flex items-center rounded-full bg-secondary p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setFilterTab("all")}
-              className={`px-2.5 sm:px-3 py-1 rounded-md text-[11px] sm:text-xs font-medium transition-all text-center justify-center ${
+              className={`cursor-pointer px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium transition-all text-center justify-center ${
                 filterTab === "all"
-                  ? `bg-background text-foreground shadow-xs font-semibold ${landingTheme.primaryText}`
+                  ? "bg-card text-foreground shadow-xs font-semibold"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -154,9 +154,9 @@ export function DashboardRecentForms({
             <button
               type="button"
               onClick={() => setFilterTab("published")}
-              className={`px-2.5 sm:px-3 py-1 rounded-md text-[11px] sm:text-xs font-medium transition-all flex items-center justify-center gap-1.5 ${
+              className={`cursor-pointer px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium transition-all flex items-center justify-center gap-1.5 ${
                 filterTab === "published"
-                  ? "bg-background text-emerald-700 dark:text-emerald-400 shadow-xs font-semibold"
+                  ? "bg-card text-emerald-700 dark:text-emerald-400 shadow-xs font-semibold"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -166,9 +166,9 @@ export function DashboardRecentForms({
             <button
               type="button"
               onClick={() => setFilterTab("draft")}
-              className={`px-2.5 sm:px-3 py-1 rounded-md text-[11px] sm:text-xs font-medium transition-all text-center justify-center ${
+              className={`cursor-pointer px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium transition-all text-center justify-center ${
                 filterTab === "draft"
-                  ? "bg-background text-foreground shadow-xs font-semibold"
+                  ? "bg-card text-foreground shadow-xs font-semibold"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -184,7 +184,7 @@ export function DashboardRecentForms({
               placeholder="Search by form name..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-8 pl-8 text-xs bg-muted/20 border-border/60 focus-visible:ring-lime-500/30"
+              className="h-8 pl-8 text-xs bg-card border-border/60"
             />
           </div>
         </div>
@@ -274,7 +274,7 @@ export function DashboardRecentForms({
               setSearchQuery("");
               setFilterTab("all");
             }}
-            className="mt-2 text-xs text-lime-700 dark:text-brand hover:underline font-semibold"
+            className="mt-2 text-xs text-foreground hover:underline font-semibold"
           >
             Clear Search Filter
           </Button>

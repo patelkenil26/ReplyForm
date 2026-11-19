@@ -36,15 +36,14 @@ export function BuilderEmptyCanvas({
           : "border-border/60 bg-card/20 hover:border-border/80"
       }`}
     >
-      <div className="size-12 rounded-2xl bg-lime-500/10 dark:bg-brand/10 border border-lime-500/20 text-lime-700 dark:text-brand flex items-center justify-center mb-3 shadow-xs">
+      <div className="size-12 rounded-2xl bg-secondary border border-border text-foreground flex items-center justify-center mb-3 shadow-xs">
         <IconSparkles className="size-6" />
       </div>
       <h3 className="text-base font-semibold text-foreground tracking-tight">
-        Your Form is Ready to Build
+        Add your first question
       </h3>
-      <p className="text-xs text-muted-foreground mt-1 max-w-md text-center leading-relaxed">
-        Choose a quick starter question below, click Add Question, or drag field types from the
-        toolbox.
+      <p className="text-sm text-muted-foreground mt-1 max-w-md text-center leading-relaxed">
+        Pick a common question type below, or choose any type from the list on the right.
       </p>
 
       {/* Primary CTA Button */}
@@ -54,7 +53,7 @@ export function BuilderEmptyCanvas({
         className={`mt-4 gap-1.5 ${landingTheme.primaryButton}`}
       >
         <IconPlus className="size-4" />
-        <span>Add First Question</span>
+        <span>Add a text question</span>
       </Button>
 
       {/* Quick Starter Chips */}
@@ -66,9 +65,9 @@ export function BuilderEmptyCanvas({
               key={chip.type}
               type="button"
               onClick={() => onAddFirstQuestion(chip.type)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-background hover:bg-muted/80 text-foreground border border-border/70 hover:border-lime-500/40 dark:hover:border-brand/40 transition-colors shadow-2xs active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-card hover:bg-secondary text-foreground border border-border/70 transition-colors active:scale-[0.98] cursor-pointer"
             >
-              <Icon className="size-3.5 text-lime-600 dark:text-brand" />
+              <Icon className="size-3.5 text-foreground" />
               <span>+ {chip.label}</span>
             </button>
           );

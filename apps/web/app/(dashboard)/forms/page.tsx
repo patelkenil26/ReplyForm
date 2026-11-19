@@ -2,25 +2,10 @@
 
 import { useMemo, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import {
-  IconPlus,
-  IconArchive,
-  IconLayoutList,
-  IconSearch,
-  IconX,
-  IconSparkles,
-} from "@tabler/icons-react";
+import { IconPlus, IconArchive, IconLayoutList, IconSearch, IconX } from "@tabler/icons-react";
 import { toast } from "sonner";
 import { Button } from "~/components/ui/button";
-import { Badge } from "~/components/ui/badge";
 import { Input } from "~/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "~/components/ui/select";
 import { QrCodeDialog } from "~/components/qr-code-dialog";
 import { CreateFormDialog, type CreateFormValues } from "~/components/forms/create-form-dialog";
 import { FormsTable, type FormListItem } from "~/components/forms/forms-table";
@@ -184,148 +169,105 @@ export default function FormsPage() {
 
   return (
     <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8 w-full animate-in fade-in duration-300">
-      {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-            <Badge
-              variant="outline"
-              className={`text-[11px] px-2.5 py-0.5 gap-1.5 font-medium ${landingTheme.dashboardBadge}`}
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Forms</h1>
+          <p className="text-sm text-muted-foreground mt-1">
+            Create, publish and share your forms.{" "}
+            <span
+              className={
+                activeForms.length >= MAX_FORMS_LIMIT ? "text-amber-600 font-semibold" : undefined
+              }
             >
-              <IconSparkles className={`size-3 ${landingTheme.iconColor}`} />
-              <span>Form Directory</span>
-            </Badge>
-            <Badge
-              variant="outline"
-              className={`text-[10px] font-mono px-2 py-0.5 border-border/80 bg-muted/40 ${
-                activeForms.length >= MAX_FORMS_LIMIT
-                  ? "text-amber-500 border-amber-500/30"
-                  : "text-muted-foreground"
-              }`}
-            >
-              <span>
-                Capacity: {activeForms.length} / {MAX_FORMS_LIMIT}
-              </span>
-            </Badge>
-          </div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight">
-            Your <span className={landingTheme.gradientText}>Forms</span>
-          </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-            Manage, publish, duplicate, inspect analytics, and organize all your forms.
+              {activeForms.length} of {MAX_FORMS_LIMIT} forms used.
+            </span>
           </p>
         </div>
         <Button
           onClick={handleOpenCreateModal}
-          className={`gap-1.5 self-start sm:self-auto h-9 text-xs cursor-pointer ${landingTheme.primaryButton}`}
+          className={`gap-1.5 self-start sm:self-auto h-10 px-5 text-sm cursor-pointer ${landingTheme.primaryButton}`}
         >
           <IconPlus className="size-4" />
           <span>Create Form</span>
         </Button>
       </div>
 
-      {/* Tabs & Search Row */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-b border-border/60 pb-3">
-        <div className="inline-flex items-center p-0.5 rounded-lg bg-muted/30 border border-border/50 gap-1">
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={() => setActiveTab("ACTIVE")}
-            className={`h-7.5 px-3 text-xs gap-1.5 rounded-md transition-all cursor-pointer ${
-              activeTab === "ACTIVE" ? landingTheme.tabActive : landingTheme.tabInactive
-            }`}
-          >
-            <IconLayoutList
-              className={`size-3.5 ${
-                activeTab === "ACTIVE" ? landingTheme.iconColor : "text-muted-foreground"
-              }`}
-            />
-            <span>Active Forms</span>
-            <span
-              className={`ml-1 px-1.5 py-0.2 text-[10px] rounded-full font-medium tabular-nums ${
-                activeTab === "ACTIVE"
-                  ? "bg-muted text-foreground border border-border/70"
-                  : "bg-muted/40 text-muted-foreground border border-border/40"
-              }`}
-            >
-              {activeForms.length}
-            </span>
-          </Button>
-
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={() => setActiveTab("ARCHIVED")}
-            className={`h-7.5 px-3 text-xs gap-1.5 rounded-md transition-all cursor-pointer ${
-              activeTab === "ARCHIVED" ? landingTheme.tabActive : landingTheme.tabInactive
-            }`}
-          >
-            <IconArchive
-              className={`size-3.5 ${
-                activeTab === "ARCHIVED" ? landingTheme.iconColor : "text-muted-foreground"
-              }`}
-            />
-            <span>Archived</span>
-            {archivedForms.length > 0 && (
-              <span
-                className={`ml-1 px-1.5 py-0.2 text-[10px] rounded-full font-medium tabular-nums ${
-                  activeTab === "ARCHIVED"
-                    ? "bg-muted text-foreground border border-border/70"
-                    : "bg-muted/40 text-muted-foreground border border-border/40"
+      {/* Toolbar: Active/Archived, status filter, search */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex items-center rounded-full bg-secondary p-0.5 text-xs">
+            {(
+              [
+                { key: "ACTIVE", label: "Active", count: activeForms.length, icon: IconLayoutList },
+                {
+                  key: "ARCHIVED",
+                  label: "Archived",
+                  count: archivedForms.length,
+                  icon: IconArchive,
+                },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => setActiveTab(tab.key)}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 sm:py-1.5 font-semibold transition-all ${
+                  activeTab === tab.key
+                    ? "bg-foreground text-background dark:bg-brand dark:text-brand-ink shadow-xs"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {archivedForms.length}
-              </span>
-            )}
-          </Button>
+                <tab.icon className="size-3.5" />
+                {tab.label}
+                <span className="tabular-nums opacity-70">{tab.count}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="inline-flex items-center rounded-full bg-secondary p-0.5 text-xs">
+            {(
+              [
+                { key: "ALL", label: "All" },
+                { key: "PUBLISHED", label: "Published" },
+                { key: "DRAFT", label: "Drafts" },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.key}
+                type="button"
+                onClick={() => setStatusFilter(opt.key)}
+                className={`cursor-pointer rounded-full px-3 py-2 sm:py-1.5 font-medium transition-all ${
+                  statusFilter === opt.key
+                    ? "bg-card text-foreground shadow-xs font-semibold"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Status Filter & In-Page Quick Search */}
-        <div className="flex items-center gap-2 w-full sm:w-auto">
-          <Select
-            value={statusFilter}
-            onValueChange={(val: "ALL" | "PUBLISHED" | "DRAFT") => setStatusFilter(val)}
-          >
-            <SelectTrigger
-              className={`h-8 text-xs w-[115px] bg-card border-border/70 ${landingTheme.inputFocus}`}
+        <div className="relative w-full lg:w-72">
+          <IconSearch className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+          <Input
+            type="text"
+            placeholder="Search by name or link..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className={`h-9 pl-9 pr-8 text-sm rounded-full bg-card border-border/70 ${landingTheme.inputFocus}`}
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+              aria-label="Clear search"
             >
-              <SelectValue placeholder="All Status" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="ALL" className="text-xs">
-                All Status
-              </SelectItem>
-              <SelectItem value="PUBLISHED" className="text-xs">
-                Published
-              </SelectItem>
-              <SelectItem value="DRAFT" className="text-xs">
-                Draft
-              </SelectItem>
-            </SelectContent>
-          </Select>
-
-          <div className="relative w-full sm:w-60">
-            <IconSearch className="size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
-            <Input
-              type="text"
-              placeholder="Search forms..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className={`h-8 pl-8 pr-7 text-xs bg-card border-border/70 ${landingTheme.inputFocus}`}
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground text-xs cursor-pointer p-0.5 rounded"
-                aria-label="Clear search"
-              >
-                <IconX className="size-3" />
-              </button>
-            )}
-          </div>
+              <IconX className="size-3.5" />
+            </button>
+          )}
         </div>
       </div>
 
@@ -341,9 +283,16 @@ export default function FormsPage() {
         onClone={handleCloneForm}
         onToggleArchive={handleToggleArchive}
         emptyMessage={
-          activeTab === "ACTIVE"
-            ? 'No active forms. Click "Create Form" to start building.'
-            : "No archived forms. Archived forms will appear here safely without deleting any data."
+          searchQuery.trim() || statusFilter !== "ALL"
+            ? "No forms match your filters. Try clearing the search or status filter."
+            : activeTab === "ACTIVE"
+              ? "You have no forms yet."
+              : "Nothing archived. Archived forms are hidden from your list but keep all their data."
+        }
+        onCreate={
+          activeTab === "ACTIVE" && !searchQuery.trim() && statusFilter === "ALL"
+            ? handleOpenCreateModal
+            : undefined
         }
       />
 

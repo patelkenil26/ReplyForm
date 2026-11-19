@@ -104,14 +104,14 @@ export function BuilderFieldCard({
       onDragEnd={(e) => {
         onDragEndRow?.(e);
       }}
-      className={`group relative flex flex-col gap-2 rounded-xl border bg-card/80 p-3.5 sm:p-4 transition-all ${landingTheme.cardBorderHover} hover:shadow-xs ${
+      className={`group relative flex flex-col gap-2 rounded-2xl border p-4 sm:p-5 transition-all hover:border-foreground/25 ${
         field.hasError
           ? "border-destructive/80 bg-destructive/5"
           : field.isDraft
-            ? "border-lime-500/40 bg-lime-500/5 dark:bg-brand/5 shadow-2xs"
+            ? "border-foreground/30 bg-secondary/50 shadow-2xs"
             : isEditMode
-              ? "border-border/90 bg-card"
-              : "border-border/60 bg-card/60"
+              ? "border-foreground/40 bg-card ring-2 ring-brand/30"
+              : "border-border/60 bg-card"
       }`}
     >
       <div className="flex items-center justify-between gap-3 min-w-0">
@@ -181,7 +181,7 @@ export function BuilderFieldCard({
                     className={`h-8 text-sm font-medium rounded-lg w-full pr-14 bg-background/80 transition ${
                       field.hasError
                         ? "border-destructive focus-visible:ring-destructive"
-                        : "border-border/80 focus-visible:ring-lime-500/30 focus-visible:border-lime-500/50 dark:focus-visible:ring-brand/30"
+                        : "border-border/80 focus-visible:ring-brand/40 focus-visible:border-foreground/40"
                     }`}
                     autoFocus={!field.label}
                   />
@@ -232,7 +232,7 @@ export function BuilderFieldCard({
                     }
                     className={`h-7 px-2.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer select-none inline-flex items-center gap-1 ${
                       field.isRequired
-                        ? "bg-lime-500/10 dark:bg-brand/10 border-lime-500/30 text-lime-700 dark:text-brand"
+                        ? "bg-secondary border-border text-foreground"
                         : "bg-muted/40 border-border/50 text-muted-foreground hover:text-foreground"
                     }`}
                     title="Click to toggle required"
@@ -253,9 +253,7 @@ export function BuilderFieldCard({
             /* View Mode */
             <div className="flex items-center gap-3 min-w-0 flex-1">
               {/* Type Icon Box */}
-              <div
-                className={`size-8 rounded-lg ${landingTheme.iconBg} flex items-center justify-center shrink-0`}
-              >
+              <div className="size-9 rounded-xl bg-secondary text-foreground flex items-center justify-center shrink-0">
                 {(() => {
                   const Icon = getFieldIcon(field.type as FieldType);
                   return <Icon className="size-4" />;
@@ -264,8 +262,8 @@ export function BuilderFieldCard({
 
               <div className="flex flex-col min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[11px] font-mono text-muted-foreground/70">
-                    Q{index + 1}
+                  <span className="flex size-5 items-center justify-center rounded-full bg-foreground text-[10px] font-bold text-background dark:bg-brand dark:text-brand-ink tabular-nums">
+                    {index + 1}
                   </span>
                   {field.label ? (
                     <span
@@ -291,7 +289,7 @@ export function BuilderFieldCard({
                   {field.isRequired ? (
                     <Badge
                       variant="secondary"
-                      className="text-[10px] bg-lime-500/10 dark:bg-brand/10 text-lime-700 dark:text-brand border border-lime-500/20 font-medium py-0 px-1.5"
+                      className="text-[10px] bg-secondary text-foreground border border-border font-medium py-0 px-1.5"
                     >
                       Required
                     </Badge>
@@ -302,16 +300,16 @@ export function BuilderFieldCard({
 
                 {/* Compact Field Meta Preview */}
                 <div className="flex items-center gap-2 mt-0.5 text-[11px] text-muted-foreground">
-                  {field.type === "TEXT" && <span>Single-line text (Max 250 chars)</span>}
-                  {field.type === "TEXTAREA" && <span>Paragraph response (Max 2,000 chars)</span>}
-                  {field.type === "EMAIL" && <span>Email validation enabled</span>}
-                  {field.type === "NUMBER" && <span>Numeric input only</span>}
+                  {field.type === "TEXT" && <span>Short answer</span>}
+                  {field.type === "TEXTAREA" && <span>Long answer</span>}
+                  {field.type === "EMAIL" && <span>Email address</span>}
+                  {field.type === "NUMBER" && <span>Number</span>}
                   {field.type === "PHONE" && <span>Phone number input</span>}
-                  {field.type === "URL" && <span>Website URL (https://)</span>}
-                  {field.type === "RATING" && <span>1 to 5 Star Rating</span>}
-                  {field.type === "YES_NO" && <span>Yes / No choice toggle</span>}
-                  {field.type === "DATE" && <span>Date picker</span>}
-                  {field.type === "TIME" && <span>Time selector</span>}
+                  {field.type === "URL" && <span>Website link</span>}
+                  {field.type === "RATING" && <span>Star rating (1 to 5)</span>}
+                  {field.type === "YES_NO" && <span>Yes or No</span>}
+                  {field.type === "DATE" && <span>Date</span>}
+                  {field.type === "TIME" && <span>Time</span>}
                   {isChoice && field.options && field.options.length > 0 && (
                     <div className="flex items-center gap-1 flex-wrap">
                       <span className="text-muted-foreground/70">
@@ -345,12 +343,12 @@ export function BuilderFieldCard({
               type="button"
               variant="outline"
               size="sm"
-              className={`h-7 px-2.5 rounded-lg text-xs font-medium border ${landingTheme.callout.border} ${landingTheme.callout.bg} ${landingTheme.callout.accent} hover:opacity-90 transition-all gap-1 shadow-2xs cursor-pointer`}
+              className={`h-8 px-3.5 text-xs gap-1 cursor-pointer ${landingTheme.primaryButton}`}
               onClick={() => onToggleSingleEdit(field.id)}
-              title="Done editing question"
+              title="Finish editing this question"
             >
-              <IconCheck className={`size-3.5 ${landingTheme.iconColor}`} />
-              <span>Save</span>
+              <IconCheck className="size-3.5" />
+              <span>Done</span>
             </Button>
           ) : (
             <Button
@@ -390,16 +388,15 @@ export function BuilderFieldCard({
         </div>
       )}
 
-      {/* Slug / Key Preview (Aligned cleanly with title) */}
-      <div className={canDrag && isEditMode ? "pl-0 sm:pl-7" : "pl-0"}>
-        {field.label ? (
-          <p className="text-xs text-muted-foreground/60 font-mono truncate">{slug}</p>
-        ) : (
-          <p className="text-xs text-muted-foreground/40 font-mono italic">
-            slug generates on question title
-          </p>
-        )}
-      </div>
+      {/* Answer key: technical detail, only shown while editing */}
+      {isEditMode && (
+        <p className={`text-[11px] text-muted-foreground ${canDrag ? "sm:pl-7" : ""}`}>
+          Answer key:{" "}
+          <span className="font-medium text-foreground/70">
+            {field.label ? slug : "created from the question title"}
+          </span>
+        </p>
+      )}
     </div>
   );
 }

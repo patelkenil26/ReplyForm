@@ -138,27 +138,25 @@ function SubmissionsHubContent() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight md:text-3xl">Submissions</h1>
           <p className="text-sm text-muted-foreground mt-1">
-            View, filter, and export respondent answers across all your forms.
+            See, search and export the answers people send in.
           </p>
         </div>
 
         <Card
           className={`flex flex-col items-center justify-center p-12 text-center border-dashed rounded-2xl ${landingTheme.cardBorderHover}`}
         >
-          <div
-            className={`flex size-14 items-center justify-center rounded-full mb-4 ${landingTheme.iconBg}`}
-          >
+          <div className="flex size-14 items-center justify-center rounded-2xl mb-4 bg-foreground text-background dark:bg-brand dark:text-brand-ink">
             <IconInbox className="size-7" />
           </div>
-          <h3 className="text-lg font-semibold">No forms created yet</h3>
+          <h3 className="text-lg font-semibold">No forms yet</h3>
           <p className="mt-1.5 max-w-md text-sm text-muted-foreground">
-            Once you create forms and collect responses, all submissions will appear here for
-            filtering and export.
+            Create a form and share it. Every response will show up here, ready to search and
+            export.
           </p>
           <Button asChild className={`mt-6 gap-2 text-xs h-9 ${landingTheme.primaryButton}`}>
             <Link href="/forms">
               <IconPlus className="size-4" />
-              <span>Create Your First Form</span>
+              <span>Create your first form</span>
             </Link>
           </Button>
         </Card>
@@ -169,112 +167,86 @@ function SubmissionsHubContent() {
   const formTarget = currentForm?.slug || currentForm?.id;
   return (
     <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8 w-full animate-in fade-in duration-300">
-      {/* Top Header & Switcher */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-border/60 pb-5">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <div
-              className={`flex size-9 items-center justify-center rounded-lg ${landingTheme.iconBg}`}
+      {/* Header */}
+      <div className="flex flex-col gap-1">
+        <h1 className="text-2xl font-bold tracking-tight md:text-3xl">Submissions</h1>
+        <p className="text-sm text-muted-foreground">
+          Pick a form to see the answers people have sent in.
+        </p>
+      </div>
+
+      {/* Form picker + quick actions */}
+      <div className="flex flex-col gap-3 rounded-2xl border border-border/60 bg-card p-3.5 sm:p-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+          <span className="text-xs font-semibold text-muted-foreground">Showing responses for</span>
+          <Select value={selectedFormId} onValueChange={handleFormChange}>
+            <SelectTrigger
+              className={`h-9 w-full text-sm font-medium rounded-full bg-background sm:w-[300px] ${landingTheme.inputFocus}`}
             >
-              <IconInbox className="size-5" />
-            </div>
-            <div>
-              <h1 className="text-xl md:text-2xl font-bold tracking-tight">
-                Submissions &amp; <span className={landingTheme.gradientText}>Responses</span>
-              </h1>
-              <p className="text-xs md:text-sm text-muted-foreground">
-                Inspect live answers, filter by date, search responses, and export telemetry.
-              </p>
-            </div>
-          </div>
+              <SelectValue placeholder="Select a form..." />
+            </SelectTrigger>
+            <SelectContent>
+              {forms.map((f) => (
+                <SelectItem key={f.id} value={f.id} className="text-sm">
+                  <span className="flex items-center gap-2">
+                    <span className="truncate max-w-[220px] font-medium">{f.title}</span>
+                    <span className="text-[11px] text-muted-foreground">
+                      {f.isPublished ? "Live" : "Draft"}
+                    </span>
+                  </span>
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
 
-        {/* Form Selector Dropdown & Actions */}
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-muted-foreground hidden sm:inline">
-              Form:
-            </span>
-            <Select value={selectedFormId} onValueChange={handleFormChange}>
-              <SelectTrigger
-                className={`w-full max-w-[220px] sm:w-[220px] md:w-[280px] h-9 text-xs border-border/70 ${landingTheme.inputFocus}`}
-              >
-                <SelectValue placeholder="Select a form..." />
-              </SelectTrigger>
-              <SelectContent>
-                {forms.map((f) => (
-                  <SelectItem key={f.id} value={f.id} className="text-xs">
-                    <span className="flex items-center gap-2">
-                      <span className="truncate max-w-[170px] font-medium">{f.title}</span>
-                      {f.isPublished ? (
-                        <span
-                          className="size-1.5 rounded-full bg-emerald-500 shrink-0"
-                          title="Published"
-                        />
-                      ) : (
-                        <span
-                          className="size-1.5 rounded-full bg-amber-500 shrink-0"
-                          title="Draft"
-                        />
-                      )}
-                    </span>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+        {currentForm && (
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="outline"
+              className="h-9 gap-1.5 rounded-full px-4 text-sm"
+              onClick={handleCopyLink}
+              title="Copy the public link of this form"
+            >
+              {copied ? (
+                <>
+                  <IconCheck className="size-4 text-emerald-700 dark:text-emerald-400" />
+                  <span className="text-emerald-700 dark:text-emerald-400 font-semibold">
+                    Copied
+                  </span>
+                </>
+              ) : (
+                <>
+                  <IconCopy className="size-4" />
+                  <span>Copy link</span>
+                </>
+              )}
+            </Button>
+
+            <Button
+              variant="outline"
+              className="h-9 gap-1.5 rounded-full px-4 text-sm"
+              asChild
+              title="Edit the questions of this form"
+            >
+              <Link href={`/forms/${currentForm.id}`}>
+                <IconPencil className="size-4" />
+                <span>Edit form</span>
+              </Link>
+            </Button>
+
+            <Button
+              className={`h-9 gap-1.5 px-4 text-sm ${landingTheme.primaryButton}`}
+              asChild
+              title="Open the live form in a new tab"
+            >
+              <Link href={`/form/${formTarget}`} target="_blank">
+                <IconExternalLink className="size-4" />
+                <span>Open live form</span>
+              </Link>
+            </Button>
           </div>
-
-          {currentForm && (
-            <div className="flex items-center gap-1.5">
-              <Button
-                variant="outline"
-                size="sm"
-                className={`h-9 gap-1.5 text-xs border-border/70 ${landingTheme.buttonOutlineHover}`}
-                onClick={handleCopyLink}
-                title="Copy public link to share on WhatsApp or Email"
-              >
-                {copied ? (
-                  <>
-                    <IconCheck className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-                    <span className="text-emerald-700 dark:text-emerald-400 font-semibold">
-                      Copied
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <IconCopy className="size-3.5 text-muted-foreground" />
-                    <span className="hidden sm:inline">Share Form</span>
-                  </>
-                )}
-              </Button>
-
-              <Button
-                variant="outline"
-                size="sm"
-                className={`h-9 gap-1.5 text-xs border-border/70 ${landingTheme.buttonOutlineHover}`}
-                asChild
-                title="Open form builder to edit questions and fields"
-              >
-                <Link href={`/forms/${currentForm.id}`}>
-                  <IconPencil className="size-3.5 text-muted-foreground" />
-                  <span className="hidden sm:inline">Edit Questions</span>
-                </Link>
-              </Button>
-
-              <Button
-                size="sm"
-                className={`h-9 gap-1.5 text-xs ${landingTheme.primaryButton}`}
-                asChild
-                title="Open live public form in a new tab"
-              >
-                <Link href={`/form/${formTarget}`} target="_blank">
-                  <IconExternalLink className="size-3.5" />
-                  <span>Open Live Form</span>
-                </Link>
-              </Button>
-            </div>
-          )}
-        </div>
+        )}
       </div>
 
       {/* Summary Stats Row */}
@@ -291,27 +263,27 @@ function SubmissionsHubContent() {
 
       {/* Main Content Tabs: Responses Table vs Analytics */}
       <Tabs defaultValue="responses" className="w-full">
-        <TabsList className="mb-2 inline-flex h-9 items-center p-0.5 rounded-lg bg-muted/30 border border-border/50 gap-1">
+        <TabsList className="mb-2 inline-flex h-auto items-center p-0.5 rounded-full bg-secondary gap-1">
           <TabsTrigger
             value="responses"
-            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer border border-transparent data-[state=active]:!bg-secondary/80 data-[state=active]:!border-border/80 data-[state=active]:!text-foreground data-[state=active]:!shadow-2xs text-muted-foreground hover:text-foreground hover:!bg-muted/50"
+            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border border-transparent data-[state=active]:!bg-card data-[state=active]:!text-foreground data-[state=active]:!shadow-xs text-muted-foreground hover:text-foreground"
           >
             <IconTable
               className={`size-3.5 text-muted-foreground ${landingTheme.tabActiveIcon} transition-colors`}
             />
-            <span>Responses Table</span>
+            <span>Responses</span>
             <span className="ml-1 px-1.5 py-0.2 text-[10px] rounded-full font-medium tabular-nums bg-muted/40 text-muted-foreground border border-border/40 group-data-[state=active]:bg-muted group-data-[state=active]:text-foreground group-data-[state=active]:border-border/70 transition-colors">
               {submissionsCount}
             </span>
           </TabsTrigger>
           <TabsTrigger
             value="analytics"
-            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer border border-transparent data-[state=active]:!bg-secondary/80 data-[state=active]:!border-border/80 data-[state=active]:!text-foreground data-[state=active]:!shadow-2xs text-muted-foreground hover:text-foreground hover:!bg-muted/50"
+            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border border-transparent data-[state=active]:!bg-card data-[state=active]:!text-foreground data-[state=active]:!shadow-xs text-muted-foreground hover:text-foreground"
           >
             <IconChartBar
               className={`size-3.5 text-muted-foreground ${landingTheme.tabActiveIcon} transition-colors`}
             />
-            <span>Analytics &amp; Charts</span>
+            <span>Charts</span>
           </TabsTrigger>
         </TabsList>
 

@@ -30,10 +30,10 @@ export function SubmissionsSummaryCards({
       >
         <div className="flex items-center justify-between">
           <span
-            className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-muted-foreground"
+            className="text-[10px] sm:text-[11px] font-semibold text-muted-foreground"
             title="Total completed answers received"
           >
-            Total Responses
+            Responses
           </span>
           <div
             className={`flex size-7 sm:size-8 items-center justify-center rounded-lg ${landingTheme.iconBg} transition-transform group-hover:scale-105 shrink-0`}
@@ -51,10 +51,10 @@ export function SubmissionsSummaryCards({
             {submissionsCount > 0 ? (
               <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold">
                 <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Live &amp; recording
+                Receiving responses
               </span>
             ) : (
-              <span>Awaiting first respondent</span>
+              <span>No responses yet</span>
             )}
           </div>
         </div>
@@ -66,7 +66,7 @@ export function SubmissionsSummaryCards({
       >
         <div className="flex items-center justify-between">
           <span
-            className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-muted-foreground"
+            className="text-[10px] sm:text-[11px] font-semibold text-muted-foreground"
             title="Total questions in this form"
           >
             Questions in Form
@@ -95,7 +95,7 @@ export function SubmissionsSummaryCards({
       >
         <div className="flex items-center justify-between">
           <span
-            className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-muted-foreground"
+            className="text-[10px] sm:text-[11px] font-semibold text-muted-foreground"
             title="When the most recent response was submitted"
           >
             Latest Activity
@@ -122,7 +122,7 @@ export function SubmissionsSummaryCards({
       >
         <div className="flex items-center justify-between">
           <span
-            className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-muted-foreground"
+            className="text-[10px] sm:text-[11px] font-semibold text-muted-foreground"
             title="Average time needed to answer all questions"
           >
             Estimated Pace

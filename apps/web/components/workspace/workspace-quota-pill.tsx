@@ -30,7 +30,7 @@ export function WorkspaceQuotaPill() {
       <PopoverTrigger asChild>
         <button
           type="button"
-          className="inline-flex items-center gap-1.5 h-8 px-2 sm:px-2.5 rounded-lg border border-border/70 bg-muted/30 hover:bg-muted/60 transition-all text-xs font-medium cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-border/70 bg-card hover:border-foreground/30 transition-all text-xs font-medium cursor-pointer shrink-0"
           title="Monthly response capacity and workspace health"
         >
           {/* Animated health status dot */}
@@ -46,7 +46,7 @@ export function WorkspaceQuotaPill() {
           />
 
           {/* Responsive label: compact on mobile, full on tablet/desktop */}
-          <span className="font-mono text-[11px] text-foreground">
+          <span className="tabular-nums text-xs text-foreground">
             {isLoading ? (
               <span className="opacity-60">...</span>
             ) : (

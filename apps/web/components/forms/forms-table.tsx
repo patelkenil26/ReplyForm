@@ -8,6 +8,8 @@ import {
   IconWorld,
   IconLink,
   IconArchive,
+  IconClipboardText,
+  IconPlus,
 } from "@tabler/icons-react";
 import { Button } from "~/components/ui/button";
 import { Badge } from "~/components/ui/badge";
@@ -47,6 +49,8 @@ interface FormsTableProps {
   onClone: (formId: string) => void;
   onToggleArchive: (formId: string, isCurrentlyArchived: boolean) => void;
   emptyMessage?: string;
+  /** When provided, the empty state shows a "Create your first form" call to action. */
+  onCreate?: () => void;
 }
 
 export function FormsTable({
@@ -59,15 +63,48 @@ export function FormsTable({
   onOpenQr,
   onClone,
   onToggleArchive,
-  emptyMessage = 'No forms yet. Click "Create Form" to start building.',
+  emptyMessage = "You have no forms yet.",
+  onCreate,
 }: FormsTableProps) {
+  const emptyState = (
+    <div className="flex flex-col items-center justify-center gap-3 px-6 py-14 text-center">
+      <div className="flex size-12 items-center justify-center rounded-2xl bg-foreground text-background dark:bg-brand dark:text-brand-ink">
+        <IconClipboardText className="size-6" />
+      </div>
+      <div>
+        <p className="text-sm font-semibold text-foreground">{emptyMessage}</p>
+        {onCreate && (
+          <p className="mt-1 text-xs text-muted-foreground">
+            Start from scratch or pick a template. It takes under a minute.
+          </p>
+        )}
+      </div>
+      {onCreate && (
+        <div className="flex flex-wrap justify-center gap-2">
+          <Button
+            onClick={onCreate}
+            className={`h-9 gap-1.5 px-4 text-sm ${landingTheme.primaryButton}`}
+          >
+            <IconPlus className="size-4" />
+            Create your first form
+          </Button>
+          <Button asChild variant="outline" className="h-9 rounded-full px-4 text-sm">
+            <Link href="/explore">Browse templates</Link>
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+
+  const headCls = "font-semibold text-xs text-muted-foreground py-3 px-4";
+
   return (
     <>
       {/* Mobile Card List View (md:hidden) */}
-      <div className="md:hidden space-y-3">
+      <div className="xl:hidden grid grid-cols-1 gap-3 md:grid-cols-2">
         {isLoading ? (
           Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className={`p-4 rounded-xl border ${landingTheme.cardBg} space-y-3`}>
+            <div key={i} className="p-4 rounded-2xl border border-border/60 bg-card space-y-3">
               <div className="flex items-center justify-between">
                 <Skeleton className="h-5 w-40" />
                 <Skeleton className="h-6 w-16 rounded-full" />
@@ -80,10 +117,8 @@ export function FormsTable({
             </div>
           ))
         ) : !forms || forms.length === 0 ? (
-          <div
-            className={`p-8 text-center text-xs sm:text-sm text-muted-foreground rounded-xl border ${landingTheme.cardBg}`}
-          >
-            {emptyMessage}
+          <div className="rounded-2xl border border-border/60 bg-card md:col-span-2">
+            {emptyState}
           </div>
         ) : (
           forms.map((form) => (
@@ -103,30 +138,15 @@ export function FormsTable({
       </div>
 
       {/* Desktop Table View (hidden md:block) */}
-      <div
-        className={`hidden md:block rounded-xl border ${landingTheme.cardBg} shadow-xs overflow-hidden ${landingTheme.cardBorderHover} transition-all duration-200`}
-      >
+      <div className="hidden xl:block rounded-2xl border border-border/60 bg-card overflow-hidden">
         <Table>
           <TableHeader>
-            <TableRow className="hover:bg-transparent border-b border-border/60">
-              <TableHead className="font-bold text-xs uppercase tracking-wider text-foreground py-3.5 px-4">
-                Title
-              </TableHead>
-              <TableHead className="w-44 font-bold text-xs uppercase tracking-wider text-foreground py-3.5 px-4">
-                Status
-              </TableHead>
-              <TableHead className="w-36 font-bold text-xs uppercase tracking-wider text-foreground py-3.5 px-4">
-                Visibility
-              </TableHead>
-              <TableHead className="font-bold text-xs uppercase tracking-wider text-foreground py-3.5 px-4">
-                Description
-              </TableHead>
-              <TableHead className="w-32 font-bold text-xs uppercase tracking-wider text-foreground py-3.5 px-4">
-                Created
-              </TableHead>
-              <TableHead className="w-36 text-right font-bold text-xs uppercase tracking-wider text-foreground py-3.5 px-4">
-                Actions
-              </TableHead>
+            <TableRow className="hover:bg-transparent border-b border-border/60 bg-secondary/40">
+              <TableHead className={headCls}>Form</TableHead>
+              <TableHead className={`w-44 ${headCls}`}>Status</TableHead>
+              <TableHead className={`w-36 ${headCls}`}>Who can find it</TableHead>
+              <TableHead className={`w-32 ${headCls}`}>Created</TableHead>
+              <TableHead className={`w-56 text-right ${headCls}`}>Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -146,15 +166,11 @@ export function FormsTable({
                     <Skeleton className="h-7 w-24 rounded-md" />
                   </TableCell>
                   <TableCell>
-                    <Skeleton className="h-4 w-48" />
-                  </TableCell>
-                  <TableCell>
                     <Skeleton className="h-4 w-16" />
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">
-                      <Skeleton className="size-8 rounded-md" />
-                      <Skeleton className="size-8 rounded-md" />
+                      <Skeleton className="h-8 w-16 rounded-full" />
                       <Skeleton className="size-8 rounded-md" />
                       <Skeleton className="size-8 rounded-md" />
                     </div>
@@ -162,22 +178,20 @@ export function FormsTable({
                 </TableRow>
               ))
             ) : !forms || forms.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={6} className="h-32 text-center text-muted-foreground">
-                  {emptyMessage}
-                </TableCell>
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={5}>{emptyState}</TableCell>
               </TableRow>
             ) : (
               forms.map((form) => {
                 const target = form.slug || form.id;
 
                 return (
-                  <TableRow key={form.id} className={`${landingTheme.tableRowHover}`}>
-                    <TableCell className="font-medium py-3.5 px-4 max-w-[280px]">
+                  <TableRow key={form.id} className={landingTheme.tableRowHover}>
+                    <TableCell className="font-medium py-3.5 px-4 max-w-[360px]">
                       <div className="flex items-center gap-2 flex-wrap">
                         <Link
                           href={`/forms/${form.id}`}
-                          className="hover:text-lime-700 dark:hover:text-brand transition-colors block text-foreground font-semibold truncate max-w-[230px]"
+                          className="hover:underline block text-foreground font-semibold truncate max-w-[300px]"
                           title={form.title}
                         >
                           {form.title}
@@ -194,14 +208,14 @@ export function FormsTable({
                       </div>
                       {form.description && (
                         <p
-                          className="text-xs text-muted-foreground truncate max-w-[250px] mt-0.5"
+                          className="text-xs text-muted-foreground truncate max-w-[320px] mt-0.5"
                           title={form.description}
                         >
                           {form.description}
                         </p>
                       )}
 
-                      <div className="mt-1">
+                      <div className="mt-1.5 empty:hidden">
                         <FormMetaBadges
                           slug={form.slug}
                           closesAt={form.closesAt}
@@ -238,7 +252,7 @@ export function FormsTable({
                             variant="default"
                             className="bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/20 border-emerald-500/30 text-xs font-medium"
                           >
-                            Published
+                            Live
                           </Badge>
                         ) : (
                           <Badge
@@ -269,21 +283,17 @@ export function FormsTable({
                           <SelectItem value="UNLISTED" className="text-xs">
                             <span className="flex items-center gap-1.5">
                               <IconLink className="size-3 text-muted-foreground" />
-                              Unlisted
+                              Link only
                             </span>
                           </SelectItem>
                           <SelectItem value="PUBLIC" className="text-xs">
                             <span className="flex items-center gap-1.5">
-                              <IconWorld className={`size-3 ${landingTheme.iconColor}`} />
+                              <IconWorld className="size-3 text-foreground" />
                               Public
                             </span>
                           </SelectItem>
                         </SelectContent>
                       </Select>
-                    </TableCell>
-
-                    <TableCell className="text-muted-foreground text-sm max-w-xs truncate">
-                      {form.description ?? "—"}
                     </TableCell>
 
                     <TableCell
@@ -296,47 +306,43 @@ export function FormsTable({
 
                     <TableCell>
                       <div className="flex items-center justify-end gap-1">
-                        {/* 1. Edit Builder */}
+                        {/* Primary action: labelled so it is obvious what to click */}
                         <Button
-                          variant="ghost"
-                          size="icon"
+                          variant="outline"
+                          size="sm"
                           asChild
-                          title="Edit in builder"
-                          className={`${landingTheme.buttonGhostHover} cursor-pointer`}
+                          className="h-8 gap-1.5 rounded-full px-3 text-xs font-semibold cursor-pointer"
                         >
                           <Link href={`/forms/${form.id}`}>
-                            <IconPencil className="size-4" />
-                            <span className="sr-only">Edit {form.title}</span>
+                            <IconPencil className="size-3.5" />
+                            Edit
                           </Link>
                         </Button>
 
-                        {/* 2. Submissions / Responses */}
                         <Button
                           variant="ghost"
                           size="icon"
                           asChild
-                          title="View Submissions"
+                          title="View responses"
                           className={`${landingTheme.buttonGhostHover} cursor-pointer`}
                         >
                           <Link href={`/forms/${form.id}/submissions`}>
                             <IconChartBar className="size-4" />
-                            <span className="sr-only">Submissions for {form.title}</span>
+                            <span className="sr-only">Responses for {form.title}</span>
                           </Link>
                         </Button>
 
-                        {/* 3. Share / Copy Link */}
                         <Button
                           variant="ghost"
                           size="icon"
-                          title="Copy Public Link"
+                          title="Copy public link"
                           onClick={() => onCopyLink(target)}
                           className={`${landingTheme.buttonGhostHover} cursor-pointer`}
                         >
                           <IconCopy className="size-4" />
-                          <span className="sr-only">Copy Link</span>
+                          <span className="sr-only">Copy link</span>
                         </Button>
 
-                        {/* 4. More Options Dropdown (⋯) */}
                         <FormActionsDropdown
                           formId={form.id}
                           formTitle={form.title}

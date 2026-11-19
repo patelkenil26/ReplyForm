@@ -1,5 +1,6 @@
 "use client";
 
+import { IconPlus } from "@tabler/icons-react";
 import { Skeleton } from "~/components/ui/skeleton";
 import { BuilderFieldCard, type ExtendedFieldRow } from "./builder-field-card";
 import { DropInsertionLine } from "./drop-insertion-line";
@@ -54,10 +55,10 @@ export function BuilderCanvas({
       onDragOver={onCanvasDragOver}
       onDragLeave={onCanvasDragLeave}
       onDrop={onCanvasDrop}
-      className={`min-h-[380px] rounded-2xl border-2 transition-all p-3.5 sm:p-4 flex flex-col gap-3 ${
+      className={`min-h-[380px] rounded-2xl border transition-all p-3 sm:p-4 flex flex-col gap-3 ${
         isDraggingOverCanvas
-          ? "border-amber-400/80 bg-amber-500/10 shadow-lg shadow-amber-500/5 ring-4 ring-amber-500/20 border-dashed"
-          : "border-border/60 bg-card/30"
+          ? "border-brand bg-brand/10 ring-4 ring-brand/20 border-dashed"
+          : "border-border/50 bg-secondary/40"
       }`}
     >
       {isLoading ? (
@@ -118,6 +119,14 @@ export function BuilderCanvas({
               </div>
             );
           })}
+          <button
+            type="button"
+            onClick={() => onAddFirstQuestion()}
+            className="mt-1 flex cursor-pointer items-center justify-center gap-1.5 rounded-2xl border border-dashed border-border/80 py-3 text-sm font-medium text-muted-foreground transition-colors hover:border-foreground/40 hover:bg-card hover:text-foreground"
+          >
+            <IconPlus className="size-4" />
+            Add question
+          </button>
         </div>
       )}
     </div>

@@ -1,16 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   IconSearch,
   IconCompass,
-  IconSparkles,
   IconPlus,
   IconX,
-  IconFolderOpen,
-  IconFilter,
   IconChartBar,
   IconMessageDots,
   IconCalendarEvent,
@@ -21,7 +18,6 @@ import {
 import { toast } from "sonner";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
-import { Badge } from "~/components/ui/badge";
 import { Card } from "~/components/ui/card";
 import { Skeleton } from "~/components/ui/skeleton";
 import {
@@ -98,6 +94,12 @@ export default function DashboardExplorePage() {
 
   const [selectedFolder, setSelectedFolder] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState<string>("");
+
+  // Arrive pre-filtered when coming from the global search (/explore?q=...)
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q");
+    if (q) setSearchQuery(q);
+  }, []);
   const [sortBy, setSortBy] = useState<"popular" | "questions" | "newest">("popular");
   const [cloningId, setCloningId] = useState<string | null>(null);
 
@@ -191,196 +193,110 @@ export default function DashboardExplorePage() {
 
   return (
     <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8 max-w-7xl mx-auto w-full animate-in fade-in duration-300">
-      {/* 1. Header & Search Control Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-5">
+      {/* Header */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="flex items-center gap-2 mb-1.5">
-            <Badge
-              variant="outline"
-              className={`text-[11px] px-2.5 py-0.5 gap-1.5 font-medium ${landingTheme.badge}`}
-            >
-              <IconSparkles className={`size-3 ${landingTheme.iconColor}`} />
-              <span>Curated Templates Library</span>
-            </Badge>
-          </div>
-
-          <div className="flex items-center gap-2.5">
-            <div
-              className={`flex size-9 items-center justify-center rounded-lg ${landingTheme.iconBg}`}
-            >
-              <IconCompass className="size-5" />
-            </div>
-            <div>
-              <h1 className="text-xl md:text-2xl font-bold tracking-tight text-foreground">
-                Templates <span className={landingTheme.gradientText}>Gallery</span>
-              </h1>
-              <p className="text-xs md:text-sm text-muted-foreground mt-0.5">
-                Inspect questions in-app, test conversational flow, and clone instantly to your
-                workspace.
-              </p>
-            </div>
-          </div>
+          <h1 className="text-2xl font-bold tracking-tight md:text-3xl text-foreground">
+            Templates
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Start from a ready-made form. Preview the questions, then make it yours in one click.
+          </p>
         </div>
-
-        {/* Right Search & Blank Form Actions */}
-        <div className="flex items-center gap-2.5 w-full sm:w-auto">
-          <div className="relative flex-1 sm:w-64 md:w-72 sm:flex-initial">
-            <IconSearch className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
-            <Input
-              type="text"
-              placeholder="Search templates..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className={`pl-9 pr-8 h-9 text-xs bg-card border-border/70 ${landingTheme.inputFocus}`}
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
-                title="Clear search"
-              >
-                <IconX className="size-3.5" />
-              </button>
-            )}
-          </div>
-
-          <Button
-            asChild
-            size="sm"
-            className={`h-9 gap-1.5 text-xs shrink-0 font-semibold ${landingTheme.primaryButton}`}
-          >
-            <Link href="/forms">
-              <IconPlus className="size-3.5" />
-              <span className="hidden sm:inline">Start</span> Blank Form
-            </Link>
-          </Button>
-        </div>
+        <Button
+          asChild
+          className={`h-10 gap-1.5 self-start px-5 text-sm sm:self-auto ${landingTheme.primaryButton}`}
+        >
+          <Link href="/forms">
+            <IconPlus className="size-4" />
+            Start from blank
+          </Link>
+        </Button>
       </div>
 
-      {/* 2. Category Filter Pills Toolbar */}
-      <div className="flex flex-col gap-3 border-b border-border/60 pb-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <IconFolderOpen className={`size-4 ${landingTheme.iconColor}`} />
-            <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              Filter by Category
-            </h2>
-          </div>
-
-          <div className="flex items-center gap-3 text-xs">
-            {selectedFolder !== "ALL" && (
-              <button
-                type="button"
-                onClick={() => setSelectedFolder("ALL")}
-                className={`${landingTheme.primaryText} hover:underline cursor-pointer font-medium text-xs`}
-              >
-                Reset to All
-              </button>
-            )}
-            <span className="text-muted-foreground">
-              {isAllLoading
-                ? "Loading..."
-                : `Showing ${sortedForms.length} template${sortedForms.length === 1 ? "" : "s"}`}
-            </span>
-          </div>
+      {/* Search + sort */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative w-full sm:max-w-sm">
+          <IconSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            type="text"
+            placeholder="Search templates..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className={`h-10 rounded-full border-border/70 bg-card pl-9 pr-9 text-sm ${landingTheme.inputFocus}`}
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-muted-foreground hover:text-foreground"
+              aria-label="Clear search"
+            >
+              <IconX className="size-4" />
+            </button>
+          )}
         </div>
-
-        {/* Category Pill Buttons with Specific Icons */}
-        <div className="flex flex-wrap items-center gap-2">
-          {TEMPLATE_CATEGORIES.map((cat) => {
-            const isSelected = selectedFolder === cat.id;
-            const count = folderCounts[cat.id] ?? 0;
-            const CatIcon = cat.icon;
-
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedFolder(cat.id)}
-                className={`group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-medium transition-all cursor-pointer select-none ${
-                  isSelected
-                    ? `${landingTheme.tabActive} shadow-xs`
-                    : `border-border/70 bg-card/60 text-muted-foreground hover:text-foreground ${landingTheme.tabInactive}`
-                }`}
-              >
-                <CatIcon
-                  className={`size-3.5 ${
-                    isSelected
-                      ? landingTheme.iconColor
-                      : "text-muted-foreground group-hover:text-foreground"
-                  }`}
-                />
-                <span className={isSelected ? `font-semibold ${landingTheme.primaryText}` : ""}>
-                  {cat.name}
-                </span>
-
-                <span
-                  className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono leading-none ${
-                    isSelected
-                      ? "bg-primary/20 text-foreground font-bold"
-                      : "bg-muted text-muted-foreground group-hover:text-foreground"
-                  }`}
-                >
-                  {isAllLoading ? "..." : count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Keyword Filter Indicator */}
-        {searchQuery && (
-          <div className="flex items-center gap-2 pt-1 text-xs text-muted-foreground">
-            <span>Filtered by keyword:</span>
-            <Badge variant="secondary" className="gap-1 text-xs">
-              <span>&quot;{searchQuery}&quot;</span>
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="hover:text-foreground ml-0.5 cursor-pointer"
-              >
-                <IconX className="size-3" />
-              </button>
-            </Badge>
-          </div>
-        )}
-      </div>
-
-      {/* 3. Sub-bar: Sorting Dropdown & Count */}
-      <div className="flex items-center justify-between text-xs">
-        <span className="text-muted-foreground text-xs">
-          Click any card to inspect question steps or clone directly.
-        </span>
 
         <div className="flex items-center gap-2">
-          <span className="text-muted-foreground flex items-center gap-1.5 text-xs font-medium">
-            <IconFilter className={`size-3.5 ${landingTheme.iconColor}`} />
-            <span>Sort:</span>
-          </span>
+          <span className="text-xs font-medium text-muted-foreground">Sort by</span>
           <Select
             value={sortBy}
             onValueChange={(val: "popular" | "questions" | "newest") => setSortBy(val)}
           >
             <SelectTrigger
-              className={`h-8 w-[145px] text-xs bg-card border-border/70 ${landingTheme.inputFocus}`}
+              className={`h-10 w-[160px] rounded-full border-border/70 bg-card text-sm ${landingTheme.inputFocus}`}
             >
               <SelectValue placeholder="Sort templates" />
             </SelectTrigger>
-            <SelectContent align="end" className="bg-card border-border/70">
-              <SelectItem value="popular" className="cursor-pointer text-xs">
-                Most Popular
+            <SelectContent align="end" className="border-border/70 bg-card">
+              <SelectItem value="popular" className="cursor-pointer text-sm">
+                Most popular
               </SelectItem>
-              <SelectItem value="questions" className="cursor-pointer text-xs">
-                Question Count
+              <SelectItem value="questions" className="cursor-pointer text-sm">
+                Most questions
               </SelectItem>
-              <SelectItem value="newest" className="cursor-pointer text-xs">
-                Newest First
+              <SelectItem value="newest" className="cursor-pointer text-sm">
+                Newest
               </SelectItem>
             </SelectContent>
           </Select>
         </div>
       </div>
+
+      {/* Category pills */}
+      <div className="-mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1">
+        {TEMPLATE_CATEGORIES.map((cat) => {
+          const isSelected = selectedFolder === cat.id;
+          const count = folderCounts[cat.id] ?? 0;
+          const CatIcon = cat.icon;
+
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setSelectedFolder(cat.id)}
+              title={cat.description}
+              className={`inline-flex shrink-0 cursor-pointer select-none items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                isSelected
+                  ? "bg-foreground text-background dark:bg-brand dark:text-brand-ink font-semibold"
+                  : "bg-card text-foreground/75 hover:bg-secondary hover:text-foreground border border-border/60"
+              }`}
+            >
+              <CatIcon className="size-4" />
+              <span>{cat.name}</span>
+              <span className="text-xs tabular-nums opacity-70">{isAllLoading ? "" : count}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <p className="-mt-2 text-sm text-muted-foreground">
+        {isAllLoading
+          ? "Loading templates..."
+          : `${sortedForms.length} template${sortedForms.length === 1 ? "" : "s"}${
+              searchQuery ? ` matching "${searchQuery}"` : ""
+            }`}
+      </p>
 
       {/* 4. Templates Grid */}
       {isAllLoading ? (
@@ -413,15 +329,14 @@ export default function DashboardExplorePage() {
           ))}
         </div>
       ) : (
-        <Card className="flex flex-col items-center justify-center p-12 text-center border-dashed rounded-2xl bg-card/40">
+        <Card className="flex flex-col items-center justify-center p-12 text-center border-dashed rounded-2xl bg-secondary/30">
           <div className="flex size-12 items-center justify-center rounded-2xl bg-muted mb-3 text-muted-foreground">
             <IconCompass className="size-6" />
           </div>
-          <h3 className="text-base font-bold text-foreground">No matching templates found</h3>
+          <h3 className="text-base font-bold text-foreground">No templates found</h3>
           <p className="mt-1 max-w-sm text-xs text-muted-foreground leading-relaxed">
-            No public templates match &quot;{activeCategoryMeta?.name}&quot;
-            {searchQuery ? ` and keyword "${searchQuery}"` : ""}. Try adjusting filters or search
-            term.
+            Nothing matches &ldquo;{activeCategoryMeta?.name}&rdquo;
+            {searchQuery ? ` and "${searchQuery}"` : ""}. Try another category or search term.
           </p>
           <div className="mt-4 flex gap-2">
             <Button
@@ -433,12 +348,12 @@ export default function DashboardExplorePage() {
               }}
               className="text-xs"
             >
-              Reset Filters
+              Clear filters
             </Button>
-            <Button size="sm" asChild className={`text-xs gap-1.5 ${landingTheme.primaryButton}`}>
+            <Button size="sm" asChild className={`text-sm gap-1.5 ${landingTheme.primaryButton}`}>
               <Link href="/forms">
                 <IconPlus className="size-3.5" />
-                <span>Start Blank Form</span>
+                <span>Start from blank</span>
               </Link>
             </Button>
           </div>

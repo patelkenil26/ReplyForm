@@ -17,14 +17,11 @@ import {
   IconStar,
   IconKey,
   IconGripVertical,
-  IconPlus,
   IconSearch,
-  IconSparkles,
   type Icon,
 } from "@tabler/icons-react";
 import { type FieldType } from "./field-types";
 import { Input } from "~/components/ui/input";
-import { Badge } from "~/components/ui/badge";
 import { landingTheme } from "~/config/landing-theme";
 
 export interface ToolboxFieldDef {
@@ -179,24 +176,14 @@ export function FieldToolbox({ onAddField }: FieldToolboxProps) {
   ];
 
   return (
-    <div className="w-full xl:w-72 shrink-0 flex flex-col rounded-2xl border border-border/80 bg-card/70 backdrop-blur-md p-3.5 shadow-sm space-y-3">
+    <div className="w-full xl:w-72 shrink-0 flex flex-col rounded-2xl border border-border/60 bg-card p-4 space-y-3">
       {/* Header */}
-      <div className="flex items-center justify-between pb-1 border-b border-border/40">
-        <div className="flex items-center gap-1.5">
-          <IconSparkles className={`size-3.5 ${landingTheme.iconColor}`} />
-          <span className="text-xs font-bold tracking-tight text-foreground uppercase">
-            Field Toolbox
-          </span>
-        </div>
-        <Badge variant="outline" className={`text-[10px] font-mono ${landingTheme.dashboardBadge}`}>
-          Drag &amp; Drop
-        </Badge>
+      <div>
+        <h2 className="text-sm font-bold tracking-tight text-foreground">Add a question</h2>
+        <p className="mt-0.5 text-xs text-muted-foreground leading-snug">
+          Click a type to add it, or drag it into the form.
+        </p>
       </div>
-
-      <p className="text-[11px] text-muted-foreground leading-snug">
-        Drag any field into the form canvas, or click{" "}
-        <IconPlus className={`inline size-3 ${landingTheme.iconColor}`} /> to append directly.
-      </p>
 
       {/* Category Pills Grouping */}
       <div className="flex items-center gap-1 flex-wrap pt-0.5">
@@ -205,10 +192,10 @@ export function FieldToolbox({ onAddField }: FieldToolboxProps) {
             key={cat.id}
             type="button"
             onClick={() => setSelectedCategory(cat.id)}
-            className={`px-2 py-0.5 rounded-md text-[10px] font-medium transition-colors cursor-pointer select-none ${
+            className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer select-none ${
               selectedCategory === cat.id
-                ? "bg-lime-500/15 text-lime-700 dark:text-brand border border-lime-600/30 dark:border-brand/30 font-semibold shadow-2xs"
-                : "bg-muted/40 text-muted-foreground hover:text-foreground border border-transparent hover:bg-muted/60"
+                ? "bg-foreground text-background dark:bg-brand dark:text-brand-ink font-semibold"
+                : "bg-secondary text-muted-foreground hover:text-foreground"
             }`}
           >
             {cat.label}
@@ -247,15 +234,11 @@ export function FieldToolbox({ onAddField }: FieldToolboxProps) {
               title={`Drag into form or click to add ${item.label}`}
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <div
-                  className={`size-7 rounded-lg bg-muted/60 ${landingTheme.iconBg} flex items-center justify-center shrink-0 transition-colors`}
-                >
+                <div className="size-7 rounded-lg bg-secondary text-foreground flex items-center justify-center shrink-0 transition-colors">
                   <IconComponent className="size-3.5" />
                 </div>
                 <div className="flex flex-col min-w-0">
-                  <span
-                    className={`text-xs font-semibold text-foreground group-hover:${landingTheme.primaryText} transition-colors truncate`}
-                  >
+                  <span className="text-xs font-semibold text-foreground truncate">
                     {item.label}
                   </span>
                   <span className="text-[10px] text-muted-foreground/80 truncate">

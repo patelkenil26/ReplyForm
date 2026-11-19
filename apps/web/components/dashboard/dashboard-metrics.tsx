@@ -36,7 +36,7 @@ export function DashboardMetrics({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5" title="All forms created in this workspace">
             <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-              Total Forms Created
+              Forms
             </span>
           </div>
           <div
@@ -77,7 +77,7 @@ export function DashboardMetrics({
             title="Total completed answers submitted by respondents"
           >
             <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-              Total Responses
+              Responses
             </span>
           </div>
           <div
@@ -112,7 +112,7 @@ export function DashboardMetrics({
             title="Number of times your public form links were opened"
           >
             <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-              Total Form Visits
+              Views
             </span>
           </div>
           <div
@@ -126,7 +126,7 @@ export function DashboardMetrics({
             {isDataLoading ? <Skeleton className="h-7 sm:h-8 w-16" /> : totalViews}
           </div>
           <p className="mt-1 text-[11px] sm:text-xs text-muted-foreground truncate">
-            Web & embeds visits
+            Times your forms were opened
           </p>
         </div>
       </Card>
@@ -141,7 +141,7 @@ export function DashboardMetrics({
             title="Percentage of visitors who finished all questions"
           >
             <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-              Completion Rate
+              Completion rate
             </span>
           </div>
           <div
@@ -163,7 +163,7 @@ export function DashboardMetrics({
             )}
           </div>
           <p className="mt-1 text-[11px] sm:text-xs text-muted-foreground truncate">
-            {completionRate === null ? "After first response" : "Finished all questions"}
+            {completionRate === null ? "Shown after first response" : "Of visitors who finished"}
           </p>
         </div>
       </Card>

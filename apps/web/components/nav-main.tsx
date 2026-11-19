@@ -82,7 +82,7 @@ export function NavMain({ items }: { items: NavMainItem[] }) {
                     className={cn(
                       "size-4 shrink-0 transition-colors",
                       active
-                        ? "text-primary-foreground stroke-[2.2]"
+                        ? "text-sidebar-primary-foreground stroke-[2.2]"
                         : "text-muted-foreground group-hover:text-foreground",
                     )}
                   />
@@ -91,7 +91,7 @@ export function NavMain({ items }: { items: NavMainItem[] }) {
                   className={cn(
                     "truncate text-sm transition-colors",
                     active
-                      ? "text-primary-foreground font-semibold"
+                      ? "text-sidebar-primary-foreground font-semibold"
                       : "text-foreground/75 font-medium group-hover:text-foreground",
                   )}
                 >
@@ -103,7 +103,7 @@ export function NavMain({ items }: { items: NavMainItem[] }) {
                     className={cn(
                       "ml-auto text-[11px] font-semibold px-2 py-0.5 rounded-full transition-colors tabular-nums",
                       active
-                        ? "bg-primary-foreground/20 text-primary-foreground"
+                        ? "bg-sidebar-primary-foreground/20 text-sidebar-primary-foreground"
                         : "bg-card text-foreground/70 group-hover:text-foreground",
                     )}
                   >
@@ -112,7 +112,7 @@ export function NavMain({ items }: { items: NavMainItem[] }) {
                 )}
 
                 {active && !item.badge && (
-                  <span className="ml-auto size-1.5 rounded-full bg-brand shrink-0" />
+                  <span className="ml-auto size-1.5 rounded-full bg-sidebar-primary-foreground/60 shrink-0" />
                 )}
               </>
             );
@@ -126,7 +126,7 @@ export function NavMain({ items }: { items: NavMainItem[] }) {
                   className={cn(
                     "relative transition-colors duration-150 rounded-full px-3 py-2.5 h-auto cursor-pointer group",
                     active
-                      ? "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground font-semibold"
+                      ? "data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary hover:text-sidebar-primary-foreground font-semibold"
                       : "text-foreground/75 hover:bg-card",
                   )}
                 >

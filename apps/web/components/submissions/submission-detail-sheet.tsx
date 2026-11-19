@@ -191,7 +191,7 @@ export function SubmissionDetailSheet({
                 <span className="sr-only">Previous response</span>
               </Button>
 
-              <span className="font-mono text-xs text-muted-foreground px-1.5 font-medium">
+              <span className="tabular-nums text-xs text-muted-foreground px-1.5 font-medium">
                 {currentIndex + 1} / {totalSubmissions}
               </span>
 
@@ -271,12 +271,12 @@ export function SubmissionDetailSheet({
               return (
                 <div
                   key={field.id}
-                  className="rounded-xl border border-border/60 bg-muted/15 p-4 hover:border-lime-600/30 dark:hover:border-brand/30 transition-all space-y-2.5"
+                  className="rounded-xl border border-border/60 bg-muted/15 p-4 hover:border-foreground/30 transition-all space-y-2.5"
                 >
                   {/* Question Title & Type Badge */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-2">
-                      <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-muted font-mono text-[10px] font-bold text-foreground">
+                      <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-muted tabular-nums text-[10px] font-bold text-foreground">
                         {idx + 1}
                       </span>
                       <h4 className="text-xs sm:text-sm font-semibold text-foreground leading-snug">
@@ -294,7 +294,7 @@ export function SubmissionDetailSheet({
 
                     <Badge
                       variant="outline"
-                      className="text-[10px] uppercase font-mono px-1.5 py-0 shrink-0 bg-muted/30 text-muted-foreground border-border/60"
+                      className="text-[10px] rounded-full px-1.5 py-0 shrink-0 bg-muted/30 text-muted-foreground border-border/60"
                     >
                       {field.type}
                     </Badge>

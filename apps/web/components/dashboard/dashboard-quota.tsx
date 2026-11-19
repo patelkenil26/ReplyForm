@@ -35,9 +35,6 @@ export function DashboardQuota({
     <Card
       className={`p-4 sm:p-5 rounded-2xl border ${landingTheme.cardBg} ${landingTheme.cardBorderHover} relative overflow-hidden transition-all`}
     >
-      {/* Subtle Ambient Background Highlight */}
-      <div className="pointer-events-none absolute -top-12 -right-12 size-32 rounded-full bg-lime-500/10 dark:bg-brand/10 blur-2xl -z-10" />
-
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
@@ -47,27 +44,28 @@ export function DashboardQuota({
             <IconCpu className="size-4" />
           </div>
           <div>
-            <h3 className="text-sm font-bold tracking-tight text-foreground">Workspace Quota</h3>
-            <p className="text-[11px] text-muted-foreground">Community Beta Tier</p>
+            <h3 className="text-sm font-bold tracking-tight text-foreground">Your plan usage</h3>
+            <p className="text-[11px] text-muted-foreground">Free beta plan</p>
           </div>
         </div>
 
-        <span
-          className="inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold"
-          title="Your workspace has active responses and form slots remaining"
-        >
-          <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          {formsRemaining > 0 ? "Healthy" : "Form Limit Reached"}
-        </span>
+        {formsRemaining === 0 && (
+          <span
+            className="inline-flex items-center text-[10px] px-2 py-0.5 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400 font-semibold"
+            title="Archive an older form to create a new one"
+          >
+            Form limit reached
+          </span>
+        )}
       </div>
 
       {/* Usage Progress */}
       <div className="space-y-2 mb-4">
         <div className="flex items-baseline justify-between text-xs">
           <span className="text-muted-foreground font-medium flex items-center gap-1">
-            <span>Responses Used This Month</span>
+            <span>Responses this month</span>
           </span>
-          <span className="font-mono font-bold text-foreground">
+          <span className="font-bold text-foreground tabular-nums">
             {isDataLoading ? (
               <Skeleton className="inline-block h-3 w-12" />
             ) : (
@@ -85,17 +83,15 @@ export function DashboardQuota({
 
         <div className="flex items-center justify-between text-[11px] text-muted-foreground">
           <span>{remaining} responses left</span>
-          <span className="font-semibold text-foreground">{usagePercent}% consumed</span>
+          <span className="font-semibold text-foreground">{usagePercent}% used</span>
         </div>
       </div>
 
       {/* Workspace Quick Stats Grid */}
-      <div className="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-muted/30 border border-border/50 text-xs mb-4">
+      <div className="grid grid-cols-2 gap-2 p-3 rounded-xl bg-secondary/50 text-xs mb-4">
         <div>
-          <span className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider block">
-            Forms Created
-          </span>
-          <span className="font-bold text-foreground mt-0.5 inline-block text-xs font-mono">
+          <span className="text-[11px] font-medium text-muted-foreground block">Forms</span>
+          <span className="font-bold text-foreground mt-0.5 inline-block text-sm tabular-nums">
             {isDataLoading ? (
               <Skeleton className="h-4 w-6" />
             ) : (
@@ -106,10 +102,8 @@ export function DashboardQuota({
           </span>
         </div>
         <div>
-          <span className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider block">
-            Published Live
-          </span>
-          <span className="font-bold text-foreground mt-0.5 inline-block text-xs font-mono">
+          <span className="text-[11px] font-medium text-muted-foreground block">Live</span>
+          <span className="font-bold text-foreground mt-0.5 inline-block text-sm tabular-nums">
             {isDataLoading ? (
               <Skeleton className="h-4 w-6" />
             ) : (
@@ -130,7 +124,7 @@ export function DashboardQuota({
         <Link href="/pricing">
           <span className="flex items-center gap-1.5 font-semibold">
             <IconSparkles className={`size-3.5 ${landingTheme.iconColor}`} />
-            <span>View Plans &amp; Limits</span>
+            <span>See plans</span>
           </span>
           <IconArrowUpRight className="size-3.5 text-muted-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
         </Link>

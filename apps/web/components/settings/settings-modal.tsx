@@ -112,7 +112,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
             {/* Desktop Active Plan Badge */}
             <Badge
               variant="outline"
-              className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono mr-8 border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold py-1 px-2.5 shrink-0"
+              className="hidden sm:inline-flex items-center gap-1.5 text-[11px] tabular-nums mr-8 border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold py-1 px-2.5 shrink-0"
             >
               <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>Community Tier</span>
@@ -146,8 +146,8 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
               }`}
             >
               <div className="relative flex items-center justify-center">
-                <IconBolt className="size-4 shrink-0 text-lime-600 dark:text-brand" />
-                <span className="absolute -top-0.5 -right-0.5 size-1.5 rounded-full bg-lime-500 dark:bg-brand" />
+                <IconBolt className="size-4 shrink-0 text-foreground" />
+                <span className="absolute -top-0.5 -right-0.5 size-1.5 rounded-full bg-foreground dark:bg-brand" />
               </div>
               <span className="text-[11px] font-medium leading-none">Plan</span>
             </button>
@@ -206,10 +206,10 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
               }`}
             >
-              <IconBolt className="size-4 shrink-0 text-lime-700 dark:text-lime-400" />
+              <IconBolt className="size-4 shrink-0 text-foreground" />
               <div className="flex-1 flex items-center justify-between min-w-0">
                 <span>Plan & Quota</span>
-                <span className="font-mono text-[10px] text-muted-foreground">
+                <span className="tabular-nums text-[10px] text-muted-foreground">
                   {totalSubmissions}/{MONTHLY_LIMIT}
                 </span>
               </div>
@@ -240,7 +240,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
               <IconKeyboard className="size-4 shrink-0 text-muted-foreground" />
               <div className="flex-1 flex items-center justify-between">
                 <span>Shortcuts</span>
-                <kbd className="text-[10px] font-mono px-1 rounded bg-muted text-muted-foreground border border-border/60">
+                <kbd className="text-[10px] tabular-nums px-1 rounded bg-muted text-muted-foreground border border-border/60">
                   ⌘K
                 </kbd>
               </div>
@@ -314,7 +314,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                     <button
                       type="button"
                       onClick={handleCopyWorkspaceId}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-border/70 bg-muted/40 hover:bg-muted text-foreground font-mono text-[11px] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-border/70 bg-muted/40 hover:bg-muted text-foreground tabular-nums text-[11px] transition-colors cursor-pointer"
                       title="Click to copy Workspace ID"
                     >
                       <span>{workspaceId}</span>
@@ -333,7 +333,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                         Total active forms live in this workspace.
                       </p>
                     </div>
-                    <Badge variant="outline" className="font-mono text-xs font-semibold">
+                    <Badge variant="outline" className="tabular-nums text-xs font-semibold">
                       {activeFormsCount} Forms
                     </Badge>
                   </div>
@@ -366,7 +366,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                   </div>
                   <Badge
                     variant="outline"
-                    className="text-[10px] font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 font-semibold"
+                    className="text-[10px] tabular-nums bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 font-semibold"
                   >
                     Community Beta (14 Forms)
                   </Badge>
@@ -376,10 +376,10 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                 <div className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-3">
                   <div className="flex items-baseline justify-between text-xs">
                     <span className="font-semibold text-foreground flex items-center gap-1.5">
-                      <IconLayoutList className="size-3.5 text-lime-500 dark:text-brand" />
+                      <IconLayoutList className="size-3.5 text-foreground" />
                       Active Forms Created
                     </span>
-                    <span className="font-mono text-xs font-bold text-foreground">
+                    <span className="tabular-nums text-xs font-bold text-foreground">
                       <span className={landingTheme.primaryText}>{activeFormsCount}</span>
                       <span className="text-muted-foreground/70"> / {FORMS_LIMIT}</span>
                     </span>
@@ -392,11 +392,15 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                       <span className="text-muted-foreground block text-[10px]">
                         Forms Remaining
                       </span>
-                      <span className="font-mono font-bold text-foreground">{formsRemaining}</span>
+                      <span className="tabular-nums font-bold text-foreground">
+                        {formsRemaining}
+                      </span>
                     </div>
                     <div className="p-2 rounded-lg bg-card/80 border border-border/40">
                       <span className="text-muted-foreground block text-[10px]">Capacity Used</span>
-                      <span className="font-mono font-bold text-foreground">{formsPercent}%</span>
+                      <span className="tabular-nums font-bold text-foreground">
+                        {formsPercent}%
+                      </span>
                     </div>
                     <div className="col-span-2 sm:col-span-1 p-2 rounded-lg bg-card/80 border border-border/40">
                       <span className="text-muted-foreground block text-[10px]">Tier Cap</span>
@@ -411,10 +415,10 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                 <div className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-3">
                   <div className="flex items-baseline justify-between text-xs">
                     <span className="font-semibold text-foreground flex items-center gap-1.5">
-                      <IconBolt className="size-3.5 text-lime-700 dark:text-lime-400" />
+                      <IconBolt className="size-3.5 text-foreground" />
                       Monthly Respondent Answers
                     </span>
-                    <span className="font-mono text-xs font-bold text-foreground">
+                    <span className="tabular-nums text-xs font-bold text-foreground">
                       <span className={landingTheme.primaryText}>{totalSubmissions}</span>
                       <span className="text-muted-foreground/70"> / {MONTHLY_LIMIT}</span>
                     </span>
@@ -427,11 +431,13 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                       <span className="text-muted-foreground block text-[10px]">
                         Responses Left
                       </span>
-                      <span className="font-mono font-bold text-foreground">{remaining}</span>
+                      <span className="tabular-nums font-bold text-foreground">{remaining}</span>
                     </div>
                     <div className="p-2 rounded-lg bg-card/80 border border-border/40">
                       <span className="text-muted-foreground block text-[10px]">Usage Share</span>
-                      <span className="font-mono font-bold text-foreground">{usagePercent}%</span>
+                      <span className="tabular-nums font-bold text-foreground">
+                        {usagePercent}%
+                      </span>
                     </div>
                     <div className="col-span-2 sm:col-span-1 p-2 rounded-lg bg-card/80 border border-border/40">
                       <span className="text-muted-foreground block text-[10px]">Cycle Reset</span>
@@ -444,7 +450,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                 <div className="rounded-xl border border-border/80 p-4 space-y-3 bg-card">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="flex size-7 items-center justify-center rounded-lg bg-lime-500/10 text-lime-600 dark:text-brand border border-lime-500/20">
+                      <div className="flex size-7 items-center justify-center rounded-lg bg-secondary text-foreground">
                         <IconSparkles className="size-4" />
                       </div>
                       <div>
@@ -452,7 +458,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                           <span className="text-xs font-bold text-foreground block">
                             ChaiForm Pro
                           </span>
-                          <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-muted text-muted-foreground uppercase border border-border/60">
+                          <span className="text-[9px] tabular-nums font-bold px-1.5 py-0.2 rounded bg-muted text-muted-foreground uppercase border border-border/60">
                             Coming Soon
                           </span>
                         </div>
@@ -461,7 +467,9 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                         </span>
                       </div>
                     </div>
-                    <span className="text-xs font-bold text-foreground font-mono">₹1,499 / mo</span>
+                    <span className="text-xs font-bold text-foreground tabular-nums">
+                      ₹1,499 / mo
+                    </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-muted-foreground pt-1">
@@ -549,7 +557,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <div className="flex size-8 items-center justify-center rounded-lg bg-lime-500/10 text-lime-700 dark:text-lime-400 border border-lime-500/20">
+                      <div className="flex size-8 items-center justify-center rounded-lg bg-secondary text-foreground">
                         <IconMoon className="size-4.5" />
                       </div>
                       {mounted && theme === "dark" && (
@@ -617,7 +625,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                         Search forms, templates, and quick actions
                       </p>
                     </div>
-                    <div className="flex items-center gap-1 font-mono">
+                    <div className="flex items-center gap-1 tabular-nums">
                       <kbd className="px-2 py-0.5 rounded bg-muted border border-border/70 font-semibold text-foreground">
                         ⌘K
                       </kbd>
@@ -635,7 +643,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                         Instantly focuses search input on table pages
                       </p>
                     </div>
-                    <kbd className="px-2 py-0.5 rounded bg-muted border border-border/70 font-mono font-semibold text-foreground">
+                    <kbd className="px-2 py-0.5 rounded bg-muted border border-border/70 tabular-nums font-semibold text-foreground">
                       /
                     </kbd>
                   </div>
@@ -647,7 +655,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                         Previous and next response in detail drawer
                       </p>
                     </div>
-                    <div className="flex items-center gap-1 font-mono">
+                    <div className="flex items-center gap-1 tabular-nums">
                       <kbd className="px-2 py-0.5 rounded bg-muted border border-border/70 font-semibold text-foreground">
                         ↑
                       </kbd>
@@ -664,7 +672,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                         Closes dialogs, drawers, and search modals
                       </p>
                     </div>
-                    <kbd className="px-2 py-0.5 rounded bg-muted border border-border/70 font-mono font-semibold text-foreground">
+                    <kbd className="px-2 py-0.5 rounded bg-muted border border-border/70 tabular-nums font-semibold text-foreground">
                       Esc
                     </kbd>
                   </div>

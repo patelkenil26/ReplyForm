@@ -54,9 +54,7 @@ export function FormMobileCard({
   const target = form.slug || form.id;
 
   return (
-    <div
-      className={`p-4 rounded-xl border ${landingTheme.cardBg} ${landingTheme.cardBorderHover} transition-all space-y-3 shadow-xs`}
-    >
+    <div className="p-4 rounded-2xl border border-border/60 bg-card transition-all space-y-3">
       {/* Title & Status Badge */}
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
@@ -89,7 +87,7 @@ export function FormMobileCard({
               variant="default"
               className="bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 text-[10px] py-0.5 px-2 font-medium"
             >
-              Published
+              Live
             </Badge>
           ) : (
             <Badge
@@ -123,7 +121,7 @@ export function FormMobileCard({
             htmlFor={`mobile-switch-${form.id}`}
             className="text-xs text-muted-foreground select-none cursor-pointer"
           >
-            {form.isPublished ? "Accepting" : "Paused"}
+            {form.isPublished ? "Accepting responses" : "Paused"}
           </label>
         </div>
 
@@ -141,7 +139,7 @@ export function FormMobileCard({
             <SelectItem value="UNLISTED" className="text-xs">
               <span className="flex items-center gap-1.5">
                 <IconLink className="size-3 text-muted-foreground" />
-                Unlisted
+                Link only
               </span>
             </SelectItem>
             <SelectItem value="PUBLIC" className="text-xs">
@@ -165,7 +163,7 @@ export function FormMobileCard({
           >
             <Link href={`/forms/${form.id}`}>
               <IconPencil className="size-3.5" />
-              <span>Builder</span>
+              <span>Edit</span>
             </Link>
           </Button>
           <Button
@@ -175,8 +173,8 @@ export function FormMobileCard({
             className={`h-7.5 text-xs px-2.5 gap-1.5 cursor-pointer ${landingTheme.buttonOutlineHover}`}
           >
             <Link href={`/forms/${form.id}/submissions`}>
-              <IconChartBar className={`size-3.5 ${landingTheme.iconColor}`} />
-              <span>Answers</span>
+              <IconChartBar className="size-3.5" />
+              <span>Responses</span>
             </Link>
           </Button>
         </div>

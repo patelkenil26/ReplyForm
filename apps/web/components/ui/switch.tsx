@@ -14,6 +14,7 @@ function Switch({ className, ...props }: React.ComponentProps<typeof SwitchPrimi
         "peer inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-all duration-200 outline-none disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer select-none",
         theme.switchFocus,
         theme.switchChecked,
+        "data-[state=checked]:bg-brand data-[state=checked]:border-brand dark:data-[state=checked]:bg-brand dark:data-[state=checked]:border-brand",
         "data-[state=unchecked]:bg-muted/60 dark:data-[state=unchecked]:bg-zinc-800/80 data-[state=unchecked]:border-border/70",
         className,
       )}

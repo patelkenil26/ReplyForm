@@ -335,7 +335,7 @@ export function SubmissionsTable({
 
       {/* 2. Main Content: Table View vs Cards Stream View */}
       {isLoading ? (
-        <div className="rounded-2xl border border-border/70 overflow-hidden bg-card p-4 space-y-3">
+        <div className="rounded-2xl border border-border/60 overflow-hidden bg-card p-4 space-y-3">
           <Skeleton className="h-10 w-full rounded-xl" />
           {Array.from({ length: 5 }).map((_, i) => (
             <Skeleton key={i} className="h-12 w-full rounded-xl" />
@@ -343,18 +343,15 @@ export function SubmissionsTable({
         </div>
       ) : totalSubmissionsCount === 0 ? (
         /* Zero Responses State */
-        <Card className="flex flex-col items-center justify-center p-8 sm:p-12 text-center border-dashed rounded-2xl bg-card/40">
+        <Card className="flex flex-col items-center justify-center p-8 sm:p-12 text-center border-dashed rounded-2xl bg-secondary/30">
           <div
             className={`flex size-14 items-center justify-center rounded-2xl ${landingTheme.iconBg} mb-3`}
           >
             <IconInbox className="size-7" />
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-foreground">
-            Awaiting your first respondent
-          </h3>
+          <h3 className="text-base sm:text-lg font-bold text-foreground">No responses yet</h3>
           <p className="mt-1 text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
-            When respondents complete your conversational form, their answers, timestamps, and
-            ratings will stream here in real-time.
+            Share your form link. Once someone fills it in, their answers will show up here.
           </p>
 
           <div className="mt-5 flex items-center gap-2.5 flex-wrap justify-center">
@@ -363,10 +360,10 @@ export function SubmissionsTable({
                 type="button"
                 size="sm"
                 onClick={onCopyShareLink}
-                className={`h-8.5 text-xs gap-1.5 ${landingTheme.primaryButton}`}
+                className={`h-9 px-4 text-sm gap-1.5 ${landingTheme.primaryButton}`}
               >
                 <IconCopy className="size-3.5" />
-                <span>Copy Share Link</span>
+                <span>Copy form link</span>
               </Button>
             )}
 
@@ -375,12 +372,12 @@ export function SubmissionsTable({
                 variant="outline"
                 size="sm"
                 asChild
-                className="h-8.5 text-xs gap-1.5 border-border/70 cursor-pointer"
+                className="h-9 rounded-full px-4 text-sm gap-1.5 cursor-pointer"
                 title="Open live form in new tab to submit a test response"
               >
                 <Link href={`/form/${formSlugOrId}`} target="_blank">
                   <IconExternalLink className="size-3.5" />
-                  <span>Submit Test Response</span>
+                  <span>Try it yourself</span>
                 </Link>
               </Button>
             )}
@@ -388,19 +385,19 @@ export function SubmissionsTable({
         </Card>
       ) : totalFiltered === 0 ? (
         /* Zero Filter Matches State */
-        <Card className="flex flex-col items-center justify-center p-8 text-center border-dashed rounded-2xl bg-card/40">
+        <Card className="flex flex-col items-center justify-center p-8 text-center border-dashed rounded-2xl bg-secondary/30">
           <IconSearch className="size-8 text-muted-foreground/60 mb-2" />
           <h4 className="font-semibold text-sm text-foreground">No matching responses found</h4>
           <p className="text-xs text-muted-foreground mt-0.5 max-w-sm">
-            No submissions match your search query or selected date filter.
+            Try a different search or date range.
           </p>
           <Button
             variant="outline"
             size="sm"
             onClick={handleResetFilters}
-            className="mt-3 h-8 text-xs font-semibold"
+            className="mt-3 h-8 rounded-full text-xs font-semibold"
           >
-            Clear All Filters
+            Clear filters
           </Button>
         </Card>
       ) : viewMode === "cards" ? (
@@ -420,12 +417,12 @@ export function SubmissionsTable({
               <Card
                 key={submission.id}
                 onClick={() => handleOpenDetail(submission.id)}
-                className="p-4 rounded-2xl border border-border/70 hover:border-lime-600/40 dark:hover:border-brand/40 bg-card hover:bg-muted/20 transition-all cursor-pointer group space-y-3"
+                className="p-4 rounded-2xl border border-border/70 hover:border-foreground/30 bg-card hover:bg-muted/20 transition-all cursor-pointer group space-y-3"
               >
                 {/* Top: Index, Date, Answered Badge */}
                 <div className="flex items-center justify-between border-b border-border/40 pb-2.5">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-foreground bg-muted/60 px-2 py-0.5 rounded-md border border-border/50">
+                    <span className="tabular-nums text-xs font-bold text-background bg-foreground dark:bg-brand dark:text-brand-ink px-2 py-0.5 rounded-full">
                       #{globalIndex}
                     </span>
                     <span className="text-xs text-muted-foreground">
@@ -435,7 +432,7 @@ export function SubmissionsTable({
 
                   <Badge
                     variant="outline"
-                    className="text-[10px] font-mono px-1.5 py-0 bg-muted/30 text-muted-foreground"
+                    className="text-[10px] px-2 py-0 bg-secondary text-muted-foreground rounded-full"
                   >
                     {answeredCount}/{sortedFields.length} answered
                   </Badge>
@@ -463,7 +460,7 @@ export function SubmissionsTable({
                 </div>
 
                 {/* Bottom: Action hint */}
-                <div className="pt-2 border-t border-border/40 flex items-center justify-between text-[11px] text-muted-foreground group-hover:text-lime-700 dark:group-hover:text-brand transition-colors">
+                <div className="pt-2 border-t border-border/40 flex items-center justify-between text-[11px] text-muted-foreground group-hover:underline transition-colors">
                   <span>Click to view all answers</span>
                   <IconArrowRight className="size-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </div>
@@ -473,21 +470,21 @@ export function SubmissionsTable({
         </div>
       ) : (
         /* Spreadsheet Table View (Desktop & Wide Screen) */
-        <div className="rounded-2xl border border-border/70 overflow-hidden bg-card shadow-xs">
+        <div className="rounded-2xl border border-border/60 overflow-hidden bg-card">
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="hover:bg-transparent border-b border-border/70 bg-muted/20">
-                  <TableHead className="w-14 text-center text-[11px] font-bold uppercase tracking-wider text-muted-foreground py-3 px-3">
+                <TableRow className="hover:bg-transparent border-b border-border/70 bg-secondary/40">
+                  <TableHead className="w-14 text-center text-xs font-semibold text-muted-foreground py-3 px-3">
                     #
                   </TableHead>
-                  <TableHead className="w-44 text-[11px] font-bold uppercase tracking-wider text-muted-foreground py-3 px-4">
-                    Submitted Date
+                  <TableHead className="w-44 text-xs font-semibold text-muted-foreground py-3 px-4">
+                    Submitted
                   </TableHead>
                   {sortedFields.map((field) => (
                     <TableHead
                       key={field.id}
-                      className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground py-3 px-4 max-w-[240px]"
+                      className="text-xs font-semibold text-muted-foreground py-3 px-4 max-w-[240px]"
                     >
                       <span className="truncate block" title={field.label}>
                         {field.label}
@@ -497,8 +494,8 @@ export function SubmissionsTable({
                       </span>
                     </TableHead>
                   ))}
-                  <TableHead className="w-20 text-right text-[11px] font-bold uppercase tracking-wider text-muted-foreground py-3 px-4">
-                    Inspect
+                  <TableHead className="w-20 text-right text-xs font-semibold text-muted-foreground py-3 px-4">
+                    Details
                   </TableHead>
                 </TableRow>
               </TableHeader>
@@ -516,18 +513,18 @@ export function SubmissionsTable({
                       key={submission.id}
                       onClick={() => handleOpenDetail(submission.id)}
                       className={`cursor-pointer transition-colors ${
-                        isSelected ? "bg-lime-500/10 dark:bg-brand/10" : "hover:bg-muted/40"
+                        isSelected ? "bg-secondary" : "hover:bg-muted/40"
                       }`}
                       title="Click to inspect complete conversational answers"
                     >
                       {/* Row Index Number */}
-                      <TableCell className="text-center font-mono text-xs text-muted-foreground py-3 px-3 font-semibold">
+                      <TableCell className="text-center tabular-nums text-xs text-muted-foreground py-3 px-3 font-semibold">
                         #{globalIndex}
                       </TableCell>
 
                       {/* Submitted Date */}
                       <TableCell
-                        className="text-muted-foreground text-xs whitespace-nowrap font-mono py-3 px-4"
+                        className="text-muted-foreground text-xs whitespace-nowrap tabular-nums py-3 px-4"
                         suppressHydrationWarning
                       >
                         {submission.createdAt
@@ -571,7 +568,7 @@ export function SubmissionsTable({
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-7 px-2 text-xs text-muted-foreground hover:text-lime-400 font-semibold gap-1"
+                          className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground font-semibold gap-1"
                         >
                           <span>View</span>
                           <IconArrowRight className="size-3" />

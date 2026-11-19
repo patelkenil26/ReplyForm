@@ -53,7 +53,7 @@ export function FormUnlockCard({
         <div
           className={`relative mx-auto size-16 rounded-2xl ${landingTheme.iconBg} flex items-center justify-center shadow-inner`}
         >
-          <IconLock className="size-8 animate-pulse text-lime-600 dark:text-brand" />
+          <IconLock className="size-8 animate-pulse text-foreground" />
           <div className="absolute -top-1 -right-1 size-4 bg-emerald-500 rounded-full border-2 border-background flex items-center justify-center">
             <IconShieldCheck className="size-2.5 text-white" />
           </div>
@@ -63,7 +63,7 @@ export function FormUnlockCard({
         <div className="space-y-2">
           <Badge
             variant="outline"
-            className="text-xs uppercase tracking-wider font-mono gap-1 text-muted-foreground border-lime-500/30"
+            className="text-xs uppercase tracking-wider font-mono gap-1 text-muted-foreground border-border"
           >
             <IconLock className={`size-3 ${landingTheme.iconColor}`} />
             Protected Form

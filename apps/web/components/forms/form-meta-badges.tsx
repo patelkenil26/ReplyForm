@@ -1,7 +1,6 @@
 "use client";
 
 import { IconClock, IconUsers, IconLock } from "@tabler/icons-react";
-import { landingTheme } from "~/config/landing-theme";
 
 interface FormMetaBadgesProps {
   slug?: string | null;
@@ -23,34 +22,36 @@ export function FormMetaBadges({
   const isExpired = closesAt ? new Date() > new Date(closesAt) : false;
 
   return (
-    <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap text-xs">
+    <div className="flex items-center gap-x-2.5 gap-y-1 flex-wrap text-xs">
       {slug && (
-        <span className="text-[11px] font-mono px-2 py-0.5 rounded-md border border-lime-500/30 bg-lime-500/10 dark:bg-brand/10 text-lime-700 dark:text-brand">
+        <span className="text-[11px] px-2 py-0.5 rounded-full bg-secondary text-foreground/80">
           /form/{slug}
         </span>
       )}
 
       {closesAt && (
         <span
-          className="inline-flex items-center gap-1 text-[11px] text-muted-foreground"
+          className={`inline-flex items-center gap-1 text-[11px] ${
+            isExpired ? "text-destructive font-medium" : "text-muted-foreground"
+          }`}
           suppressHydrationWarning
         >
-          <IconClock className={`size-3 ${landingTheme.iconColor}`} />
+          <IconClock className="size-3" />
           {isExpired ? "Expired" : `Closes ${new Date(closesAt).toLocaleDateString()}`}
         </span>
       )}
 
       {responseLimit && (
         <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
-          <IconUsers className="size-3 text-blue-500" />
+          <IconUsers className="size-3" />
           Limit: {responseLimit}
         </span>
       )}
 
       {isPasswordProtected && (
-        <span className="inline-flex items-center gap-1 text-[11px] font-medium font-mono text-lime-700 dark:text-brand bg-lime-500/10 dark:bg-brand/10 border border-lime-500/20 px-1.5 py-0.5 rounded-md">
+        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground/80">
           <IconLock className="size-3" />
-          Protected
+          Password
         </span>
       )}
     </div>

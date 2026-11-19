@@ -80,7 +80,7 @@ export default function SingleFormSubmissionsPage({ params }: { params: Promise<
   return (
     <div className="flex flex-col gap-5 sm:gap-6 p-3.5 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full animate-in fade-in duration-300">
       {/* 1. Header Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
         <div className="flex items-center gap-3">
           <Button
             variant="ghost"
@@ -98,7 +98,7 @@ export default function SingleFormSubmissionsPage({ params }: { params: Promise<
           <div>
             <div className="flex items-center gap-2 mb-0.5">
               <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground truncate max-w-[280px] sm:max-w-md">
-                {form?.title || "Form"} Answers
+                {form?.title || "Form"}
               </h1>
               {form?.isPublished ? (
                 <Badge
@@ -115,7 +115,7 @@ export default function SingleFormSubmissionsPage({ params }: { params: Promise<
               )}
             </div>
             <p className="text-xs text-muted-foreground">
-              Review live respondent submissions, analyze completion rates, and export data.
+              Responses for this form. Search, review, and export to CSV.
             </p>
           </div>
         </div>
@@ -126,7 +126,7 @@ export default function SingleFormSubmissionsPage({ params }: { params: Promise<
             variant="outline"
             size="sm"
             onClick={handleCopyLink}
-            className={`h-8.5 text-xs gap-1.5 border-border/70 ${landingTheme.buttonOutlineHover}`}
+            className="h-9 text-sm gap-1.5 rounded-full px-4"
             title="Copy public link to share on WhatsApp or Email"
           >
             {copied ? (
@@ -137,7 +137,7 @@ export default function SingleFormSubmissionsPage({ params }: { params: Promise<
             ) : (
               <>
                 <IconCopy className="size-3.5 text-muted-foreground" />
-                <span>Share Form</span>
+                <span>Copy link</span>
               </>
             )}
           </Button>
@@ -146,12 +146,12 @@ export default function SingleFormSubmissionsPage({ params }: { params: Promise<
             variant="outline"
             size="sm"
             asChild
-            className={`h-8.5 text-xs gap-1.5 border-border/70 ${landingTheme.buttonOutlineHover}`}
+            className="h-9 text-sm gap-1.5 rounded-full px-4"
             title="Open form builder to edit questions"
           >
             <Link href={`/forms/${formId}`}>
               <IconPencil className="size-3.5 text-muted-foreground" />
-              <span>Edit Questions</span>
+              <span>Edit form</span>
             </Link>
           </Button>
 
@@ -159,12 +159,12 @@ export default function SingleFormSubmissionsPage({ params }: { params: Promise<
             <Button
               size="sm"
               asChild
-              className={`h-8.5 text-xs gap-1.5 ${landingTheme.primaryButton}`}
+              className={`h-9 text-sm gap-1.5 px-4 ${landingTheme.primaryButton}`}
               title="Open live public form in a new tab"
             >
               <Link href={`/form/${formTarget}`} target="_blank">
                 <IconExternalLink className="size-3.5" />
-                <span>Open Live Form</span>
+                <span>Open live form</span>
               </Link>
             </Button>
           )}
@@ -183,15 +183,15 @@ export default function SingleFormSubmissionsPage({ params }: { params: Promise<
 
       {/* 3. Main Stage: Responses Table vs Visual Analytics */}
       <Tabs defaultValue="responses" className="w-full">
-        <TabsList className="mb-2 inline-flex h-9 items-center p-0.5 rounded-lg bg-muted/30 border border-border/50 gap-1">
+        <TabsList className="mb-2 inline-flex h-auto items-center p-0.5 rounded-full bg-secondary gap-1">
           <TabsTrigger
             value="responses"
-            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer border border-transparent data-[state=active]:!bg-secondary/80 data-[state=active]:!border-border/80 data-[state=active]:!text-foreground data-[state=active]:!shadow-2xs text-muted-foreground hover:text-foreground hover:!bg-muted/50"
+            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border border-transparent data-[state=active]:!bg-card data-[state=active]:!text-foreground data-[state=active]:!shadow-xs text-muted-foreground hover:text-foreground"
           >
             <IconTable
               className={`size-3.5 text-muted-foreground ${landingTheme.tabActiveIcon} transition-colors`}
             />
-            <span>Responses Table</span>
+            <span>Responses</span>
             <span className="ml-1 px-1.5 py-0.2 text-[10px] rounded-full font-medium tabular-nums bg-muted/40 text-muted-foreground border border-border/40 group-data-[state=active]:bg-muted group-data-[state=active]:text-foreground group-data-[state=active]:border-border/70 transition-colors">
               {submissionsCount}
             </span>
@@ -199,12 +199,12 @@ export default function SingleFormSubmissionsPage({ params }: { params: Promise<
 
           <TabsTrigger
             value="analytics"
-            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer border border-transparent data-[state=active]:!bg-secondary/80 data-[state=active]:!border-border/80 data-[state=active]:!text-foreground data-[state=active]:!shadow-2xs text-muted-foreground hover:text-foreground hover:!bg-muted/50"
+            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border border-transparent data-[state=active]:!bg-card data-[state=active]:!text-foreground data-[state=active]:!shadow-xs text-muted-foreground hover:text-foreground"
           >
             <IconChartBar
               className={`size-3.5 text-muted-foreground ${landingTheme.tabActiveIcon} transition-colors`}
             />
-            <span>Analytics &amp; Charts</span>
+            <span>Charts</span>
           </TabsTrigger>
         </TabsList>
 

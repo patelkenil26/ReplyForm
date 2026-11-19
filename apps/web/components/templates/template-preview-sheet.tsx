@@ -128,7 +128,7 @@ export function TemplatePreviewSheet({
               <span>{categoryMeta.label}</span>
             </Badge>
 
-            <div className="flex items-center gap-2 text-xs text-muted-foreground font-mono">
+            <div className="flex items-center gap-2 text-xs text-muted-foreground">
               {typeof template.views === "number" && template.views > 0 && (
                 <span className="flex items-center gap-1">
                   <IconEye className="size-3.5" />
@@ -155,27 +155,21 @@ export function TemplatePreviewSheet({
           {/* Key Attributes Bar */}
           <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-background border border-border/60 text-xs">
             <div className="flex flex-col">
-              <span className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">
-                Questions
-              </span>
+              <span className="text-[11px] font-medium text-muted-foreground">Questions</span>
               <span className="font-bold text-foreground mt-0.5 flex items-center gap-1">
                 <IconHelpCircle className="size-3.5 text-muted-foreground" />
                 <span>{questionsCount} steps</span>
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">
-                Est. Duration
-              </span>
+              <span className="text-[11px] font-medium text-muted-foreground">Est. Duration</span>
               <span className="font-bold text-foreground mt-0.5 flex items-center gap-1">
                 <IconClock className="size-3.5 text-muted-foreground" />
                 <span>~{estMinutes} min</span>
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">
-                Type
-              </span>
+              <span className="text-[11px] font-medium text-muted-foreground">Type</span>
               <span className="font-bold text-foreground mt-0.5 flex items-center gap-1">
                 <IconSparkles className={`size-3.5 ${landingTheme.iconColor}`} />
                 <span>Conversational</span>
@@ -187,7 +181,7 @@ export function TemplatePreviewSheet({
         {/* Scrollable Questions List Preview */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3.5">
           <div className="flex items-center justify-between pb-1">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+            <h4 className="text-sm font-bold text-foreground">
               Questions Walkthrough ({questionsCount})
             </h4>
             <span className="text-[11px] text-muted-foreground">
@@ -220,7 +214,7 @@ export function TemplatePreviewSheet({
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-start gap-2">
-                    <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-muted font-mono text-[10px] font-bold text-foreground">
+                    <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-muted tabular-nums text-[10px] font-bold text-foreground">
                       {idx + 1}
                     </span>
                     <div>
@@ -240,7 +234,7 @@ export function TemplatePreviewSheet({
 
                   <Badge
                     variant="outline"
-                    className="text-[10px] uppercase font-mono px-1.5 py-0 bg-muted/40 text-muted-foreground border-border/60 shrink-0"
+                    className="text-[10px] rounded-full px-2 py-0 bg-muted/40 text-muted-foreground border-border/60 shrink-0"
                   >
                     {field.type}
                   </Badge>

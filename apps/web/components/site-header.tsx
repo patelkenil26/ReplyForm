@@ -13,7 +13,6 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "~/components/ui/breadcrumb";
-import { ThemesComingSoonButton } from "~/components/themes/themes-modal";
 import { GlobalCommandPalette, CommandSearchTrigger } from "~/components/global-command-palette";
 import { WorkspaceQuotaPill } from "~/components/workspace/workspace-quota-pill";
 import { ThemeToggle } from "~/components/theme-toggle";
@@ -131,14 +130,15 @@ export function SiteHeader() {
           <Breadcrumb className="truncate text-xs sm:text-sm">{renderBreadcrumbs()}</Breadcrumb>
         </div>
         <div className="ml-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Monthly Response Capacity Pill */}
-          <WorkspaceQuotaPill />
+          {/* Monthly Response Capacity Pill (the dashboard already shows a full quota card) */}
+          {pathname !== "/dashboard" && (
+            <div className="hidden sm:block">
+              <WorkspaceQuotaPill />
+            </div>
+          )}
 
           {/* Global Search Palette (⌘K) */}
           <CommandSearchTrigger onClick={() => setSearchOpen(true)} />
-
-          {/* Themes Preview Modal */}
-          <ThemesComingSoonButton className="hidden sm:inline-flex" />
 
           {/* Dark / Light Mode Switcher */}
           <ThemeToggle className="size-8" />

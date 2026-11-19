@@ -1,16 +1,8 @@
 "use client";
 
-import {
-  IconEye,
-  IconCopy,
-  IconLoader2,
-  IconClock,
-  IconHelpCircle,
-  IconSparkles,
-} from "@tabler/icons-react";
-import { Badge } from "~/components/ui/badge";
+import { IconEye, IconLoader2, IconClock, IconHelpCircle, IconPlus } from "@tabler/icons-react";
 import { Button } from "~/components/ui/button";
-import { Card, CardHeader, CardContent, CardFooter } from "~/components/ui/card";
+import { Card } from "~/components/ui/card";
 import { landingTheme } from "~/config/landing-theme";
 import { getCategoryMeta } from "./template-preview-sheet";
 
@@ -39,103 +31,79 @@ export function TemplateCard({ template, onPreview, onUseTemplate, isCloning }: 
   const estMinutes = Math.max(1, Math.round((questionsCount || 4) * 0.4));
 
   return (
-    <Card
-      className={`group flex flex-col justify-between rounded-2xl border ${landingTheme.cardBg} ${landingTheme.cardBorderHover} p-4.5 sm:p-5 transition-all duration-200 relative overflow-hidden shadow-2xs hover:shadow-md`}
-    >
+    <Card className="group flex flex-col justify-between gap-0 rounded-2xl border border-border/60 bg-card p-5 transition-colors hover:border-foreground/25">
       <div>
-        {/* Top: Category Badge + Views Count */}
-        <CardHeader className="p-0 pb-3">
-          <div className="flex items-center justify-between gap-2">
-            <Badge
-              variant="outline"
-              className={`text-[10px] font-semibold tracking-wide uppercase px-2 py-0.5 gap-1.5 ${categoryMeta.badgeClass}`}
-            >
-              <CategoryIcon className="size-3" />
-              <span>{categoryMeta.label}</span>
-            </Badge>
+        {/* Category */}
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-foreground/80">
+            <CategoryIcon className="size-3.5" />
+            {categoryMeta.label}
+          </span>
+        </div>
 
-            {typeof template.views === "number" && template.views > 0 && (
-              <div
-                className="flex items-center gap-1 text-[11px] font-mono text-muted-foreground bg-muted/30 px-2 py-0.5 rounded-full border border-border/40"
-                title="Total Views"
-              >
-                <IconEye className="size-3 text-muted-foreground" />
-                <span>{template.views}</span>
-              </div>
-            )}
-          </div>
-
-          {/* Title */}
+        {/* Title + description (click opens the preview) */}
+        <button
+          type="button"
+          onClick={() => onPreview(template)}
+          className="mt-3 block w-full cursor-pointer text-left"
+        >
           <h3
-            onClick={() => onPreview(template)}
-            className={`text-base font-bold text-foreground mt-2 cursor-pointer transition-colors line-clamp-1 ${landingTheme.linkHover}`}
+            className="line-clamp-1 text-base font-bold text-foreground group-hover:underline"
             title={template.title}
           >
             {template.title}
           </h3>
-
-          {/* Description */}
           <p
-            className="mt-1 text-xs text-muted-foreground leading-relaxed line-clamp-2 min-h-[32px]"
+            className="mt-1 line-clamp-2 min-h-[40px] text-sm leading-relaxed text-muted-foreground"
             title={template.description || undefined}
           >
-            {template.description ||
-              "Conversational multi-field template ready for immediate deployment."}
+            {template.description || "A ready-made form you can use as it is or edit."}
           </p>
-        </CardHeader>
+        </button>
 
-        {/* Honest Metric Badges Row */}
-        <CardContent className="p-0 pt-2 pb-3 border-t border-border/40 flex items-center justify-between text-[11px] text-muted-foreground">
-          <div className="flex items-center gap-1.5" title="Number of conversational questions">
-            <IconHelpCircle className={`size-3.5 ${landingTheme.iconColor}`} />
-            <span>{questionsCount} questions</span>
-          </div>
-
-          <div className="flex items-center gap-1" title="Estimated time to complete">
-            <IconClock className="size-3.5 text-muted-foreground" />
-            <span>~{estMinutes} min</span>
-          </div>
-
-          <div className="flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-medium">
-            <IconSparkles className="size-3.5" />
-            <span>Ready</span>
-          </div>
-        </CardContent>
+        {/* Quick facts */}
+        <div className="mt-3 flex items-center gap-4 text-xs text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5" title="Number of questions">
+            <IconHelpCircle className="size-4" />
+            {questionsCount} questions
+          </span>
+          <span className="inline-flex items-center gap-1.5" title="Estimated time to fill in">
+            <IconClock className="size-4" />~{estMinutes} min
+          </span>
+        </div>
       </div>
 
-      {/* Action Buttons: Quick In-App Preview & Direct Clone */}
-      <CardFooter className="p-0 pt-3 border-t border-border/40 flex items-center gap-2">
+      {/* Actions */}
+      <div className="mt-4 flex items-center gap-2 border-t border-border/50 pt-4">
         <Button
           variant="outline"
-          size="sm"
           onClick={() => onPreview(template)}
-          className={`flex-1 text-xs gap-1.5 h-8.5 border-border/70 ${landingTheme.buttonOutlineHover} cursor-pointer`}
-          title="Preview template questions and fields in-app"
+          className="h-9 flex-1 cursor-pointer gap-1.5 rounded-full text-sm"
+          title="See all the questions in this template"
         >
-          <IconEye className="size-3.5 text-muted-foreground" />
-          <span>Quick Preview</span>
+          <IconEye className="size-4" />
+          Preview
         </Button>
 
         <Button
-          size="sm"
           onClick={() => onUseTemplate(template.id)}
           disabled={isCloning}
-          className={`flex-1 text-xs gap-1.5 h-8.5 font-semibold ${landingTheme.primaryButton}`}
-          title="Clone template to your workspace"
+          className={`h-9 flex-1 gap-1.5 text-sm ${landingTheme.primaryButton}`}
+          title="Copy this template into your forms"
         >
           {isCloning ? (
             <>
-              <IconLoader2 className="size-3.5 animate-spin" />
-              <span>Cloning...</span>
+              <IconLoader2 className="size-4 animate-spin" />
+              Adding...
             </>
           ) : (
             <>
-              <IconCopy className="size-3.5" />
-              <span>Use Template</span>
+              <IconPlus className="size-4" />
+              Use template
             </>
           )}
         </Button>
-      </CardFooter>
+      </div>
     </Card>
   );
 }

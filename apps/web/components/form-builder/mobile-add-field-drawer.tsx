@@ -141,7 +141,7 @@ export function MobileAddFieldDrawer({ onAddField }: MobileAddFieldDrawerProps) 
                     className={cn(
                       "px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer",
                       isActive
-                        ? "bg-lime-500/15 text-lime-700 dark:text-brand border border-lime-600/30 dark:border-brand/30 font-semibold shadow-xs"
+                        ? "bg-foreground text-background border border-foreground font-semibold shadow-xs"
                         : "text-muted-foreground hover:text-foreground bg-muted/40 hover:bg-muted/70 border border-transparent",
                     )}
                   >

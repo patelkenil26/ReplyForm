@@ -66,10 +66,7 @@ export function SubmissionsPagination({
 
         <div className="flex items-center gap-1.5">
           <span className="text-muted-foreground">Rows per page:</span>
-          <Select
-            value={String(pageSize)}
-            onValueChange={(val) => onPageSizeChange(Number(val))}
-          >
+          <Select value={String(pageSize)} onValueChange={(val) => onPageSizeChange(Number(val))}>
             <SelectTrigger className="h-7 w-[70px] text-xs">
               <SelectValue />
             </SelectTrigger>
@@ -136,7 +133,7 @@ export function SubmissionsPagination({
               >
                 {page}
               </Button>
-            )
+            ),
           )}
         </div>
 

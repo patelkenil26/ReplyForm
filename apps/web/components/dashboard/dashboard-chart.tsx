@@ -11,7 +11,7 @@ import {
   Tooltip,
   CartesianGrid,
 } from "recharts";
-import { IconTrendingUp, IconChartBar, IconCopy, IconCheck, IconBulb } from "@tabler/icons-react";
+import { IconTrendingUp, IconArrowRight, IconCopy, IconCheck } from "@tabler/icons-react";
 import { Card, CardTitle, CardDescription } from "~/components/ui/card";
 import { Button } from "~/components/ui/button";
 import { Skeleton } from "~/components/ui/skeleton";
@@ -112,28 +112,25 @@ export function DashboardChart({
       {/* Header & Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4">
         <div>
-          <div className="flex items-center gap-2">
-            <IconTrendingUp className={`size-4.5 ${landingTheme.iconColor}`} />
-            <CardTitle className="text-base sm:text-lg font-bold">Submissions Over Time</CardTitle>
-          </div>
-          <CardDescription className="text-xs mt-0.5">
-            Track daily responses captured across all conversational forms in your workspace.
+          <CardTitle className="text-base sm:text-lg font-bold">Responses over time</CardTitle>
+          <CardDescription className="text-xs mt-1">
+            New responses per day across all your forms.
           </CardDescription>
         </div>
 
         {/* Right Controls: Range Toggle + Submissions Link */}
         <div className="flex items-center gap-2 self-start sm:self-auto">
           {/* 7D / 14D / 30D Segmented Toggle */}
-          <div className="inline-flex items-center rounded-lg border border-border/70 bg-muted/40 p-0.5 text-xs">
+          <div className="inline-flex items-center rounded-full bg-secondary p-0.5 text-xs">
             {([7, 14, 30] as TimeRangeOption[]).map((days) => (
               <button
                 key={days}
                 type="button"
                 onClick={() => setRangeDays(days)}
                 title={`Show responses over the last ${days} days`}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all ${
+                className={`cursor-pointer px-3 py-1 rounded-full text-[11px] font-semibold transition-all ${
                   rangeDays === days
-                    ? `bg-background text-foreground shadow-xs font-bold ${landingTheme.primaryText}`
+                    ? "bg-foreground text-background dark:bg-brand dark:text-brand-ink shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -143,15 +140,15 @@ export function DashboardChart({
           </div>
 
           <Button
-            variant="outline"
+            variant="ghost"
             size="sm"
             asChild
-            className={`h-7.5 px-2.5 text-xs gap-1.5 border-border/70 ${landingTheme.buttonOutlineHover}`}
-            title="Open spreadsheet view and export responses to CSV"
+            className="h-8 px-2.5 text-xs gap-1 rounded-full font-semibold text-muted-foreground hover:text-foreground"
+            title="Open all responses, search and export to CSV"
           >
             <Link href="/submissions">
-              <IconChartBar className={`size-3.5 ${landingTheme.iconColor}`} />
-              <span className="hidden sm:inline">Export CSV</span>
+              <span className="hidden sm:inline">All responses</span>
+              <IconArrowRight className="size-3.5" />
             </Link>
           </Button>
         </div>
@@ -188,22 +185,19 @@ export function DashboardChart({
       )}
 
       {/* Chart Canvas */}
-      <div className="h-48 sm:h-64 lg:h-72 w-full">
+      <div className={totalSubmissions === 0 ? "w-full" : "h-48 sm:h-64 lg:h-72 w-full"}>
         {isDataLoading ? (
-          <Skeleton className="h-full w-full rounded-xl" />
+          <Skeleton className="h-48 w-full rounded-xl" />
         ) : totalSubmissions === 0 ? (
-          <div className="h-full flex flex-col items-center justify-center p-6 text-center border border-dashed border-border/70 rounded-xl bg-card/40">
+          <div className="flex flex-col items-center justify-center px-6 py-10 text-center border border-dashed border-border/70 rounded-xl bg-secondary/30">
             <div
               className={`size-10 rounded-xl ${landingTheme.iconBg} flex items-center justify-center mb-3`}
             >
               <IconTrendingUp className="size-5" />
             </div>
-            <h4 className="text-sm font-semibold text-foreground">
-              Awaiting your first respondent
-            </h4>
+            <h4 className="text-sm font-semibold text-foreground">No responses yet</h4>
             <p className="text-xs text-muted-foreground mt-1 max-w-sm">
-              Publish your form and share the link on WhatsApp, Email, or your website. Answers will
-              chart here in real-time.
+              Publish a form and share its link. Responses will be charted here.
             </p>
             {firstForm && onCopyFirstFormLink && (
               <Button
@@ -222,7 +216,7 @@ export function DashboardChart({
                 ) : (
                   <>
                     <IconCopy className="size-3.5" />
-                    <span>Copy First Form Link</span>
+                    <span>Copy link to your latest form</span>
                   </>
                 )}
               </Button>
@@ -277,15 +271,6 @@ export function DashboardChart({
             </AreaChart>
           </ResponsiveContainer>
         )}
-      </div>
-
-      {/* Helpful SaaS Ergonomics Tip */}
-      <div className="mt-4 pt-3 border-t border-border/40 flex items-center gap-2 text-[11px] text-muted-foreground">
-        <IconBulb className="size-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
-        <span>
-          <strong className="text-foreground font-semibold">Pro-tip:</strong> Embedding your form
-          directly on your website increases completion rates by up to 40%.
-        </span>
       </div>
     </Card>
   );
