@@ -30,6 +30,8 @@ services:
       PORT: 8000
       BASE_URL: "https://api.kenilpatel.in"
       FRONTEND_URL: "https://chaiform.kenilpatel.in"
+      # Discord alerts (free). The real URL lives in the server-only .env file, never in git.
+      DISCORD_WEBHOOK_URL: "${DISCORD_WEBHOOK_URL:-}"
     networks:
       - app-network
 
