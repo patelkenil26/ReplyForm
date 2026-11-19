@@ -25,7 +25,7 @@ export const SITE_CONFIG = {
 
   // Brand Imagery & Assets
   images: {
-    logo: "https://chaiform.kenilpatel.in/logo/chaiform-logo-dark-mode.png",
+    logo: "https://chaiform.kenilpatel.in/logo/chaiform-icon-light-512.png",
     ogDefault: "https://chaiform.kenilpatel.in/opengraph-image",
     ogWidth: 1200,
     ogHeight: 630,

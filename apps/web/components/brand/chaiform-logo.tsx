@@ -21,8 +21,8 @@ export interface ChaiFormLogoProps {
 /**
  * Universal ChaiForm Brand Logo Component
  * Automatically serves:
- *   - Dark mode logo (`/logo/chaiform-logo-dark-mode.png`) when html.dark is active
- *   - Light mode logo (`/logo/chaiform-logo-light-mode.png`) when light mode is active
+ *   - Dark mode logo (`/logo/chaiform-icon-dark.svg`) when html.dark is active
+ *   - Light mode logo (`/logo/chaiform-icon-light.svg`) when light mode is active
  * Without layout shift or hydration mismatch.
  */
 export function ChaiFormLogo({ size = 36, className, priority = false }: ChaiFormLogoProps) {
@@ -33,21 +33,23 @@ export function ChaiFormLogo({ size = 36, className, priority = false }: ChaiFor
     >
       {/* Dark mode logo */}
       <Image
-        src="/logo/chaiform-logo-dark-mode.png"
+        src="/logo/chaiform-icon-dark.svg"
         alt="ChaiForm Logo"
         width={size}
         height={size}
         className="size-full object-contain hidden dark:block"
         priority={priority}
+        unoptimized
       />
       {/* Light mode logo */}
       <Image
-        src="/logo/chaiform-logo-light-mode.png"
+        src="/logo/chaiform-icon-light.svg"
         alt="ChaiForm Logo"
         width={size}
         height={size}
         className="size-full object-contain block dark:hidden"
         priority={priority}
+        unoptimized
       />
     </div>
   );

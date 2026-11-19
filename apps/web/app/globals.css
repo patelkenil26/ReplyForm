@@ -310,7 +310,3 @@
 [data-palette] .theme-toggle-slot {
   display: none;
 }
-/* The logo artwork is lime green; on the golden landing it is shifted to gold */
-[data-palette="golden"] img[alt="ChaiForm Logo"] {
-  filter: hue-rotate(-42deg) saturate(1.1) brightness(1.08);
-}

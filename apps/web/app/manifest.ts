@@ -21,14 +21,20 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["business", "productivity", "utilities"],
     icons: [
       {
-        src: "/logo/chaiform-logo-dark-mode.png",
-        sizes: "192x192 512x512",
+        src: "/logo/chaiform-icon-light-192.png",
+        sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/logo/chaiform-logo-dark-mode.png",
-        sizes: "192x192 512x512",
+        src: "/logo/chaiform-icon-light-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/logo/chaiform-app-icon-512.png",
+        sizes: "512x512",
         type: "image/png",
         purpose: "maskable",
       },

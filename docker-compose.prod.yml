@@ -30,6 +30,10 @@ services:
       PORT: 8000
       BASE_URL: "https://api.kenilpatel.in"
       FRONTEND_URL: "https://chaiform.kenilpatel.in"
+      # ChaiAuth login. Real values live in the server-only .env file, never in git.
+      # Register this redirect URI in the ChaiAuth console: https://api.kenilpatel.in/auth/chaiauth/callback
+      CHAIAUTH_CLIENT_ID: "${CHAIAUTH_CLIENT_ID:-becbe1c3ae6b76e7862bf190c65593ef}"
+      CHAIAUTH_CLIENT_SECRET: "${CHAIAUTH_CLIENT_SECRET:-}"
       # Discord alerts (free). The real URL lives in the server-only .env file, never in git.
       DISCORD_WEBHOOK_URL: "${DISCORD_WEBHOOK_URL:-}"
     networks:
@@ -43,6 +47,7 @@ services:
       dockerfile: Dockerfile.web
       args:
         NEXT_PUBLIC_API_URL: "https://api.kenilpatel.in/trpc"
+        NEXT_PUBLIC_CHAIAUTH_CLIENT_ID: "becbe1c3ae6b76e7862bf190c65593ef"
     restart: unless-stopped
     container_name: trpc-web
     depends_on:

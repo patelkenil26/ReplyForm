@@ -124,6 +124,7 @@ jobs:
           push: true
           build-args: |
             NEXT_PUBLIC_API_URL=https://api.kenilpatel.in/trpc
+            NEXT_PUBLIC_CHAIAUTH_CLIENT_ID=becbe1c3ae6b76e7862bf190c65593ef
           tags: ${{ vars.DOCKERHUB_USERNAME }}/chaiform-web:latest
           cache-from: type=gha,scope=chaiform-web
           cache-to: type=gha,mode=max,scope=chaiform-web

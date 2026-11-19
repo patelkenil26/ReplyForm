@@ -79,9 +79,12 @@ export function createSeoMetadata({
           },
         },
     icons: {
-      icon: { url: "/logo/chaiform-logo-dark-mode.png", type: "image/png" },
-      shortcut: "/logo/chaiform-logo-dark-mode.png",
-      apple: "/logo/chaiform-logo-dark-mode.png",
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/favicon.svg", type: "image/svg+xml" },
+      ],
+      shortcut: "/favicon.ico",
+      apple: "/apple-touch-icon.png",
     },
     verification: {
       google: SITE_CONFIG.googleSiteVerification,
@@ -107,9 +110,12 @@ export const rootMetadata: Metadata = {
   creator: SITE_CONFIG.author.name,
   publisher: SITE_CONFIG.legalName,
   icons: {
-    icon: { url: "/logo/chaiform-logo-dark-mode.png", type: "image/png" },
-    shortcut: "/logo/chaiform-logo-dark-mode.png",
-    apple: "/logo/chaiform-logo-dark-mode.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
   verification: {
     google: SITE_CONFIG.googleSiteVerification,
