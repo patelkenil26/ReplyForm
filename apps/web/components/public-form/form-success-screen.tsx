@@ -26,6 +26,8 @@ interface FormSuccessScreenProps {
   buttonUrl?: string | null;
   autoRedirectUrl?: string | null;
   theme?: FormThemeConfig;
+  /** Hide the "Powered by ChaiForm" line */
+  hideBranding?: boolean;
 }
 
 export function FormSuccessScreen({
@@ -37,6 +39,7 @@ export function FormSuccessScreen({
   buttonUrl: rawButtonUrl,
   autoRedirectUrl: rawAutoRedirectUrl,
   theme,
+  hideBranding = false,
 }: FormSuccessScreenProps) {
   // User-configured links are untrusted: only plain http(s) URLs are ever followed.
   const buttonUrl = safeHttpUrl(rawButtonUrl);
@@ -267,16 +270,18 @@ export function FormSuccessScreen({
         </div>
 
         {/* Footer Brand */}
-        <div className="pt-4 border-t border-border/60 text-[11px] text-muted-foreground flex items-center justify-center gap-1.5 font-mono">
-          <span>Powered by</span>
-          <Link
-            href="/"
-            className="font-medium text-foreground hover:underline inline-flex items-center gap-1"
-          >
-            ChaiForm
-            <ExternalLinkIcon className="size-2.5 opacity-60" />
-          </Link>
-        </div>
+        {!hideBranding && (
+          <div className="pt-4 border-t border-border/60 text-[11px] text-muted-foreground flex items-center justify-center gap-1.5 font-mono">
+            <span>Powered by</span>
+            <Link
+              href="/"
+              className="font-medium text-foreground hover:underline inline-flex items-center gap-1"
+            >
+              ChaiForm
+              <ExternalLinkIcon className="size-2.5 opacity-60" />
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   );

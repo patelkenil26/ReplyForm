@@ -106,6 +106,7 @@ export const getFormOutputModel = z
     welcomeDescription: z.string().nullable().optional(),
     welcomeButtonText: z.string().default("Start Form"),
     estimatedTime: z.string().nullable().optional(),
+    hideBranding: z.boolean().default(false),
     themePreset: z.string().default("citron-neon"),
     customBgColor: z.string().nullable().optional(),
     customTextColor: z.string().nullable().optional(),
@@ -227,6 +228,7 @@ export const updateFormSettingsInputModel = z.object({
     .nullable()
     .optional()
     .describe("Estimated completion time badge"),
+  hideBranding: z.boolean().optional().describe("Hide the Powered by ChaiForm badge"),
   themePreset: z.string().max(50).optional().describe("Visual theme preset identifier"),
   customBgColor: z
     .string()
@@ -262,6 +264,7 @@ export const updateFormSettingsOutputModel = z.object({
   welcomeDescription: z.string().nullable().optional(),
   welcomeButtonText: z.string().default("Start Form"),
   estimatedTime: z.string().nullable().optional(),
+  hideBranding: z.boolean().default(false),
   themePreset: z.string().default("citron-neon"),
   customBgColor: z.string().nullable().optional(),
   customTextColor: z.string().nullable().optional(),

@@ -315,7 +315,7 @@ export default function SettingsPage() {
                     </div>
                   </div>
                   <p className="text-lg font-bold tabular-nums">
-                    $12<span className="text-sm font-medium opacity-70"> / month</span>
+                    ₹1,499<span className="text-sm font-medium opacity-70"> / month</span>
                   </p>
                 </div>
 

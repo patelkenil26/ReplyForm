@@ -51,6 +51,7 @@ export interface FormSettingsPayload {
   welcomeDescription?: string | null;
   welcomeButtonText?: string | null;
   estimatedTime?: string | null;
+  hideBranding?: boolean;
 }
 
 export interface FormSettingsDialogProps {
@@ -73,6 +74,7 @@ export interface FormSettingsDialogProps {
     welcomeDescription?: string | null;
     welcomeButtonText?: string | null;
     estimatedTime?: string | null;
+    hideBranding?: boolean;
   };
   onSave: (settings: FormSettingsPayload) => Promise<void>;
   isSaving: boolean;
@@ -103,6 +105,7 @@ export function FormSettingsDialog({
   const [welcomeDescription, setWelcomeDescription] = useState("");
   const [welcomeButtonText, setWelcomeButtonText] = useState("Start Form");
   const [estimatedTime, setEstimatedTime] = useState("");
+  const [hideBranding, setHideBranding] = useState(false);
 
   const [thankYouTitle, setThankYouTitle] = useState("");
   const [thankYouDescription, setThankYouDescription] = useState("");
@@ -134,6 +137,7 @@ export function FormSettingsDialog({
       setWelcomeDescription(form.welcomeDescription || "");
       setWelcomeButtonText(form.welcomeButtonText || "Start Form");
       setEstimatedTime(form.estimatedTime || "");
+      setHideBranding(Boolean(form.hideBranding));
 
       setThankYouTitle(form.thankYouTitle || "");
       setThankYouDescription(form.thankYouDescription || "");
@@ -248,6 +252,7 @@ export function FormSettingsDialog({
       welcomeButtonText:
         showWelcomeScreen && welcomeButtonText.trim() ? welcomeButtonText.trim() : "Start Form",
       estimatedTime: showWelcomeScreen && estimatedTime.trim() ? estimatedTime.trim() : null,
+      hideBranding,
       thankYouTitle: thankYouTitle.trim() ? thankYouTitle.trim() : null,
       thankYouDescription: thankYouDescription.trim() ? thankYouDescription.trim() : null,
       thankYouButtonText:
@@ -766,6 +771,23 @@ export function FormSettingsDialog({
                     />
                   </div>
                 )}
+              </div>
+
+              {/* Branding */}
+              <div className="flex items-center justify-between gap-4 rounded-xl border border-border/70 p-4 bg-card/60">
+                <div className="space-y-0.5">
+                  <Label htmlFor="toggle-branding" className="text-sm font-medium cursor-pointer">
+                    Hide &quot;Powered by ChaiForm&quot;
+                  </Label>
+                  <p className="text-xs text-muted-foreground">
+                    Remove the small ChaiForm credit from the bottom of your form.
+                  </p>
+                </div>
+                <Switch
+                  id="toggle-branding"
+                  checked={hideBranding}
+                  onCheckedChange={setHideBranding}
+                />
               </div>
             </TabsContent>
           </Tabs>

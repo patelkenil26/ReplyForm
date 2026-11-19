@@ -85,6 +85,13 @@
       "when": 1795082860210,
       "tag": "0011_login_events",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795091256876,
+      "tag": "0012_phase1_branding_metadata",
+      "breakpoints": true
     }
   ]
 }

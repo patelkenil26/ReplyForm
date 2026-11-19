@@ -159,6 +159,10 @@ export const updateFormSettingsInput = z.object({
     .nullable()
     .optional()
     .describe("Estimated completion time badge (e.g. Takes 2 mins)"),
+  hideBranding: z
+    .boolean()
+    .optional()
+    .describe("Hide the Powered by ChaiForm badge on the public form"),
 
   // Visual Theme & Appearance
   themePreset: z.string().max(50).optional().describe("Visual theme preset ID"),

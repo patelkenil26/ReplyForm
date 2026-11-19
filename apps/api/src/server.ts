@@ -11,6 +11,10 @@ import { serverRouter, createContext } from "@repo/trpc/server";
 
 import { env } from "./env";
 import { chaiAuthRouter } from "./chaiauth";
+import { submitFormRateLimit, supportRateLimit } from "./rate-limit";
+import { notifyServerError } from "@repo/services/clients/discord";
+import { isAppError } from "@repo/services/errors";
+import FormService from "@repo/services/forms";
 import cookieParser from "cookie-parser";
 
 export const app = express();
@@ -55,11 +59,44 @@ const corsOptions: cors.CorsOptions = {
   optionsSuccessStatus: 204,
 };
 
+// Public, read-only form schema for developers (any website or app may call it).
+// Registered BEFORE the credentialed CORS policy below on purpose.
+const publicFormService = new FormService();
+const ERROR_STATUS: Record<string, number> = {
+  BAD_REQUEST: 400,
+  UNAUTHORIZED: 401,
+  FORBIDDEN: 403,
+  NOT_FOUND: 404,
+};
+app.options("/forms/:id/schema", cors({ origin: "*" }));
+app.get("/forms/:id/schema", cors({ origin: "*" }), async (req, res) => {
+  try {
+    const schema = await publicFormService.getPublicFormSchema(String(req.params.id));
+    res.setHeader("Cache-Control", "public, max-age=30");
+    return res.json(schema);
+  } catch (err) {
+    if (isAppError(err)) {
+      return res
+        .status(ERROR_STATUS[err.code] ?? 400)
+        .json({ error: { message: err.message, code: err.code } });
+    }
+    logger.error("Failed to build public form schema:", err);
+    return res
+      .status(500)
+      .json({ error: { message: "Unexpected server error", code: "INTERNAL_SERVER_ERROR" } });
+  }
+});
+
 app.use(cors(corsOptions));
 
 app.use(cookieParser());
 
 app.use(express.json({ limit: "1mb" }));
+
+// Anti-spam: limit public form submissions per IP
+app.use(submitFormRateLimit);
+// Anti-abuse: limit issue reports per IP so nobody can flood your Discord
+app.use(supportRateLimit);
 
 app.use("/auth/chaiauth", chaiAuthRouter);
 
@@ -98,6 +135,7 @@ app.use(
 // Global Express Error Handler (Never leak stack traces, internal paths, or SQL to clients)
 app.use((err: unknown, req: express.Request, res: express.Response, next: express.NextFunction) => {
   logger.error("Unhandled server exception:", err);
+  notifyServerError({ where: `${req.method} ${req.path}`, error: err });
   if (res.headersSent) {
     return next(err);
   }

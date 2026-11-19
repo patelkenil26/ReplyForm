@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useState, useEffect, useCallback } from "react";
+import { use, useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { ClockIcon, UsersIcon, LockIcon, Loader2Icon, CornerDownLeft } from "lucide-react";
@@ -15,6 +15,7 @@ import { FormFieldRenderer } from "~/components/public-form/form-field-renderer"
 import { FormClosedScreen } from "~/components/public-form/form-closed-screen";
 import { FormSuccessScreen } from "~/components/public-form/form-success-screen";
 import { FormWelcomeScreen } from "~/components/public-form/form-welcome-screen";
+import { ReportIssueDialog, openReportIssue } from "~/components/support/report-issue-dialog";
 import { FormUnlockCard } from "~/components/forms/form-unlock-card";
 import { getSafeErrorMessage } from "~/lib/error";
 import { landingTheme } from "~/config/landing-theme";
@@ -44,7 +45,31 @@ export default function PublicFormPage({
   const [viewRecorded, setViewRecorded] = useState(false);
   const { submitFormAsync } = useSubmitForm();
   const [submitted, setSubmitted] = useState(false);
+  const honeypotRef = useRef<HTMLInputElement>(null);
+  const [sourceMetadata, setSourceMetadata] = useState<Record<string, string>>({});
   const utils = trpc.useUtils();
+
+  // Capture where the visitor came from (utm_*, ref, any extra URL params, referrer).
+  // These are saved with the response so creators can see which campaign a lead came from.
+  useEffect(() => {
+    const found: Record<string, string> = {};
+    const SKIP = new Set(["embed", "theme", "hide_title", "password", "token"]);
+    new URLSearchParams(window.location.search).forEach((value, key) => {
+      const k = key.toLowerCase().trim().slice(0, 60);
+      if (k && value && !SKIP.has(k) && Object.keys(found).length < 15) {
+        found[k] = value.slice(0, 300);
+      }
+    });
+    if (document.referrer) {
+      try {
+        const ref = new URL(document.referrer);
+        if (ref.origin !== window.location.origin) found.referrer = ref.origin + ref.pathname;
+      } catch {
+        // ignore a malformed referrer
+      }
+    }
+    setSourceMetadata(found);
+  }, []);
 
   // Cross-window postMessage auto-resizing and background styling for iframe embeds
   useEffect(() => {
@@ -135,13 +160,15 @@ export default function PublicFormPage({
           formId: form.id,
           values,
           password: enteredPassword,
+          website: honeypotRef.current?.value ?? "",
+          metadata: Object.keys(sourceMetadata).length > 0 ? sourceMetadata : undefined,
         });
         setSubmitted(true);
       } catch (err: unknown) {
         toast.error(getSafeErrorMessage(err, "Failed to submit form"));
       }
     },
-    [form, enteredPassword, submitFormAsync],
+    [form, enteredPassword, submitFormAsync, sourceMetadata],
   );
 
   // Hotkey support: Ctrl+Enter or Cmd+Enter to submit form from anywhere
@@ -261,6 +288,7 @@ export default function PublicFormPage({
         buttonText={form.thankYouButtonText}
         buttonUrl={form.thankYouButtonUrl}
         autoRedirectUrl={form.autoRedirectUrl}
+        hideBranding={form.hideBranding}
         theme={activeTheme}
         onReset={() => {
           reset();
@@ -347,6 +375,19 @@ export default function PublicFormPage({
         )}
 
         <form onSubmit={handleSubmit(onSubmit as Parameters<typeof handleSubmit>[0])}>
+          {/* Honeypot: invisible to people, tempting to bots. Anything typed here is discarded. */}
+          <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+            <label>
+              Website
+              <input
+                ref={honeypotRef}
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </label>
+          </div>
           <FieldGroup>
             {sortedFields.length === 0 ? (
               <p className="text-sm opacity-70">This form has no fields yet.</p>
@@ -401,6 +442,28 @@ export default function PublicFormPage({
             </div>
           )}
         </form>
+
+        {!form.hideBranding && (
+          <div className="mt-8 flex items-center justify-center gap-1.5 text-[11px] opacity-70">
+            <span>Powered by</span>
+            <Link
+              href="/"
+              target="_blank"
+              className="font-medium underline-offset-2 hover:underline"
+            >
+              ChaiForm
+            </Link>
+            <span aria-hidden="true">&middot;</span>
+            <button
+              type="button"
+              onClick={() => openReportIssue("BUG")}
+              className="cursor-pointer underline-offset-2 hover:underline"
+            >
+              Report a problem
+            </button>
+            <ReportIssueDialog />
+          </div>
+        )}
       </div>
     </div>
   );

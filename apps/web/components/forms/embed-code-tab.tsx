@@ -26,7 +26,9 @@ export interface EmbedCodeTabProps {
 }
 
 export function EmbedCodeTab({ url, title }: EmbedCodeTabProps) {
-  const [embedMode, setEmbedMode] = useState<"responsive" | "iframe">("responsive");
+  const [embedMode, setEmbedMode] = useState<"responsive" | "iframe" | "popup" | "floating">(
+    "responsive",
+  );
   const [theme, setTheme] = useState<"transparent" | "dark" | "light">("transparent");
   const [hideTitle, setHideTitle] = useState(false);
   const [height] = useState<"600" | "700" | "500">("600");
@@ -47,10 +49,24 @@ export function EmbedCodeTab({ url, title }: EmbedCodeTabProps) {
   const embedUrl = `${url}?${queryParams.toString()}`;
 
   // Generate clean, production-grade embed snippet with clean multi-line formatting
+  const SCRIPT_TAG = '<script src="https://chaiform.kenilpatel.in/embed.js" async></script>';
   const generatedCode =
     embedMode === "responsive"
       ? `<!-- ChaiForm Embed (Fluid & Responsive with Auto-Resize) -->\n<iframe\n  src="${embedUrl}"\n  width="100%"\n  height="${height}"\n  style="border: none; width: 100%; min-height: 480px; overflow: hidden;"\n  allow="camera; microphone; clipboard-write"\n></iframe>\n<script src="https://chaiform.kenilpatel.in/embed.js" async></script>`
-      : `<!-- ChaiForm Standard Iframe -->\n<iframe\n  src="${embedUrl}"\n  width="100%"\n  height="${height}"\n  frameborder="0"\n  style="border: none; width: 100%; min-height: 500px;"\n  allow="camera; microphone; clipboard-write"\n></iframe>`;
+      : embedMode === "popup"
+        ? `<!-- ChaiForm Popup: any button or link with this attribute opens the form -->
+<button data-chaiform-popup="${embedUrl}">Open form</button>
+${SCRIPT_TAG}`
+        : embedMode === "floating"
+          ? `<!-- ChaiForm Floating Button (bottom-right corner of every page) -->
+<script
+  src="https://chaiform.kenilpatel.in/embed.js"
+  data-chaiform-float="${embedUrl}"
+  data-text="Give feedback"
+  data-position="right"
+  async
+></script>`
+          : `<!-- ChaiForm Standard Iframe -->\n<iframe\n  src="${embedUrl}"\n  width="100%"\n  height="${height}"\n  frameborder="0"\n  style="border: none; width: 100%; min-height: 500px;"\n  allow="camera; microphone; clipboard-write"\n></iframe>`;
 
   const handleCopyCode = async () => {
     try {
@@ -153,6 +169,30 @@ export function EmbedCodeTab({ url, title }: EmbedCodeTabProps) {
               }`}
             >
               <span>Pure Iframe</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setEmbedMode("popup")}
+              className={`py-1.5 px-2 rounded-md text-[11px] sm:text-xs font-medium transition cursor-pointer flex items-center justify-center gap-1 ${
+                embedMode === "popup"
+                  ? "bg-background text-foreground shadow-xs font-semibold"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+              title="Form opens in a pop-up when a visitor clicks your button"
+            >
+              <span>Popup</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setEmbedMode("floating")}
+              className={`py-1.5 px-2 rounded-md text-[11px] sm:text-xs font-medium transition cursor-pointer flex items-center justify-center gap-1 ${
+                embedMode === "floating"
+                  ? "bg-background text-foreground shadow-xs font-semibold"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+              title="A button stays in the corner of your page and opens the form"
+            >
+              <span>Floating button</span>
             </button>
           </div>
         </div>

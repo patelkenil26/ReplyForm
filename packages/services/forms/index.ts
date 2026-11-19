@@ -216,6 +216,7 @@ class FormService {
         welcomeDescription: formsTable.welcomeDescription,
         welcomeButtonText: formsTable.welcomeButtonText,
         estimatedTime: formsTable.estimatedTime,
+        hideBranding: formsTable.hideBranding,
         themePreset: formsTable.themePreset,
         customBgColor: formsTable.customBgColor,
         customTextColor: formsTable.customTextColor,
@@ -267,6 +268,7 @@ class FormService {
       welcomeDescription,
       welcomeButtonText,
       estimatedTime,
+      hideBranding,
       themePreset,
       customBgColor,
       customTextColor,
@@ -339,6 +341,7 @@ class FormService {
       welcomeDescription,
       welcomeButtonText: welcomeButtonText ?? "Start Form",
       estimatedTime,
+      hideBranding,
       themePreset: themePreset ?? "citron-neon",
       customBgColor,
       customTextColor,
@@ -371,6 +374,7 @@ class FormService {
       welcomeDescription,
       welcomeButtonText,
       estimatedTime,
+      hideBranding,
       themePreset,
       customBgColor,
       customTextColor,
@@ -397,6 +401,7 @@ class FormService {
       welcomeDescription?: string | null;
       welcomeButtonText?: string | null;
       estimatedTime?: string | null;
+      hideBranding?: boolean;
       themePreset?: string;
       customBgColor?: string | null;
       customTextColor?: string | null;
@@ -418,6 +423,7 @@ class FormService {
     if (welcomeDescription !== undefined) updateData.welcomeDescription = welcomeDescription;
     if (welcomeButtonText !== undefined) updateData.welcomeButtonText = welcomeButtonText;
     if (estimatedTime !== undefined) updateData.estimatedTime = estimatedTime;
+    if (hideBranding !== undefined) updateData.hideBranding = hideBranding;
     if (themePreset !== undefined) updateData.themePreset = themePreset;
     if (customBgColor !== undefined) updateData.customBgColor = customBgColor;
     if (customTextColor !== undefined) updateData.customTextColor = customTextColor;
@@ -489,6 +495,7 @@ class FormService {
         welcomeDescription: formsTable.welcomeDescription,
         welcomeButtonText: formsTable.welcomeButtonText,
         estimatedTime: formsTable.estimatedTime,
+        hideBranding: formsTable.hideBranding,
         themePreset: formsTable.themePreset,
         customBgColor: formsTable.customBgColor,
         customTextColor: formsTable.customTextColor,
@@ -519,6 +526,7 @@ class FormService {
       welcomeDescription: updated.welcomeDescription,
       welcomeButtonText: updated.welcomeButtonText ?? "Start Form",
       estimatedTime: updated.estimatedTime,
+      hideBranding: updated.hideBranding,
       themePreset: updated.themePreset ?? "citron-neon",
       customBgColor: updated.customBgColor,
       customTextColor: updated.customTextColor,
@@ -661,6 +669,7 @@ class FormService {
         welcomeDescription: original.welcomeDescription,
         welcomeButtonText: original.welcomeButtonText,
         estimatedTime: original.estimatedTime,
+        hideBranding: original.hideBranding,
         themePreset: original.themePreset,
         customBgColor: original.customBgColor,
         customTextColor: original.customTextColor,
@@ -733,6 +742,69 @@ class FormService {
     if (!updated) return { success: false, views: 0 };
 
     return { success: true, views: updated.views };
+  }
+
+  /**
+   * Public, machine-readable description of a form, for developers who build their own
+   * front end (React, Vue, mobile, ...). Only published forms are exposed, and password
+   * protected forms never reveal their questions.
+   */
+  public async getPublicFormSchema(idOrSlug: string) {
+    const isUuid =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(idOrSlug);
+    const condition = isUuid
+      ? or(eq(formsTable.id, idOrSlug), eq(formsTable.slug, idOrSlug))
+      : eq(formsTable.slug, idOrSlug);
+
+    const [form] = await db
+      .select({
+        id: formsTable.id,
+        slug: formsTable.slug,
+        title: formsTable.title,
+        description: formsTable.description,
+        isPublished: formsTable.isPublished,
+        isArchived: formsTable.isArchived,
+        closesAt: formsTable.closesAt,
+        passwordHash: formsTable.passwordHash,
+        submitButtonText: formsTable.submitButtonText,
+      })
+      .from(formsTable)
+      .where(condition)
+      .limit(1);
+
+    if (!form || form.isArchived || !form.isPublished) {
+      throw new NotFoundError("Form not found");
+    }
+    if (form.passwordHash) {
+      throw new UnauthorizedError("This form is password protected");
+    }
+    if (form.closesAt && new Date() > new Date(form.closesAt)) {
+      throw new BadRequestError("This form has expired");
+    }
+
+    const fields = await db
+      .select({
+        id: formFieldsTable.id,
+        label: formFieldsTable.label,
+        key: formFieldsTable.labelKey,
+        type: formFieldsTable.type,
+        required: formFieldsTable.isRequired,
+        description: formFieldsTable.description,
+        placeholder: formFieldsTable.placeholder,
+        options: formFieldsTable.options,
+      })
+      .from(formFieldsTable)
+      .where(eq(formFieldsTable.formId, form.id))
+      .orderBy(asc(formFieldsTable.index));
+
+    return {
+      id: form.id,
+      slug: form.slug,
+      title: form.title,
+      description: form.description,
+      submitButtonText: form.submitButtonText,
+      fields,
+    };
   }
 }
 

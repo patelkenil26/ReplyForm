@@ -1,4 +1,5 @@
 import db, { and, eq, desc, count, or } from "@repo/database";
+import { randomUUID } from "node:crypto";
 import { generateHash, safeEqual } from "../utils/crypto";
 import { formFieldsTable } from "@repo/database/models/form-field";
 import { formSubmissionTable } from "@repo/database/models/form-submission";
@@ -10,6 +11,20 @@ import {
   getFormSubmissionsInput,
 } from "./model";
 import { BadRequestError, UnauthorizedError, NotFoundError, AppError } from "../errors";
+
+/**
+ * Keeps only a small, safe set of string key/value pairs describing where a response came from.
+ */
+function sanitizeMetadata(raw: Record<string, string> | undefined): Record<string, string> | null {
+  if (!raw) return null;
+  const clean: Record<string, string> = {};
+  for (const [key, value] of Object.entries(raw).slice(0, 20)) {
+    const k = key.trim().slice(0, 60);
+    const v = String(value).trim().slice(0, 500);
+    if (k && v) clean[k] = v;
+  }
+  return Object.keys(clean).length > 0 ? clean : null;
+}
 
 class FormSubmissionService {
   /**
@@ -96,7 +111,14 @@ class FormSubmissionService {
   }
 
   public async submitForm(payload: SubmitFormInputType) {
-    const { formId, values, password } = await submitFormInput.parseAsync(payload);
+    const { formId, values, password, website, metadata } =
+      await submitFormInput.parseAsync(payload);
+
+    // Honeypot: humans never see this field. If it is filled it is a bot, so pretend success
+    // (the bot learns nothing) and store nothing.
+    if (website && website.trim() !== "") {
+      return { id: randomUUID() };
+    }
 
     const isUuid =
       /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(formId);
@@ -167,7 +189,11 @@ class FormSubmissionService {
 
     const result = await db
       .insert(formSubmissionTable)
-      .values({ formId: resolvedFormId, values: cleanValues })
+      .values({
+        formId: resolvedFormId,
+        values: cleanValues,
+        metadata: sanitizeMetadata(metadata),
+      })
       .returning({ id: formSubmissionTable.id });
 
     if (!result || result.length === 0 || !result[0]?.id)
@@ -194,6 +220,7 @@ class FormSubmissionService {
     return await db
       .select({
         id: formSubmissionTable.id,
+        metadata: formSubmissionTable.metadata,
         values: formSubmissionTable.values,
         createdAt: formSubmissionTable.createdAt,
       })

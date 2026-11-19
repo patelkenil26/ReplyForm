@@ -5,12 +5,13 @@ import { createContext, type TRPCCtxUser } from "./context";
 import { getAuthenticationCookie } from "./utils/cookie";
 import { userService } from "./services";
 import { isAppError } from "@repo/services/errors";
+import { notifyServerError } from "@repo/services/clients/discord";
 
 export const tRPCContext = initTRPC
   .meta<OpenApiMeta>()
   .context<typeof createContext>()
   .create({
-    errorFormatter({ shape, error }) {
+    errorFormatter({ shape, error, path }) {
       // 1. Strip sensitive stack traces from client responses
       const sanitizedData = { ...shape.data };
       if ("stack" in sanitizedData) {
@@ -43,6 +44,7 @@ export const tRPCContext = initTRPC
       // network dropped, syntax error, or unhandled internal server error:
       // Log it safely to backend console and mask from client completely.
       console.error("[tRPC Internal Server Error]:", error);
+      notifyServerError({ where: `tRPC ${path ?? "unknown"}`, error: error.cause ?? error });
       return {
         ...shape,
         message: "An unexpected server error occurred. Please try again later.",

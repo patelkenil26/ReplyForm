@@ -9,11 +9,13 @@ import {
   IconClipboardText,
   IconInbox,
   IconCompass,
+  IconLifebuoy,
 } from "@tabler/icons-react";
 
 import { NavMain, type NavMainItem } from "~/components/nav-main";
 import { NavUser } from "~/components/nav-user";
 import { SettingsModal } from "~/components/settings/settings-modal";
+import { openReportIssue } from "~/components/support/report-issue-dialog";
 import { useUser } from "~/hooks/api/auth";
 import { useListForms } from "~/hooks/api/form";
 import { useUserWorkspaceStats } from "~/hooks/api/form-submission";
@@ -109,6 +111,21 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarContent>
 
         <SidebarFooter>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                tooltip="Report an issue"
+                onClick={() => {
+                  if (isMobile) setOpenMobile(false);
+                  openReportIssue("BUG");
+                }}
+                className="cursor-pointer rounded-full px-3 text-foreground/75"
+              >
+                <IconLifebuoy className="size-4 shrink-0 text-muted-foreground" />
+                <span className="text-sm font-medium">Help &amp; report an issue</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
           <NavUser user={currentUser} onOpenSettings={() => setSettingsOpen(true)} />
         </SidebarFooter>
       </Sidebar>

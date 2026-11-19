@@ -11,6 +11,10 @@ const envSchema = z.object({
   GOOGLE_OAUTH_CLIENT_ID: z.string().optional(),
   GOOGLE_OAUTH_CLIENT_SECRET: z.string().optional(),
   GOOGLE_OAUTH_REDIRECT_URI: z.string().optional(),
+  DISCORD_WEBHOOK_URL: z
+    .string()
+    .optional()
+    .describe("Discord channel webhook (free). Server errors and user issue reports go here"),
 });
 
 function createEnv(env: NodeJS.ProcessEnv) {

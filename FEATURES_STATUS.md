@@ -37,31 +37,26 @@ Yaha wo features aur fixes hain jo aage develop aur polish karne baki hain:
 
 ### 1.4 Creator Dashboard UI & Feature Enhancements (High Priority)
 
-- [ ] **Global Analytics & Performance Metric Cards**:
-  - Stat cards ko real dynamic platform metrics se link karna (Total Live Responses, Total Views across all forms, Global Completion Rate %).
-  - Visual trend badges (+12% this week, completion percentage) aur modern dark card aesthetic.
-- [ ] **Recent Submissions Live Activity Feed Widget**:
-  - Dashboard par ek interactive "Recent Activity / Latest Submissions" feed jahan latest responses, form titles aur time ago timestamps show hon.
-- [ ] **Quick Starter Templates Launcher Bar**:
-  - Dashboard banner ke niche 1-click popular starter template shortcuts (e.g. "Job Application", "Event RSVP", "Customer CSAT", "Explore All").
+- [x] **Global Analytics & Performance Metric Cards** (Completed):
+  - Real metrics: Forms, Responses, Views, Completion rate (`dashboard-metrics.tsx`).
+  - [ ] Trend badges (+12% this week) abhi baaki hain.
+- [x] **Recent Submissions Live Activity Feed Widget** (Completed):
+  - Dashboard par "Latest responses" feed (form title + time ago) `dashboard-activity-feed.tsx` me.
+- [x] **Quick Starter Templates Launcher** (Completed):
+  - Naye user ke liye onboarding card me quick-start template chips aur "Browse templates" button.
 - [x] **Dashboard Forms Search & Filter Controls** (Completed):
   - **Global Command Search (`Ctrl+K`)**: `CommandSearchTrigger` button in header + `GlobalCommandPalette` dialog showing grouped results (Your Forms, Curated Templates, Navigation, Quick Actions).
   - **Dashboard In-Page Real-Time Search**: Instant title/description filter input with clear button and zero-latency client-side reactive rendering.
   - **Status Filter Tabs**: `All`, `Live` (emerald badge count), and `Drafts` (amber badge count) toggle buttons with friendly empty search result cards.
   - **Forms Manager Hub In-Page Search**: `/forms` page par bhi active/archived tabs ke sath in-page live search bar integrated.
-- [ ] **Polished Empty States & Micro-Interactions**:
-  - Modern empty state illustration with animated create form trigger, keyboard shortcut hints (`Ctrl+K` or `N` to create form).
+- [x] **Polished Empty States** (Completed): Dashboard, forms list, responses, templates aur search sab me proper empty state with call to action.
+- [ ] Keyboard shortcut `N` se naya form banana (abhi sirf `Ctrl+K` search me "Create a new form" hai).
 
-### 1.5 Creative Themes System (Coming Soon)
+### 1.5 Creative Themes System
 
-- [ ] **Coming Soon Trigger Added**: Top navigation header aur Form Builder me "Themes (Soon)" button add kiya gaya hai jisme upcoming presets preview dialog khulta hai.
-- [ ] **Theme Presets (Planned)**: Form ke liye visual themes choose karne ka option:
-  - _Movies & Cinema_
-  - _Anime Aesthetic_
-  - _Cyberpunk / Terminal Tech_
-  - _Minimal SaaS Dark / Light_
-  - _Nature / Calm_
-- [ ] Custom font families, background wallpapers/gradients aur custom button accents.
+- [x] **Per-form Theme Customizer** (Completed, section 3.6 me detail): 8 presets + custom colours. Navbar ka "Themes (Soon)" button hata diya gaya hai.
+- [ ] **Extra theme presets (Planned)**: _Movies & Cinema_, _Anime Aesthetic_, _Nature / Calm_.
+- [ ] Custom font families aur background wallpapers.
 
 ### 1.6 Email Notification Flow
 
@@ -74,13 +69,13 @@ Yaha wo features aur fixes hain jo aage develop aur polish karne baki hain:
 - [x] **Pricing Page** (`/pricing`):
   - Dedicated public pricing page with `LandingNavbar` and `LandingFooter` (no dashboard shell).
   - Interactive Monthly / Yearly billing toggle (Save 20% on Annual).
-  - 3 Tiers: Free Starter ($0), Pro Creator ($15/$19), Team & Agency ($39/$49).
+  - 3 Tiers (INR): Free Starter (₹0), Pro Creator (₹1,499/mo ya ₹1,199/mo yearly), Team & Agency (₹3,999/mo ya ₹3,199/mo yearly). Settings page aur pricing page ab same price dikhate hain.
   - Feature comparison checklist, trust guarantees (30-day money-back, cancel anytime), aur interactive FAQ section.
 
 ### 1.8 Security & Anti-Spam
 
-- [ ] Public `/form/submitForm` endpoint par rate-limiting (e.g. max 10 submissions per minute per IP).
-- [ ] Honeypot hidden input field spam bots ko block karne ke liye.
+- [x] **Rate limiting** (Completed): `/trpc/...submitForm` aur `/api/form/submitForm` par max 10 submissions per minute per IP, 11th request par `429 TOO_MANY_REQUESTS` + `Retry-After` header (`apps/api/src/rate-limit.ts`). Note: in-memory hai; API ko multiple instances par scale karne par Redis chahiye.
+- [x] **Honeypot field** (Completed): Public form me hidden `website` input. Bot bhare toh response silently discard hota hai (fake success id), DB me store nahi hota.
 
 ---
 
@@ -128,10 +123,12 @@ Yaha wo saare core aur advanced bonus features hain jo successfully implement ho
 
 ### 2.3 Creator Dashboard
 
-- [x] Custom ChaiForm layout & clean sidebar navigation (Dashboard, Forms, Create Form).
-- [x] Live metrics cards: Total Forms counter, Response collector status, Question types counter, Submissions engine.
-- [x] "Your Forms" interactive cards with instant shortcuts (Builder, Submissions, Copy link, Live preview).
-- [x] Clean empty state card jab user ka koi form create na ho.
+- [x] Custom ChaiForm layout & sidebar navigation (Dashboard, Forms, Submissions, Templates, Settings) with active-item highlight.
+- [x] Live metrics cards: Forms, Responses, Views, Completion rate.
+- [x] "Your forms" cards with shortcuts (Edit, Responses, Share link, Live form), status filter aur search.
+- [x] New-user onboarding card (3 steps + quick-start templates) jab koi form na ho.
+- [x] Responses chart (7D/14D/30D), usage card, latest responses feed.
+- [x] Fully redesigned & mobile-responsive pages: Dashboard, Forms, Form Builder, Submissions, Settings, Templates, global Ctrl+K search.
 - [x] Logged-in user dynamic profile card in sidebar (Name, Email, Fallback initials avatar).
 
 ### 2.4 Form Builder & Field Customization
@@ -281,6 +278,23 @@ Yaha wo saare core aur advanced bonus features hain jo successfully implement ho
 - [x] **Database & Backend Procedures**: `category` column in `forms` table, migration `0010_chief_oracle.sql`, `listPublicForms` procedure with search and category filtering, and `useTemplate` clone procedure.
 - [x] **Navigation Access**: Seamless links in Landing Page Navbar, Dashboard Sidebar, and Site Header.
 
+### 2.21 Anti-Spam, Source Tracking & Developer Endpoints
+
+- [x] **Rate limit** per IP on public submissions (10/min) and **honeypot** field (see 1.8).
+- [x] **Hidden fields / UTM capture**: Public form URL ke saare params (`?utm_source=instagram&utm_campaign=summer&ref=linkedin`) aur external `referrer` response ke saath `metadata` me save hote hain (embed/theme/password jaise internal params skip). Creator ko "Where this response came from" block response detail panel me dikhta hai, aur CSV me `Source` column, JSON export me `source` field milta hai.
+- [x] **Public JSON schema endpoint**: `GET /forms/:idOrSlug/schema` (CORS open, 30s cache). Published forms ke fields (id, label, key, type, required, options...) return karta hai taaki koi bhi frontend (React/Vue/mobile) apna custom UI bana sake. Password-protected, archived ya unpublished form par 401/404.
+- [x] **Popup & floating-button embeds** (see 3.1) aur **Hide branding** toggle (see 4.1).
+
+### 2.22 Discord Alerts & Issue Reporting (Free, no paid service)
+
+- [x] **Discord webhook alerts**: `DISCORD_WEBHOOK_URL` (apps/api/.env) set karne par ye sab seedha aapke Discord channel me aata hai:
+  - Server ke unexpected errors (tRPC internal errors + Express crashes), SQL params/token redact karke.
+  - Browser me app crash (`app/error.tsx` se automatic, ek error ek baar per session).
+  - User ke manually bheje issue reports.
+- [x] **"Report an issue" dialog**: Sidebar ("Help & report an issue"), header ka help icon, `Ctrl+K` search ("Report an issue or get help") aur public form ke neeche "Report a problem" link. User category (Something is broken / I need help / Idea or feedback) aur message likhta hai; Discord me user ka naam, email, page URL aur browser bhi aata hai.
+- [x] **Safety**: Webhook URL na ho toh sab silently skip (app kabhi nahi tootta). Duplicate alerts 1 minute me ek baar, overall max 20 alerts/min, issue reports 5/min per IP, aur @everyone/@here/role pings neutralize.
+- Setup: Discord > Server Settings > Integrations > Webhooks > New Webhook > Copy URL > `DISCORD_WEBHOOK_URL=...` apps/api/.env me > API restart.
+
 ---
 
 ## 🦄 3. Unique Market Differentiators & Killer Features (ChaiForm Innovations)
@@ -289,12 +303,12 @@ Yeh wo 5 unique features hain jo ChaiForm ko generic Google Forms ya Typeform cl
 
 ### 3.1 🎨 Chameleon Theme (Host Website Auto-Match Embed)
 
-- [ ] **Zero-CSS Native Look**:
+- [x] **Zero-CSS Native Look** (transparent/auto background embed mode available):
   - Embed form host website ke background, border-radius, aur typography ko auto-inherit kare.
   - Ugly third-party white-box iframe issue eliminate karna — client ki dark/light website me seamlessly blend ho jaye.
-- [ ] **1-Click Embed Snippet Generator**:
-  - Form Share dialog me responsive `<iframe>` code snippet with auto-resize script.
-  - Floating Popup / Feedback button widget code (slide-over drawer on button click).
+- [x] **1-Click Embed Snippet Generator** (Completed):
+  - Share dialog ke Embed tab me 4 modes: Auto-Resize iframe, Pure iframe, **Popup** (button click par modal) aur **Floating button** (corner me feedback button).
+  - `public/embed.js`: `data-chaiform-popup`, `data-chaiform-float`, aur `ChaiForm.open(url)` / `ChaiForm.close()` JS API.
 
 ### 3.2 ⚡ Instant WhatsApp & Telegram Lead Alerts (Zero-Zapier Dependency)
 
@@ -333,7 +347,7 @@ Yeh wo 5 unique features hain jo ChaiForm ko generic Google Forms ya Typeform cl
 
 - [x] **Custom Post-Submission Redirect (Calendly / Custom Thank-You Page)**:
   - Form submit hote hi respondent ko custom URL (jaise client ka Calendly booking link ya `/thank-you` page) par auto-redirect karne ka setting with 3-second countdown timer.
-- [ ] **Hidden Fields & UTM / Source Attribution**:
+- [x] **Hidden Fields & UTM / Source Attribution** (Completed - see 2.21):
   - URL parameters (`?utm_source=instagram`, `?utm_campaign=summer`, `?ref=linkedin`) ko bina user se puche automatically capture karna taaki client ko dashboard me pata chale lead kahan se aayi.
 - [x] **Custom CTA Submit Button Text**:
   - Form settings me submit button text customize karna (_"Get Instant Quote"_, _"Register Now"_, _"Book Free Demo"_, _"Send Application"_ instead of default _"Submit"_).
@@ -352,7 +366,9 @@ Yeh wo 5 unique features hain jo ChaiForm ko generic Google Forms ya Typeform cl
 
 Agar kisi customer se paise charge karne hain, to unhe ye high-value features appeal karte hain:
 
-### 4.1 🏷️ Remove "Powered by ChaiForm" Branding (White-Label)
+### 4.1 🏷️ Remove "Powered by ChaiForm" Branding (White-Label) - Implemented (toggle)
+
+- **Status**: Form Settings me "Hide Powered by ChaiForm" toggle (form aur thank-you screen dono par). Abhi sab users ke liye available hai; Pro plan par gate karna baaki (payments aane par).
 
 - **Problem**: Free forms ke bottom par chhota sa "Powered by ChaiForm" badge rehta hai.
 - **Solution**: Pro users isko toggle off kar sakenge taaki unka form 100% unka apna lage aur agencies apne high-ticket clients ko bina ChaiForm watermark ke deliver kar sakein.

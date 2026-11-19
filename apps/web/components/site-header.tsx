@@ -16,6 +16,8 @@ import {
 import { GlobalCommandPalette, CommandSearchTrigger } from "~/components/global-command-palette";
 import { WorkspaceQuotaPill } from "~/components/workspace/workspace-quota-pill";
 import { ThemeToggle } from "~/components/theme-toggle";
+import { IconLifebuoy } from "@tabler/icons-react";
+import { openReportIssue } from "~/components/support/report-issue-dialog";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -139,6 +141,17 @@ export function SiteHeader() {
 
           {/* Global Search Palette (⌘K) */}
           <CommandSearchTrigger onClick={() => setSearchOpen(true)} />
+
+          {/* Help: sends a message to the team on Discord */}
+          <button
+            type="button"
+            onClick={() => openReportIssue("BUG")}
+            aria-label="Report an issue or get help"
+            title="Report an issue or get help"
+            className="hidden size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border/70 bg-card text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground sm:inline-flex"
+          >
+            <IconLifebuoy className="size-4" />
+          </button>
 
           {/* Dark / Light Mode Switcher */}
           <ThemeToggle className="size-8" />

@@ -13,6 +13,7 @@ import {
   IconSettings,
   IconTemplate,
   IconChartBar,
+  IconLifebuoy,
   type Icon,
 } from "@tabler/icons-react";
 import { toast } from "sonner";
@@ -28,6 +29,7 @@ import {
 import { CreateFormDialog, type CreateFormValues } from "~/components/forms/create-form-dialog";
 import { useCreateForm, useListForms, useListPublicForms } from "~/hooks/api/form";
 import { getSafeErrorMessage } from "~/lib/error";
+import { openReportIssue } from "~/components/support/report-issue-dialog";
 
 const MAX_FORMS_LIMIT = 14;
 
@@ -223,6 +225,18 @@ export function GlobalCommandPalette({
               <IconTile icon={IconPlus} />
               <span className="text-sm font-semibold">Create a new form</span>
               <EnterHint label="Create" />
+            </CommandItem>
+            <CommandItem
+              value="action report an issue problem bug help support feedback"
+              onSelect={() => {
+                handleOpenChange(false);
+                openReportIssue("BUG");
+              }}
+              className={ITEM_CLASS}
+            >
+              <IconTile icon={IconLifebuoy} />
+              <span className="text-sm font-medium">Report an issue or get help</span>
+              <EnterHint label="Open" />
             </CommandItem>
           </CommandGroup>
 

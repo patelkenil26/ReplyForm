@@ -47,6 +47,8 @@ export interface SubmissionItem {
   id: string;
   createdAt: Date | string | null;
   values?: SubmissionValue[] | null;
+  /** Where the response came from: utm_*, ref, referrer and any extra URL params */
+  metadata?: Record<string, string> | null;
 }
 
 interface SubmissionsTableProps {
@@ -196,6 +198,7 @@ export function SubmissionsTable({
       const headers = [
         "Submission ID",
         "Submitted At",
+        "Source",
         ...sortedFields.map((f) => toCsvCell(f.label)),
       ];
 
@@ -208,7 +211,11 @@ export function SubmissionsTable({
           return toCsvCell(val);
         });
 
-        return [toCsvCell(sub.id), toCsvCell(dateStr), ...colVals].join(",");
+        const source = Object.entries(sub.metadata ?? {})
+          .map(([k, v]) => `${k}=${v}`)
+          .join("; ");
+
+        return [toCsvCell(sub.id), toCsvCell(dateStr), toCsvCell(source), ...colVals].join(",");
       });
 
       // Blob (not a data: URI) so characters like # or % cannot truncate the file;
@@ -250,6 +257,7 @@ export function SubmissionsTable({
           index: idx + 1,
           submissionId: sub.id,
           submittedAt: sub.createdAt,
+          source: sub.metadata ?? null,
           answers,
         };
       });

@@ -1,13 +1,22 @@
 /**
- * ChaiForm Embed SDK (Zero-Scrollbar Auto-Resize Handler)
+ * ChaiForm Embed SDK
  * https://chaiform.kenilpatel.in
  *
- * Automatically synchronizes iframe height with ChaiForm public runner
- * to ensure 100% fluid, scrollbar-free native embedding on host websites.
+ * 1. Inline embeds   : keeps a ChaiForm <iframe> exactly as tall as its content (no scrollbars).
+ * 2. Popup           : any element with  data-chaiform-popup="<form url>"  opens the form in a modal.
+ * 3. Floating button : <script src=".../embed.js" data-chaiform-float="<form url>"> adds a
+ *                      button in the corner of the page that opens the form in a modal.
+ *
+ * JavaScript API:  ChaiForm.open(formUrl)  /  ChaiForm.close()
  */
 (function () {
   if (typeof window === "undefined") return;
+  if (window.__chaiform_embed_initialized) return;
+  window.__chaiform_embed_initialized = true;
 
+  var ownScript = document.currentScript;
+
+  /* ---------- 1. Auto-resize inline iframes ---------- */
   function handleChaiFormMessage(event) {
     if (!event || !event.data || event.data.type !== "chaiform:resize") return;
 
@@ -17,19 +26,141 @@
     var iframes = document.querySelectorAll('iframe[src*="/form/"]');
     for (var i = 0; i < iframes.length; i++) {
       var iframe = iframes[i];
+      // The popup has a fixed size and scrolls on its own.
+      if (iframe.hasAttribute("data-chaiform-popup-frame")) continue;
       try {
         if (iframe.contentWindow === event.source) {
           iframe.style.height = newHeight + 8 + "px";
         }
-      } catch {
+      } catch (e) {
         // Fallback matching if cross-origin access restricts contentWindow comparison
         iframe.style.height = newHeight + 8 + "px";
       }
     }
   }
-
-  if (window.__chaiform_embed_initialized) return;
-  window.__chaiform_embed_initialized = true;
-
   window.addEventListener("message", handleChaiFormMessage, false);
+
+  /* ---------- Shared styles ---------- */
+  var styleEl = document.createElement("style");
+  styleEl.textContent =
+    ".chaiform-overlay{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55);}" +
+    ".chaiform-overlay.chaiform-open{display:flex;}" +
+    ".chaiform-modal{position:relative;width:100%;max-width:640px;height:min(760px,92vh);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.35);}" +
+    ".chaiform-modal iframe{width:100%;height:100%;border:0;display:block;}" +
+    ".chaiform-close{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:20px;line-height:34px;text-align:center;cursor:pointer;}" +
+    ".chaiform-float{position:fixed;bottom:20px;z-index:2147482000;border:0;border-radius:999px;padding:12px 20px;font:600 14px/1 system-ui,-apple-system,Segoe UI,sans-serif;background:#111;color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);}" +
+    ".chaiform-float.chaiform-right{right:20px;}.chaiform-float.chaiform-left{left:20px;}";
+  document.head.appendChild(styleEl);
+
+  /* ---------- 2. Popup ---------- */
+  var overlay = null;
+  var frame = null;
+
+  function ensureOverlay() {
+    if (overlay) return;
+    overlay = document.createElement("div");
+    overlay.className = "chaiform-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+
+    var modal = document.createElement("div");
+    modal.className = "chaiform-modal";
+
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "chaiform-close";
+    closeBtn.setAttribute("aria-label", "Close form");
+    closeBtn.innerHTML = "&times;";
+    closeBtn.addEventListener("click", closePopup);
+
+    frame = document.createElement("iframe");
+    frame.setAttribute("data-chaiform-popup-frame", "true");
+    frame.setAttribute("title", "ChaiForm");
+    frame.setAttribute("allow", "clipboard-write");
+
+    modal.appendChild(closeBtn);
+    modal.appendChild(frame);
+    overlay.appendChild(modal);
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) closePopup();
+    });
+    document.body.appendChild(overlay);
+  }
+
+  function withEmbedParam(url) {
+    try {
+      var u = new URL(url, window.location.href);
+      if (!u.searchParams.has("embed")) u.searchParams.set("embed", "true");
+      return u.toString();
+    } catch (e) {
+      return url;
+    }
+  }
+
+  function openPopup(url) {
+    if (!url) return;
+    ensureOverlay();
+    frame.src = withEmbedParam(url);
+    overlay.classList.add("chaiform-open");
+    document.documentElement.style.overflow = "hidden";
+  }
+
+  function closePopup() {
+    if (!overlay) return;
+    overlay.classList.remove("chaiform-open");
+    document.documentElement.style.overflow = "";
+    if (frame) frame.src = "about:blank";
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closePopup();
+  });
+
+  // Any element with data-chaiform-popup opens the form when clicked.
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    while (el && el !== document) {
+      if (el.getAttribute && el.getAttribute("data-chaiform-popup")) {
+        e.preventDefault();
+        openPopup(el.getAttribute("data-chaiform-popup"));
+        return;
+      }
+      el = el.parentNode;
+    }
+  });
+
+  /* ---------- 3. Floating button ---------- */
+  function addFloatingButton(url, text, position, color, textColor) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chaiform-float " + (position === "left" ? "chaiform-left" : "chaiform-right");
+    btn.textContent = text || "Feedback";
+    if (color) btn.style.background = color;
+    if (textColor) btn.style.color = textColor;
+    btn.addEventListener("click", function () {
+      openPopup(url);
+    });
+    document.body.appendChild(btn);
+  }
+
+  function initFloating() {
+    if (!ownScript) return;
+    var url = ownScript.getAttribute("data-chaiform-float");
+    if (!url) return;
+    addFloatingButton(
+      url,
+      ownScript.getAttribute("data-text"),
+      ownScript.getAttribute("data-position"),
+      ownScript.getAttribute("data-color"),
+      ownScript.getAttribute("data-text-color"),
+    );
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFloating);
+  } else {
+    initFloating();
+  }
+
+  window.ChaiForm = { open: openPopup, close: closePopup };
 })();

@@ -258,6 +258,19 @@ export function SubmissionDetailSheet({
 
         {/* 3. Scrollable List of Questions & Respondent Answers */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+          {submission?.metadata && Object.keys(submission.metadata).length > 0 && (
+            <div className="rounded-xl border border-border/60 bg-secondary/40 p-4">
+              <h4 className="text-sm font-bold text-foreground">Where this response came from</h4>
+              <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs">
+                {Object.entries(submission.metadata).map(([key, value]) => (
+                  <div key={key} className="contents">
+                    <dt className="text-muted-foreground">{key}</dt>
+                    <dd className="break-all font-medium text-foreground">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
           {sortedFields.length === 0 ? (
             <div className="p-8 text-center text-xs text-muted-foreground">
               No questions found on this form.
