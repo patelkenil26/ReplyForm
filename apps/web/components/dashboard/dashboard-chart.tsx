@@ -214,8 +214,10 @@ export function DashboardChart({
               >
                 {copied ? (
                   <>
-                    <IconCheck className="size-3.5 text-emerald-400" />
-                    <span className="text-emerald-400 font-semibold">Copied Share Link!</span>
+                    <IconCheck className="size-3.5 text-emerald-700 dark:text-emerald-400" />
+                    <span className="text-emerald-700 dark:text-emerald-400 font-semibold">
+                      Copied Share Link!
+                    </span>
                   </>
                 ) : (
                   <>
@@ -279,7 +281,7 @@ export function DashboardChart({
 
       {/* Helpful SaaS Ergonomics Tip */}
       <div className="mt-4 pt-3 border-t border-border/40 flex items-center gap-2 text-[11px] text-muted-foreground">
-        <IconBulb className="size-3.5 text-amber-400 shrink-0" />
+        <IconBulb className="size-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
         <span>
           <strong className="text-foreground font-semibold">Pro-tip:</strong> Embedding your form
           directly on your website increases completion rates by up to 40%.

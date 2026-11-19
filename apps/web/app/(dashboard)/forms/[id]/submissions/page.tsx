@@ -103,7 +103,7 @@ export default function SingleFormSubmissionsPage({ params }: { params: Promise<
               {form?.isPublished ? (
                 <Badge
                   variant="default"
-                  className="bg-emerald-500/15 text-emerald-400 border-emerald-500/30 text-[10px] font-semibold px-2 py-0.5"
+                  className="bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 text-[10px] font-semibold px-2 py-0.5"
                 >
                   <span className="size-1 rounded-full bg-emerald-400 mr-1 animate-pulse" />
                   Live
@@ -131,8 +131,8 @@ export default function SingleFormSubmissionsPage({ params }: { params: Promise<
           >
             {copied ? (
               <>
-                <IconCheck className="size-3.5 text-emerald-400" />
-                <span className="text-emerald-400 font-semibold">Copied</span>
+                <IconCheck className="size-3.5 text-emerald-700 dark:text-emerald-400" />
+                <span className="text-emerald-700 dark:text-emerald-400 font-semibold">Copied</span>
               </>
             ) : (
               <>

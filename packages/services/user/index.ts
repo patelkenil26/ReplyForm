@@ -14,6 +14,7 @@ import {
   ResetPasswordInputType,
 } from "./model";
 import { usersTable } from "@repo/database/models/user";
+import { loginEventsTable } from "@repo/database/models/login-event";
 import { env } from "../env";
 import * as JWT from "jsonwebtoken";
 import {
@@ -24,6 +25,31 @@ import {
   DatabaseConnectionError,
   AppError,
 } from "../errors";
+
+/** The `login_context` claim ChaiAuth puts in the ID token (device, IP and approximate location of a sign-in). */
+export interface ChaiAuthLoginContext {
+  event_id?: unknown;
+  method?: unknown;
+  at?: unknown;
+  is_new_device?: unknown;
+  ip?: unknown;
+  device?: { type?: unknown; browser?: unknown; browser_version?: unknown; os?: unknown };
+  language?: unknown;
+  location?: {
+    country?: unknown;
+    region?: unknown;
+    city?: unknown;
+    timezone?: unknown;
+    latitude?: unknown;
+    longitude?: unknown;
+  };
+}
+
+/** Claims are signed by ChaiAuth, but stay defensive: keep only well-formed values, cut to the column size. */
+const text = (value: unknown, max: number): string | null =>
+  typeof value === "string" && value ? value.slice(0, max) : null;
+const num = (value: unknown): number | null =>
+  typeof value === "number" && Number.isFinite(value) ? value : null;
 
 class UserService {
   private async getUserByEmail(email: string) {
@@ -148,6 +174,87 @@ class UserService {
       id: existingUser.id,
       token,
     };
+  }
+
+  /**
+   * Sign in (or auto-register) a user authenticated by an external identity provider (ChaiAuth).
+   * The provider must have verified the email; otherwise we refuse, because accounts are
+   * matched by email and an unverified address would allow account takeover.
+   */
+  public async signInWithExternalIdentity(profile: {
+    email: string;
+    fullName?: string | null;
+    emailVerified: boolean;
+  }) {
+    const email = profile.email.trim().toLowerCase();
+    if (!email) throw new BadRequestError("Identity provider did not return an email address");
+    if (!profile.emailVerified)
+      throw new UnauthorizedError("Your email address is not verified with ChaiAuth");
+
+    const existingUser = await this.getUserByEmail(email);
+    if (existingUser) {
+      const { token } = await this.generateUserToken({ id: existingUser.id });
+      return { id: existingUser.id, token, isNewUser: false };
+    }
+
+    const fullName = (profile.fullName?.trim() || email.split("@")[0] || "User").slice(0, 80);
+
+    let insertResult;
+    try {
+      insertResult = await db
+        .insert(usersTable)
+        .values({ email, fullName, emailVerified: true })
+        .returning({ id: usersTable.id });
+    } catch (err: unknown) {
+      logger.error("[UserService] Database query error in signInWithExternalIdentity", {
+        error: err,
+      });
+      throw new DatabaseConnectionError();
+    }
+
+    const userId = insertResult?.[0]?.id;
+    if (!userId)
+      throw new AppError("Something went wrong while creating a user", "INTERNAL_SERVER_ERROR");
+
+    const { token } = await this.generateUserToken({ id: userId });
+    return { id: userId, token, isNewUser: true };
+  }
+
+  /**
+   * Stores the sign-in details ChaiAuth reported. Never throws: losing a history row must not block a
+   * login. Replaying the same callback is harmless (the ChaiAuth event id is unique).
+   */
+  public async recordLoginEvent(userId: string, context: ChaiAuthLoginContext | undefined) {
+    const eventId = text(context?.event_id, 64);
+    if (!context || !eventId) return;
+
+    const at = typeof context.at === "string" ? new Date(context.at) : new Date();
+    try {
+      await db
+        .insert(loginEventsTable)
+        .values({
+          userId,
+          chaiauthEventId: eventId,
+          method: text(context.method, 30) ?? "unknown",
+          browser: text(context.device?.browser, 100),
+          browserVersion: text(context.device?.browser_version, 50),
+          os: text(context.device?.os, 100),
+          device: text(context.device?.type, 20),
+          language: text(context.language, 35),
+          ip: text(context.ip, 64),
+          country: text(context.location?.country, 2),
+          region: text(context.location?.region, 100),
+          city: text(context.location?.city, 100),
+          timezone: text(context.location?.timezone, 64),
+          latitude: num(context.location?.latitude),
+          longitude: num(context.location?.longitude),
+          isNewDevice: context.is_new_device === true,
+          signedInAt: Number.isNaN(at.getTime()) ? new Date() : at,
+        })
+        .onConflictDoNothing({ target: loginEventsTable.chaiauthEventId });
+    } catch (err: unknown) {
+      logger.error("[UserService] Could not record login event", { error: err, userId });
+    }
   }
 
   public async verifyAndDecodeUserToken(token: string) {

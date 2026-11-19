@@ -82,7 +82,7 @@ export default function SettingsPage() {
             </h1>
             <Badge
               variant="outline"
-              className="text-[10px] font-mono border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-semibold"
+              className="text-[10px] font-mono border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold"
             >
               <span className="size-1 rounded-full bg-emerald-400 mr-1 animate-pulse" />
               Community Tier
@@ -134,7 +134,7 @@ export default function SettingsPage() {
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
             }`}
           >
-            <IconBolt className="size-4 shrink-0 text-lime-500 dark:text-[#ccff00]" />
+            <IconBolt className="size-4 shrink-0 text-lime-500 dark:text-brand" />
             <div className="flex items-center justify-between gap-1.5 md:flex-1">
               <span className="hidden md:inline">Plan & Usage</span>
               <span className="md:hidden">Plan</span>
@@ -227,7 +227,7 @@ export default function SettingsPage() {
                     </div>
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
                       <span>{user?.email || "creator@chaiform.com"}</span>
-                      <span className="inline-flex items-center gap-0.5 text-emerald-400 font-medium text-[11px]">
+                      <span className="inline-flex items-center gap-0.5 text-emerald-700 dark:text-emerald-400 font-medium text-[11px]">
                         <IconShieldCheck className="size-3.5" />
                         <span>Verified</span>
                       </span>
@@ -250,7 +250,7 @@ export default function SettingsPage() {
                         className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground font-medium cursor-pointer"
                       >
                         {copiedId ? (
-                          <span className="text-emerald-400 flex items-center gap-1">
+                          <span className="text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
                             <IconCheck className="size-3" /> Copied
                           </span>
                         ) : (
@@ -275,7 +275,7 @@ export default function SettingsPage() {
 
               {/* Security & Token Banner */}
               <div className="rounded-2xl border border-border/60 bg-muted/20 p-4 sm:p-5 flex items-start gap-3">
-                <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                   <IconLock className="size-4" />
                 </div>
                 <div className="space-y-0.5">
@@ -304,7 +304,7 @@ export default function SettingsPage() {
                   </div>
                   <Badge
                     variant="outline"
-                    className="text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border-emerald-500/30 font-semibold"
+                    className="text-[11px] font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 font-semibold"
                   >
                     Community Free Tier
                   </Badge>
@@ -314,7 +314,7 @@ export default function SettingsPage() {
                 <div className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-3">
                   <div className="flex items-baseline justify-between text-xs">
                     <span className="font-semibold text-foreground flex items-center gap-1.5">
-                      <IconBolt className="size-4 text-lime-400" />
+                      <IconBolt className="size-4 text-lime-700 dark:text-lime-400" />
                       Monthly Respondent Answers
                     </span>
                     <span className="font-mono text-sm font-bold text-foreground">
@@ -370,19 +370,19 @@ export default function SettingsPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-muted-foreground pt-1">
                     <div className="flex items-center gap-2">
-                      <IconCheck className="size-3.5 text-emerald-400 shrink-0" />
+                      <IconCheck className="size-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       <span>5,000 monthly responses (20x)</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <IconCheck className="size-3.5 text-emerald-400 shrink-0" />
+                      <IconCheck className="size-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       <span>Unlimited published forms</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <IconCheck className="size-3.5 text-emerald-400 shrink-0" />
+                      <IconCheck className="size-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       <span>Custom domain & remove watermark</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <IconCheck className="size-3.5 text-emerald-400 shrink-0" />
+                      <IconCheck className="size-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       <span>Instant webhooks & team members</span>
                     </div>
                   </div>
@@ -454,7 +454,7 @@ export default function SettingsPage() {
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <div className="flex size-9 items-center justify-center rounded-lg bg-lime-500/10 text-lime-400 border border-lime-500/20">
+                      <div className="flex size-9 items-center justify-center rounded-lg bg-lime-500/10 text-lime-700 dark:text-lime-400 border border-lime-500/20">
                         <IconMoon className="size-5" />
                       </div>
                       {mounted && theme === "dark" && (
@@ -517,7 +517,7 @@ export default function SettingsPage() {
                   </div>
                   <Badge
                     variant="outline"
-                    className="text-[10px] font-mono bg-purple-500/10 text-purple-400 border-purple-500/30"
+                    className="text-[10px] font-mono bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/30"
                   >
                     Pro Developer Feature
                   </Badge>

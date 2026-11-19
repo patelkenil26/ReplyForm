@@ -2,150 +2,99 @@
 
 import Link from "next/link";
 import { IconMail } from "@tabler/icons-react";
-import { landingTheme } from "~/config/landing-theme";
 import { ChaiFormLogo } from "~/components/brand/chaiform-logo";
+
+const COLUMNS = [
+  {
+    title: "Product",
+    links: [
+      { label: "Live demo", href: "/#live-demo" },
+      { label: "Features", href: "/features" },
+      { label: "Integrations", href: "/integrations" },
+      { label: "Templates", href: "/templates" },
+      { label: "Pricing", href: "/pricing" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Help & FAQs", href: "/#faq" },
+      { label: "GitHub", href: "https://github.com/KenilPatel/chaiform", external: true },
+      { label: "Contact support", href: "mailto:support@chaiform.kenilpatel.in", mail: true },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Privacy policy", href: "/privacy" },
+      { label: "Terms of service", href: "/terms" },
+      { label: "Sign in", href: "/login" },
+      { label: "Create free account", href: "/signup", strong: true },
+    ],
+  },
+] as const;
 
 export function LandingFooter() {
   return (
-    <footer className="border-t border-border/40 bg-card/30 backdrop-blur-md pt-16 pb-12 text-xs text-muted-foreground">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
-          {/* Brand Info (Spans 2 cols on md) */}
-          <div className="col-span-2 space-y-4">
-            <Link href="/" className="flex items-center gap-2.5">
-              <ChaiFormLogo size={28} />
-              <span className="font-bold text-foreground text-base tracking-tight">ChaiForm</span>
-            </Link>
-            <p className="text-xs text-muted-foreground max-w-sm leading-relaxed">
-              A friendly form builder. Create forms with drag and drop, share them by link, QR code
-              or embed, and review every response in one place.
-            </p>
-            <div className="flex items-center gap-2 text-[11px] text-muted-foreground pt-1">
-              <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Free to start • No credit card needed</span>
+    <footer className="mt-8 px-3 pb-3 sm:px-4 sm:pb-4">
+      <div className="mx-auto max-w-7xl rounded-[2rem] bg-secondary p-3">
+        <div className="rounded-3xl bg-card px-6 pb-8 pt-12 sm:px-10">
+          <div className="grid grid-cols-2 gap-10 md:grid-cols-5">
+            <div className="col-span-2 space-y-4">
+              <Link href="/" className="inline-flex items-center gap-2.5">
+                <ChaiFormLogo size={30} />
+                <span className="text-lg font-semibold tracking-tight">ChaiForm</span>
+              </Link>
+              <p className="max-w-sm text-sm leading-relaxed text-foreground/70">
+                A friendly form builder. Create forms with drag and drop, share them by link, QR
+                code or embed, and review every response in one place.
+              </p>
+              <p className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-foreground/80">
+                <span className="size-1.5 rounded-full bg-emerald-500" />
+                Free to start · No credit card needed
+              </p>
             </div>
+
+            {COLUMNS.map((col) => (
+              <div key={col.title}>
+                <h4 className="mb-3 text-sm font-semibold">{col.title}</h4>
+                <ul className="space-y-2.5 text-sm">
+                  {col.links.map((l) => {
+                    const cls =
+                      "strong" in l && l.strong
+                        ? "font-semibold text-foreground underline decoration-brand decoration-2 underline-offset-4"
+                        : "text-foreground/70 transition-colors hover:text-foreground";
+                    return (
+                      <li key={l.label}>
+                        {"external" in l || "mail" in l ? (
+                          <a
+                            href={l.href}
+                            {...("external" in l
+                              ? { target: "_blank", rel: "noopener noreferrer" }
+                              : {})}
+                            className={`${cls} inline-flex items-center gap-1.5`}
+                          >
+                            {"mail" in l && <IconMail className="size-3.5" />}
+                            {l.label}
+                          </a>
+                        ) : (
+                          <Link href={l.href} className={cls}>
+                            {l.label}
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
           </div>
 
-          {/* Column 1: Product */}
-          <div>
-            <h4 className="font-semibold text-foreground text-xs uppercase tracking-wider mb-3">
-              Product
-            </h4>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/#demo" className="hover:text-foreground transition-colors">
-                  Live Interactive Demo
-                </Link>
-              </li>
-              <li>
-                <Link href="/features" className="hover:text-foreground transition-colors">
-                  14 Field Types &amp; Features
-                </Link>
-              </li>
-              <li>
-                <Link href="/integrations" className="hover:text-foreground transition-colors">
-                  Embeds &amp; Webhooks
-                </Link>
-              </li>
-              <li>
-                <Link href="/templates" className="hover:text-foreground transition-colors">
-                  Starter Templates
-                </Link>
-              </li>
-              <li>
-                <Link href="/pricing" className="hover:text-foreground transition-colors">
-                  Pricing Plans
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 2: Resources & Support */}
-          <div>
-            <h4 className="font-semibold text-foreground text-xs uppercase tracking-wider mb-3">
-              Resources
-            </h4>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/#faq" className="hover:text-foreground transition-colors">
-                  Help & FAQs
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/KenilPatel/chaiform"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-foreground transition-colors"
-                >
-                  GitHub Repository
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:support@chaiform.kenilpatel.in"
-                  className="hover:text-foreground transition-colors inline-flex items-center gap-1.5"
-                >
-                  <IconMail className="size-3" />
-                  <span>Contact Support</span>
-                </a>
-              </li>
-              <li>
-                <span className="text-muted-foreground/60 cursor-default">
-                  Changelog (v2.4 Active)
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 3: Legal & Trust */}
-          <div>
-            <h4 className="font-semibold text-foreground text-xs uppercase tracking-wider mb-3">
-              Legal & Trust
-            </h4>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/privacy" className="hover:text-foreground transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="hover:text-foreground transition-colors">
-                  Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link href="/login" className="hover:text-foreground transition-colors">
-                  Sign In
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/signup"
-                  className={`hover:${landingTheme.primaryText} transition-colors font-medium`}
-                >
-                  Create Free Account
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px]">
-          <p>© {new Date().getFullYear()} ChaiForm. Forms people love to fill in.</p>
-          <div className="flex items-center gap-4">
-            <Link href="/privacy" className="hover:text-foreground transition-colors">
-              Privacy
-            </Link>
-            <span>•</span>
-            <Link href="/terms" className="hover:text-foreground transition-colors">
-              Terms
-            </Link>
-            <span>•</span>
+          <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
+            <p>© {new Date().getFullYear()} ChaiForm. Forms people love to fill in.</p>
             <a
               href="mailto:support@chaiform.kenilpatel.in"
-              className="hover:text-foreground transition-colors"
+              className="transition-colors hover:text-foreground"
             >
               support@chaiform.kenilpatel.in
             </a>

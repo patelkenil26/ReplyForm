@@ -95,8 +95,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 >
                   <ChaiFormLogo size={28} />
                   <div className="flex flex-col gap-0.5 leading-none">
-                    <span className="text-base font-bold tracking-tight">ChaiForm</span>
-                    <span className="text-xs text-muted-foreground">Form Builder</span>
+                    <span className="text-base font-semibold tracking-tight">ChaiForm</span>
+                    <span className="text-xs text-muted-foreground">Form builder</span>
                   </div>
                 </Link>
               </SidebarMenuButton>

@@ -235,8 +235,10 @@ function SubmissionsHubContent() {
               >
                 {copied ? (
                   <>
-                    <IconCheck className="size-3.5 text-emerald-400" />
-                    <span className="text-emerald-400 font-semibold">Copied</span>
+                    <IconCheck className="size-3.5 text-emerald-700 dark:text-emerald-400" />
+                    <span className="text-emerald-700 dark:text-emerald-400 font-semibold">
+                      Copied
+                    </span>
                   </>
                 ) : (
                   <>

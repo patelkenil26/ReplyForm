@@ -5,8 +5,6 @@ import { useRouter } from "next/navigation";
 import {
   IconSearch,
   IconCompass,
-  IconSparkles,
-  IconFilter,
   IconX,
   IconChartBar,
   IconMessageDots,
@@ -15,11 +13,7 @@ import {
   IconBrain,
   IconForms,
 } from "@tabler/icons-react";
-import { Button } from "~/components/ui/button";
-import { Badge } from "~/components/ui/badge";
-import { Input } from "~/components/ui/input";
 import { Skeleton } from "~/components/ui/skeleton";
-import { Card } from "~/components/ui/card";
 import {
   Select,
   SelectContent,
@@ -31,18 +25,21 @@ import { useListForms, useListPublicForms, useUseTemplate } from "~/hooks/api/fo
 import { useUser } from "~/hooks/api/auth";
 import { getSafeErrorMessage } from "~/lib/error";
 import { toast } from "sonner";
-import { landingTheme } from "~/config/landing-theme";
-import { TemplateCard, type PublicTemplateItem } from "./template-card";
+import { cn } from "~/lib/utils";
+import { CardSheet, Marker, PageHero } from "~/components/marketing/primitives";
+import { MarketingTemplateCard } from "~/components/marketing/template-card";
+import { CtaSection } from "~/components/landing/cta-section";
+import type { PublicTemplateItem } from "./template-card";
 import { TemplatePreviewSheet } from "./template-preview-sheet";
 
 const TEMPLATE_CATEGORIES = [
-  { id: "ALL", label: "All Templates", icon: IconCompass },
+  { id: "ALL", label: "All templates", icon: IconCompass },
   { id: "SURVEYS", label: "Surveys & NPS", icon: IconChartBar },
   { id: "FEEDBACK", label: "Feedback", icon: IconMessageDots },
   { id: "EVENTS", label: "Events & RSVPs", icon: IconCalendarEvent },
-  { id: "APPLICATIONS", label: "Job Applications", icon: IconBriefcase },
+  { id: "APPLICATIONS", label: "Job applications", icon: IconBriefcase },
   { id: "QUIZZES", label: "Quizzes", icon: IconBrain },
-  { id: "GENERAL", label: "General Forms", icon: IconForms },
+  { id: "GENERAL", label: "General forms", icon: IconForms },
 ];
 
 export function TemplatesView() {
@@ -60,14 +57,12 @@ export function TemplatesView() {
   const [previewTemplate, setPreviewTemplate] = useState<PublicTemplateItem | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
 
-  // Fetch all templates with React Query
   const { publicForms, isLoading } = useListPublicForms();
   const allForms = useMemo(
     () => (publicForms as PublicTemplateItem[] | undefined) ?? [],
     [publicForms],
   );
 
-  // Count items per category
   const folderCounts = useMemo(() => {
     const counts: Record<string, number> = { ALL: allForms.length };
     for (const form of allForms) {
@@ -77,7 +72,6 @@ export function TemplatesView() {
     return counts;
   }, [allForms]);
 
-  // Filter
   const filteredTemplates = useMemo(() => {
     return allForms.filter((tpl) => {
       if (
@@ -88,22 +82,18 @@ export function TemplatesView() {
       }
       if (!searchQuery.trim()) return true;
       const q = searchQuery.toLowerCase().trim();
-      const matchesTitle = tpl.title.toLowerCase().includes(q);
-      const matchesDesc = tpl.description?.toLowerCase().includes(q) ?? false;
-      const matchesCat = tpl.category?.toLowerCase().includes(q) ?? false;
-      return matchesTitle || matchesDesc || matchesCat;
+      return (
+        tpl.title.toLowerCase().includes(q) ||
+        (tpl.description?.toLowerCase().includes(q) ?? false) ||
+        (tpl.category?.toLowerCase().includes(q) ?? false)
+      );
     });
   }, [allForms, selectedCategory, searchQuery]);
 
-  // Sort
   const sortedTemplates = useMemo(() => {
     return [...filteredTemplates].sort((a, b) => {
-      if (sortBy === "popular") {
-        return (b.views ?? 0) - (a.views ?? 0);
-      }
-      if (sortBy === "questions") {
-        return (b.fieldsCount ?? 0) - (a.fieldsCount ?? 0);
-      }
+      if (sortBy === "popular") return (b.views ?? 0) - (a.views ?? 0);
+      if (sortBy === "questions") return (b.fieldsCount ?? 0) - (a.fieldsCount ?? 0);
       return new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime();
     });
   }, [filteredTemplates, sortBy]);
@@ -145,196 +135,172 @@ export function TemplatesView() {
 
   return (
     <div>
-      {/* Hero Header Banner */}
-      <section className="relative overflow-hidden pt-12 pb-12 md:pt-16 md:pb-16 border-b border-border/40 text-center">
-        {/* Subtle Ambient Glow */}
-        <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
-          <div className={`h-[300px] w-[600px] rounded-full ${landingTheme.heroGlow}`} />
+      <PageHero
+        eyebrow="Templates"
+        title={
+          <>
+            Start from a <Marker>ready-made</Marker> form.
+          </>
+        }
+        lead="Test-drive any template live, or clone it to your workspace with one click."
+      >
+        {/* Search */}
+        <div className="relative mx-auto w-full max-w-md">
+          <IconSearch className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <input
+            type="text"
+            placeholder="Search templates by title or keyword"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            aria-label="Search templates"
+            className="h-12 w-full rounded-full bg-white pl-11 pr-11 text-sm text-foreground shadow-sm outline-none ring-1 ring-black/5 placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-foreground"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="absolute right-3 top-1/2 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground"
+              title="Clear search"
+            >
+              <IconX className="size-4" />
+            </button>
+          )}
         </div>
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
-          <Badge
-            variant="outline"
-            className={`mb-4 gap-1.5 px-3 py-1 text-xs font-medium ${landingTheme.badge}`}
-          >
-            <IconSparkles className="size-3.5" />
-            <span>Curated Community Templates</span>
-          </Badge>
+        {/* Categories */}
+        <div className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-2">
+          {TEMPLATE_CATEGORIES.map((cat) => {
+            const selected = selectedCategory === cat.id;
+            const count = folderCounts[cat.id];
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setSelectedCategory(cat.id)}
+                aria-pressed={selected}
+                className={cn(
+                  "inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-colors",
+                  selected
+                    ? "bg-foreground text-background"
+                    : "bg-white/80 text-foreground hover:bg-white",
+                )}
+              >
+                <cat.icon className="size-4" />
+                <span>{cat.label}</span>
+                {count !== undefined && (
+                  <span
+                    className={cn(
+                      "rounded-full px-1.5 text-xs tabular-nums",
+                      selected ? "bg-white/20 text-background" : "bg-secondary text-foreground/70",
+                    )}
+                  >
+                    {count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </PageHero>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
-            Conversational Form <span className={landingTheme.gradientText}>Templates</span>
-          </h1>
-
-          <p className="mt-3.5 max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Jumpstart your data collection with ready-made conversational templates. Test-drive any
-            form live or clone it to your workspace with one click.
+      {/* Grid */}
+      <section className="mx-auto max-w-6xl px-4 pb-8 pt-12 sm:px-6 lg:px-8">
+        <div className="mb-5 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+          <p className="text-sm text-foreground/70">
+            {isLoading ? (
+              "Loading templates…"
+            ) : (
+              <>
+                Showing <strong className="text-foreground">{sortedTemplates.length}</strong> of{" "}
+                <strong className="text-foreground">{allForms.length}</strong> templates
+              </>
+            )}
           </p>
 
-          {/* Search Bar */}
-          <div className="mt-8 w-full max-w-md relative">
-            <IconSearch className="size-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
-            <Input
-              type="text"
-              placeholder="Search templates by title or keyword..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 pr-9 h-11 text-sm bg-card/80 border-border/60 shadow-xs rounded-xl"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground text-xs cursor-pointer"
-                title="Clear search"
-              >
-                <IconX className="size-4" />
-              </button>
-            )}
-          </div>
-
-          {/* Category Tabs */}
-          <div className="mt-6 flex items-center justify-center flex-wrap gap-2">
-            {TEMPLATE_CATEGORIES.map((cat) => {
-              const isSelected = selectedCategory === cat.id;
-              const count = folderCounts[cat.id];
-              const CatIcon = cat.icon;
-
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`text-xs font-medium px-3.5 py-1.5 rounded-xl transition-all cursor-pointer inline-flex items-center gap-1.5 border select-none ${
-                    isSelected
-                      ? `${landingTheme.tabActive} shadow-xs`
-                      : "bg-muted/40 border-border/60 text-muted-foreground hover:bg-muted/70 hover:text-foreground"
-                  }`}
-                >
-                  <CatIcon className="size-3.5" />
-                  <span>{cat.label}</span>
-                  {count !== undefined && (
-                    <span
-                      className={`text-[10px] px-1.5 py-0.2 rounded-full tabular-nums font-mono font-semibold ${
-                        isSelected
-                          ? "bg-primary/20 text-foreground"
-                          : "bg-muted text-muted-foreground"
-                      }`}
-                    >
-                      {count}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Grid Section */}
-      <section className="py-10 md:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Count & Sorting Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6 pb-4 border-b border-border/40 text-xs">
-          <div className="text-muted-foreground">
-            {isLoading ? (
-              <span>Loading templates...</span>
-            ) : (
-              <span>
-                Showing <strong className="text-foreground">{sortedTemplates.length}</strong> of{" "}
-                <strong className="text-foreground">{allForms.length}</strong> available templates
-              </span>
-            )}
-          </div>
-
           <div className="flex items-center gap-2">
-            <span className="text-muted-foreground flex items-center gap-1.5 text-xs font-medium">
-              <IconFilter className={`size-3.5 ${landingTheme.iconColor}`} />
-              <span>Sort by:</span>
-            </span>
+            <span className="text-sm font-medium text-foreground/70">Sort by</span>
             <Select
               value={sortBy}
               onValueChange={(val: "popular" | "questions" | "newest") => setSortBy(val)}
             >
-              <SelectTrigger
-                className={`h-8 w-[145px] text-xs bg-card border-border/70 ${landingTheme.inputFocus}`}
-              >
+              <SelectTrigger className="h-10 w-[160px] rounded-full border-0 bg-card text-sm font-medium shadow-none">
                 <SelectValue placeholder="Sort templates" />
               </SelectTrigger>
-              <SelectContent align="end" className="bg-card border-border/70">
-                <SelectItem value="popular" className="cursor-pointer text-xs">
-                  Most Popular
+              <SelectContent align="end" data-palette="golden" className="rounded-2xl">
+                <SelectItem value="popular" className="cursor-pointer">
+                  Most popular
                 </SelectItem>
-                <SelectItem value="questions" className="cursor-pointer text-xs">
-                  Question Count
+                <SelectItem value="questions" className="cursor-pointer">
+                  Question count
                 </SelectItem>
-                <SelectItem value="newest" className="cursor-pointer text-xs">
-                  Newest First
+                <SelectItem value="newest" className="cursor-pointer">
+                  Newest first
                 </SelectItem>
               </SelectContent>
             </Select>
           </div>
         </div>
 
-        {/* Content */}
-        {isLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="rounded-2xl border border-border/60 bg-card p-5 space-y-4">
-                <Skeleton className="h-5 w-24 rounded-md" />
-                <Skeleton className="h-6 w-3/4" />
-                <Skeleton className="h-10 w-full" />
-                <div className="flex gap-2 pt-2 border-t border-border/40">
-                  <Skeleton className="h-8 flex-1 rounded-xl" />
-                  <Skeleton className="h-8 flex-1 rounded-xl" />
+        <CardSheet>
+          {isLoading ? (
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="space-y-4 rounded-3xl bg-card p-3">
+                  <Skeleton className="aspect-[16/9] w-full rounded-2xl" />
+                  <Skeleton className="h-5 w-3/4" />
+                  <Skeleton className="h-10 w-full" />
+                  <div className="flex gap-2">
+                    <Skeleton className="h-10 flex-1 rounded-full" />
+                    <Skeleton className="h-10 flex-1 rounded-full" />
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        ) : sortedTemplates.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {sortedTemplates.map((tpl) => (
-              <TemplateCard
-                key={tpl.id}
-                template={tpl}
-                onPreview={handleOpenPreview}
-                onUseTemplate={handleUseTemplate}
-                isCloning={cloningId === tpl.id}
-              />
-            ))}
-          </div>
-        ) : (
-          <Card className="flex flex-col items-center justify-center p-12 text-center border-dashed rounded-2xl bg-card/40">
-            <div className="flex size-12 items-center justify-center rounded-2xl bg-muted mb-3 text-muted-foreground">
-              <IconCompass className="size-6" />
+              ))}
             </div>
-            <h3 className="text-base font-bold text-foreground">No matching templates</h3>
-            <p className="mt-1 max-w-sm text-xs text-muted-foreground">
-              No public templates found. Try resetting your search query or selecting a different
-              category.
-            </p>
-            <div className="mt-4 flex gap-2">
-              <Button
-                variant="outline"
-                size="sm"
+          ) : sortedTemplates.length > 0 ? (
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {sortedTemplates.map((tpl) => (
+                <MarketingTemplateCard
+                  key={tpl.id}
+                  template={tpl}
+                  onPreview={handleOpenPreview}
+                  onUseTemplate={handleUseTemplate}
+                  isCloning={cloningId === tpl.id}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="flex flex-col items-center rounded-3xl bg-card px-6 py-16 text-center">
+              <span className="flex size-12 items-center justify-center rounded-xl bg-foreground text-brand">
+                <IconCompass className="size-6" />
+              </span>
+              <h3 className="mt-4 text-lg font-semibold">No matching templates</h3>
+              <p className="mt-1 max-w-sm text-sm text-foreground/70">
+                Try resetting your search or selecting a different category.
+              </p>
+              <button
+                type="button"
                 onClick={() => {
                   setSelectedCategory("ALL");
                   setSearchQuery("");
                 }}
-                className="text-xs"
+                className="mt-5 inline-flex h-10 cursor-pointer items-center rounded-full bg-foreground px-5 text-sm font-semibold text-background hover:opacity-90"
               >
-                Reset Filters
-              </Button>
+                Reset filters
+              </button>
             </div>
-          </Card>
-        )}
+          )}
+        </CardSheet>
       </section>
 
-      {/* In-App Template Preview Sheet */}
+      <CtaSection />
+
       <TemplatePreviewSheet
         template={previewTemplate}
         open={previewOpen}
         onOpenChange={setPreviewOpen}
         onUseTemplate={handleUseTemplate}
         isCloning={cloningId === previewTemplate?.id}
+        palette="golden"
       />
     </div>
   );

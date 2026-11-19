@@ -44,11 +44,11 @@ export function DashboardShortcuts({ onCreateOpen }: DashboardShortcutsProps) {
           className="w-full text-left flex items-center justify-between p-2.5 rounded-xl border border-border/40 bg-muted/20 hover:bg-muted/40 hover:border-lime-500/30 transition-all group cursor-pointer"
         >
           <div className="flex items-center gap-2.5">
-            <div className="flex size-7 items-center justify-center rounded-lg bg-lime-500/10 text-lime-500 dark:text-[#CCFF00] border border-lime-500/20 group-hover:scale-105 transition-transform">
+            <div className="flex size-7 items-center justify-center rounded-lg bg-lime-500/10 text-lime-500 dark:text-brand border border-lime-500/20 group-hover:scale-105 transition-transform">
               <IconPlus className="size-3.5" />
             </div>
             <div>
-              <span className="font-semibold text-xs text-foreground block group-hover:text-lime-700 dark:group-hover:text-[#ccff00] transition-colors">
+              <span className="font-semibold text-xs text-foreground block group-hover:text-lime-700 dark:group-hover:text-brand transition-colors">
                 Create Form from Scratch
               </span>
               <span className="text-[10px] text-muted-foreground block">

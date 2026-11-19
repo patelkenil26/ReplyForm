@@ -3,21 +3,20 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  IconTargetArrow,
-  IconTicket,
-  IconMessageHeart,
+  IconArrowRight,
   IconBriefcase,
   IconCheck,
-  IconArrowRight,
   IconCornerDownLeft,
-  IconStarFilled,
+  IconMessageHeart,
   IconQrcode,
-  IconUpload,
   IconShieldCheck,
+  IconStarFilled,
+  IconTargetArrow,
+  IconTicket,
+  IconUpload,
 } from "@tabler/icons-react";
-import { Badge } from "~/components/ui/badge";
-import { Button } from "~/components/ui/button";
-import { Input } from "~/components/ui/input";
+import { cn } from "~/lib/utils";
+import { Chip, IconTile, SectionHeading } from "~/components/marketing/primitives";
 
 type PersonaKey = "leads" | "events" | "feedback" | "hiring";
 
@@ -37,24 +36,24 @@ const PERSONAS: PersonaData[] = [
   {
     id: "leads",
     icon: IconTargetArrow,
-    tag: "For Marketers & Growth",
-    title: "Lead Gen & Waitlists",
+    tag: "For marketers & growth",
+    title: "Lead gen & waitlists",
     headline: "Replace clunky static lead capture with conversational qualification.",
     description:
-      "Qualify high-intent enterprise prospects 1 question at a time. Verified emails stream directly into your CRM or spreadsheet.",
+      "Qualify high-intent prospects one question at a time. Verified emails stream directly into your CRM or spreadsheet.",
     features: [
       "Custom branded thank-you redirects",
       "Instant email alerts on high-score leads",
       "One-click embed on Webflow, Framer, and Next.js",
     ],
     templateHref: "/templates",
-    templateLabel: "Browse Lead Gen Templates",
+    templateLabel: "Browse lead gen templates",
   },
   {
     id: "events",
     icon: IconTicket,
-    tag: "For Event Organizers",
-    title: "Event RSVPs & Tickets",
+    tag: "For event organizers",
+    title: "Event RSVPs & tickets",
     headline: "Distribute forms via instant links and 1024px print-ready QR codes.",
     description:
       "Cap registrations automatically when capacity is reached. Print designer QR codes on table cards, badges, or venue flyers.",
@@ -64,29 +63,29 @@ const PERSONAS: PersonaData[] = [
       "Mobile-optimized phone check-in experience",
     ],
     templateHref: "/templates",
-    templateLabel: "Browse Event RSVP Templates",
+    templateLabel: "Browse event RSVP templates",
   },
   {
     id: "feedback",
     icon: IconMessageHeart,
-    tag: "For Product & Support",
-    title: "Customer Sentiment & CSAT",
+    tag: "For product & support",
+    title: "Customer sentiment & CSAT",
     headline: "Uncover real customer pain points with frictionless rating flows.",
     description:
       "Gather candid product feedback respondents actually finish. 5-star rating scales and smart single-choice options maximize completion.",
     features: [
       "Visual 5-star rating scales with animated feedback",
-      "Confidential password protection for private betas",
-      "1-Click CSV and automated webhook streaming",
+      "Password protection for private betas",
+      "One-click CSV export",
     ],
     templateHref: "/templates",
-    templateLabel: "Browse Feedback Templates",
+    templateLabel: "Browse feedback templates",
   },
   {
     id: "hiring",
     icon: IconBriefcase,
-    tag: "For People Ops & HR",
-    title: "Candidate & Job Intake",
+    tag: "For people ops & HR",
+    title: "Candidate & job intake",
     headline: "Screen candidates without intimidating multi-page application portals.",
     description:
       "Collect resume uploads, portfolio URLs, and compensation expectations in one modern flow that works beautifully on mobile devices.",
@@ -96,7 +95,7 @@ const PERSONAS: PersonaData[] = [
       "Clean mobile candidate experience with zero login needed",
     ],
     templateHref: "/templates",
-    templateLabel: "Browse Hiring Templates",
+    templateLabel: "Browse hiring templates",
   },
 ];
 
@@ -111,162 +110,137 @@ export function UseCasesSection() {
   const current = PERSONAS.find((p) => p.id === activePersona) ?? PERSONAS[0]!;
 
   return (
-    <section
-      id="use-cases"
-      className="py-20 md:py-28 relative bg-background text-foreground border-t border-border/40"
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
-            Built for how you collect data.
-          </h2>
-          <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
-            Whether you are qualifying inbound leads, running physical event check-ins, or measuring
-            customer sentiment, ChaiForm adapts seamlessly.
-          </p>
-        </div>
+    <section id="use-cases" className="py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Use cases"
+          title="Built for how you collect data."
+          lead="Whether you are qualifying inbound leads, running event check-ins, or measuring customer sentiment, ChaiForm adapts."
+        />
 
-        {/* Persona Tabs Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mb-8">
+        {/* Persona tabs */}
+        <div className="mt-12 grid grid-cols-2 gap-2 lg:grid-cols-4">
           {PERSONAS.map((p) => {
-            const Icon = p.icon;
             const isActive = activePersona === p.id;
             return (
               <button
                 key={p.id}
                 type="button"
                 onClick={() => setActivePersona(p.id)}
-                className={`p-3.5 sm:p-4 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-3 ${
-                  isActive
-                    ? "border-lime-600 dark:border-[#CCFF00] bg-lime-500/10 dark:bg-[#CCFF00]/10 text-foreground shadow-md ring-1 ring-lime-600/30 dark:ring-[#CCFF00]/40"
-                    : "border-border bg-card text-muted-foreground hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 hover:text-foreground shadow-xs"
-                }`}
+                aria-pressed={isActive}
+                className={cn(
+                  "flex cursor-pointer items-center gap-3 rounded-2xl p-3 text-left transition-colors sm:p-4",
+                  isActive ? "bg-foreground text-background" : "bg-secondary hover:bg-secondary/70",
+                )}
               >
-                <div
-                  className={`size-8 rounded-lg flex items-center justify-center shrink-0 ${
-                    isActive
-                      ? "bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D] font-bold"
-                      : "bg-muted text-muted-foreground"
-                  }`}
+                <span
+                  className={cn(
+                    "flex size-9 shrink-0 items-center justify-center rounded-lg",
+                    isActive ? "bg-brand text-brand-ink" : "bg-card text-foreground",
+                  )}
                 >
-                  <Icon className="size-4" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xs font-bold truncate">{p.title}</div>
-                  <div className="text-[10px] text-muted-foreground truncate">{p.tag}</div>
-                </div>
+                  <p.icon className="size-4" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-semibold">{p.title}</span>
+                  <span
+                    className={cn(
+                      "block truncate text-xs",
+                      isActive ? "text-background/65" : "text-muted-foreground",
+                    )}
+                  >
+                    {p.tag}
+                  </span>
+                </span>
               </button>
             );
           })}
         </div>
 
-        {/* Dual-Column Interactive Stage */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center rounded-2xl border border-border/80 bg-card p-6 sm:p-10 shadow-xl relative overflow-hidden">
-          {/* Top Hairline Beam Glow */}
-
-          {/* Left Column: Persona Details & Bullets */}
-          <div className="lg:col-span-5 space-y-5">
-            <Badge
-              variant="outline"
-              className="text-xs font-mono border-lime-600/30 dark:border-[#CCFF00]/30 text-lime-800 dark:text-[#CCFF00] bg-lime-500/10 dark:bg-[#CCFF00]/10"
-            >
+        {/* Stage */}
+        <div className="mt-3 grid items-stretch gap-3 rounded-[2rem] bg-secondary p-3 lg:grid-cols-12">
+          <div className="flex flex-col rounded-3xl bg-card p-6 sm:p-8 lg:col-span-5">
+            <Chip className="self-start">
+              <current.icon className="size-3.5" />
               {current.tag}
-            </Badge>
-
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight leading-snug">
+            </Chip>
+            <h3 className="mt-5 text-balance text-2xl font-semibold leading-snug sm:text-3xl">
               {current.headline}
             </h3>
+            <p className="mt-3 leading-relaxed text-foreground/70">{current.description}</p>
 
-            <p className="text-sm text-muted-foreground leading-relaxed">{current.description}</p>
-
-            <div className="space-y-2.5 pt-2 border-t border-border/60">
+            <ul className="mt-6 space-y-3 border-t border-border pt-6">
               {current.features.map((feat) => (
-                <div key={feat} className="flex items-start gap-2.5 text-xs text-foreground/90">
-                  <div className="size-4 rounded-full bg-lime-500/15 dark:bg-[#CCFF00]/15 text-lime-800 dark:text-[#CCFF00] flex items-center justify-center shrink-0 mt-0.5">
-                    <IconCheck className="size-2.5 stroke-[3]" />
-                  </div>
-                  <span>{feat}</span>
-                </div>
+                <li key={feat} className="flex items-start gap-2.5 text-sm">
+                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand text-brand-ink">
+                    <IconCheck className="size-3 stroke-[3]" />
+                  </span>
+                  <span className="text-foreground/80">{feat}</span>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            <div className="pt-3">
-              <Button
-                asChild
-                size="sm"
-                className="bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D] hover:bg-lime-700 dark:hover:bg-[#b8e600] font-bold text-xs gap-1.5 cursor-pointer shadow-md"
+            <div className="mt-auto pt-8">
+              <Link
+                href={current.templateHref}
+                className="group inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-semibold text-background transition-transform hover:scale-[1.02]"
               >
-                <Link href={current.templateHref}>
-                  <span>{current.templateLabel}</span>
-                  <IconArrowRight className="size-3.5" />
-                </Link>
-              </Button>
+                {current.templateLabel}
+                <IconArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
             </div>
           </div>
 
-          {/* Right Column: LIVING ANIMATED FORM SIMULATOR */}
-          <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-border/80 bg-card p-6 sm:p-8 shadow-xl relative min-h-[360px] flex flex-col justify-between">
-              {/* Form Window Bar */}
-              <div className="flex items-center justify-between pb-4 border-b border-border/60 text-xs font-mono">
-                <div className="flex items-center gap-2">
-                  <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-muted-foreground uppercase text-[11px] font-semibold">
-                    LIVE CONVERSATIONAL SIMULATOR
+          {/* Simulator on a gold panel */}
+          <div className="gold-panel flex items-center rounded-3xl p-4 sm:p-8 lg:col-span-7">
+            <div className="flex min-h-[340px] w-full flex-col justify-between rounded-2xl bg-card p-5 shadow-[0_30px_60px_-30px_rgba(60,40,0,0.45)] sm:p-7">
+              <div>
+                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-1.5 font-medium">
+                    <span className="size-1.5 rounded-full bg-emerald-500" />
+                    Live preview
                   </span>
+                  <span>Question 1 of 3</span>
                 </div>
-                <span className="text-[11px] text-lime-800 dark:text-[#CCFF00] font-bold">
-                  {activePersona.toUpperCase()} • STEP 1 OF 3
-                </span>
+                <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-secondary">
+                  <div className="h-full w-1/3 rounded-full bg-foreground" />
+                </div>
               </div>
 
-              {/* Progress Line */}
-              <div className="w-full bg-muted h-1 rounded-full overflow-hidden mt-3 border border-border/40">
-                <div className="bg-lime-600 dark:bg-[#CCFF00] h-full w-[33%]" />
-              </div>
-
-              {/* SIMULATED QUESTION FOR PERSONA 1: LEADS */}
               {activePersona === "leads" && (
-                <div className="my-auto py-6 space-y-4">
-                  <div className="space-y-1">
-                    <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-lime-800 dark:text-[#CCFF00]">
-                      01 <IconArrowRight className="size-3" />
-                    </span>
-                    <h4 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
-                      Where should we dispatch your enterprise growth playbook?
+                <div className="space-y-4 py-6">
+                  <div>
+                    <h4 className="text-xl font-semibold leading-snug sm:text-2xl">
+                      Where should we send your growth playbook?
                     </h4>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="mt-1 text-sm text-muted-foreground">
                       We’ll verify your email and send instant access.
                     </p>
                   </div>
-
-                  <div className="pt-2">
-                    <div className="relative">
-                      <Input
-                        value={leadEmail}
-                        onChange={(e) => setLeadEmail(e.target.value)}
-                        placeholder="work.email@company.com"
-                        className="h-12 text-sm px-4 rounded-xl border-border bg-background font-mono text-foreground focus-visible:ring-lime-600/40 dark:focus-visible:ring-[#CCFF00]/40"
-                      />
-                      <span className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 text-[11px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded font-semibold">
-                        <IconShieldCheck className="size-3" />
-                        <span>Valid format</span>
-                      </span>
-                    </div>
+                  <div className="relative">
+                    <input
+                      value={leadEmail}
+                      onChange={(e) => setLeadEmail(e.target.value)}
+                      placeholder="work.email@company.com"
+                      aria-label="Work email"
+                      className="h-12 w-full rounded-xl bg-secondary px-4 pr-36 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-foreground"
+                    />
+                    <span className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-semibold text-emerald-700 sm:inline-flex">
+                      <IconShieldCheck className="size-3" />
+                      Valid format
+                    </span>
                   </div>
-
-                  <div className="flex items-center gap-3 pt-2">
+                  <div className="flex items-center gap-3">
                     <button
                       type="button"
-                      className="h-9 px-4 rounded-lg bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D] font-bold text-xs flex items-center gap-1.5 cursor-pointer hover:bg-lime-700 dark:hover:bg-[#b8e600] transition-colors shadow-xs"
+                      className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-foreground px-5 text-sm font-semibold text-background"
                     >
-                      <span>Continue</span>
-                      <IconCornerDownLeft className="size-3.5" />
+                      Continue
+                      <IconCornerDownLeft className="size-4" />
                     </button>
-                    <span className="text-xs font-mono text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       press{" "}
-                      <kbd className="px-1 py-0.5 rounded bg-muted border border-border text-[10px] text-foreground font-mono">
+                      <kbd className="rounded bg-secondary px-1.5 py-0.5 text-foreground">
                         Enter ↵
                       </kbd>
                     </span>
@@ -274,141 +248,117 @@ export function UseCasesSection() {
                 </div>
               )}
 
-              {/* SIMULATED QUESTION FOR PERSONA 2: EVENTS */}
               {activePersona === "events" && (
-                <div className="my-auto py-6 space-y-4">
-                  <div className="space-y-1">
-                    <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-lime-800 dark:text-[#CCFF00]">
-                      01 <IconArrowRight className="size-3" />
-                    </span>
-                    <h4 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
-                      Select your VIP pass quantity for FounderSummit 2026:
+                <div className="space-y-4 py-6">
+                  <div>
+                    <h4 className="text-xl font-semibold leading-snug sm:text-2xl">
+                      How many passes for FounderSummit 2026?
                     </h4>
-                    <p className="text-xs text-muted-foreground">
-                      Passes include instant high-res QR code badge for mobile venue check-in.
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Passes include a QR code badge for mobile venue check-in.
                     </p>
                   </div>
-
-                  <div className="flex items-center gap-4 pt-2">
-                    <div className="flex items-center rounded-xl border border-border bg-muted/40 p-1 font-mono">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex items-center rounded-full bg-secondary p-1">
                       <button
                         type="button"
+                        aria-label="Fewer passes"
                         onClick={() => setEventTickets(Math.max(1, eventTickets - 1))}
-                        className="size-9 rounded-lg hover:bg-muted text-foreground font-bold flex items-center justify-center cursor-pointer"
+                        className="flex size-9 cursor-pointer items-center justify-center rounded-full text-lg font-semibold hover:bg-card"
                       >
-                        -
+                        −
                       </button>
-                      <span className="w-12 text-center text-sm font-bold text-lime-800 dark:text-[#CCFF00]">
+                      <span className="w-10 text-center text-sm font-semibold tabular-nums">
                         {eventTickets}
                       </span>
                       <button
                         type="button"
+                        aria-label="More passes"
                         onClick={() => setEventTickets(Math.min(10, eventTickets + 1))}
-                        className="size-9 rounded-lg hover:bg-muted text-foreground font-bold flex items-center justify-center cursor-pointer"
+                        className="flex size-9 cursor-pointer items-center justify-center rounded-full text-lg font-semibold hover:bg-card"
                       >
                         +
                       </button>
                     </div>
-
-                    <div className="flex items-center gap-2 p-2 px-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-mono font-semibold">
+                    <Chip className="bg-brand/25 px-3 py-2 text-sm text-foreground">
                       <IconQrcode className="size-4" />
-                      <span>Print QR Badge Auto-Generated</span>
-                    </div>
+                      QR badge generated
+                    </Chip>
                   </div>
-
-                  <div className="flex items-center gap-1.5 text-[11px] font-mono text-muted-foreground pt-1">
-                    <IconCheck className="size-3 text-emerald-500 stroke-[3]" />
-                    <span>Hard Capacity Limit: Form auto-locks when 150 passes are claimed.</span>
-                  </div>
+                  <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <IconCheck className="size-3.5 text-emerald-600" />
+                    Hard capacity limit: the form locks when 150 passes are claimed.
+                  </p>
                 </div>
               )}
 
-              {/* SIMULATED QUESTION FOR PERSONA 3: FEEDBACK */}
               {activePersona === "feedback" && (
-                <div className="my-auto py-6 space-y-4">
-                  <div className="space-y-1">
-                    <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-lime-800 dark:text-[#CCFF00]">
-                      01 <IconArrowRight className="size-3" />
-                    </span>
-                    <h4 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
-                      How intuitive was your experience using our API docs?
+                <div className="space-y-4 py-6">
+                  <div>
+                    <h4 className="text-xl font-semibold leading-snug sm:text-2xl">
+                      How intuitive were our API docs?
                     </h4>
-                    <p className="text-xs text-muted-foreground">
-                      Click a star rating or press keyboard shortcut 1 to 5:
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Click a star rating or press 1 to 5.
                     </p>
                   </div>
-
-                  <div className="flex items-center gap-3 py-3">
+                  <div className="flex items-center gap-2 py-1">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button
                         key={star}
                         type="button"
+                        aria-label={`${star} star${star > 1 ? "s" : ""}`}
                         onClick={() => setFeedbackRating(star)}
-                        className={`p-3 rounded-xl border transition-all cursor-pointer hover:scale-110 ${
+                        className={cn(
+                          "cursor-pointer rounded-xl p-2.5 transition-transform hover:scale-110",
                           star <= feedbackRating
-                            ? "border-amber-500/50 bg-amber-500/15 text-amber-500 dark:text-amber-400"
-                            : "border-border bg-muted/40 text-muted-foreground"
-                        }`}
+                            ? "bg-brand text-brand-ink"
+                            : "bg-secondary text-muted-foreground",
+                        )}
                       >
                         <IconStarFilled className="size-6 sm:size-7" />
                       </button>
                     ))}
                   </div>
-
-                  <div className="flex items-center gap-2 text-xs font-mono">
-                    <span className="font-bold text-lime-800 dark:text-[#CCFF00]">
-                      Score: {feedbackRating}.0 / 5.0
-                    </span>
-                    <span className="text-muted-foreground/30">•</span>
-                    <span className="text-muted-foreground">
-                      Responses exported directly to Google Sheets
-                    </span>
-                  </div>
+                  <p className="text-sm">
+                    <span className="font-semibold">Score: {feedbackRating}.0 / 5.0</span>
+                    <span className="text-muted-foreground"> · exportable as CSV</span>
+                  </p>
                 </div>
               )}
 
-              {/* SIMULATED QUESTION FOR PERSONA 4: HIRING */}
               {activePersona === "hiring" && (
-                <div className="my-auto py-6 space-y-4">
-                  <div className="space-y-1">
-                    <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-lime-800 dark:text-[#CCFF00]">
-                      01 <IconArrowRight className="size-3" />
-                    </span>
-                    <h4 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
-                      Drop your resume or GitHub / Portfolio URL:
+                <div className="space-y-4 py-6">
+                  <div>
+                    <h4 className="text-xl font-semibold leading-snug sm:text-2xl">
+                      Drop your resume or portfolio URL
                     </h4>
-                    <p className="text-xs text-muted-foreground">
-                      Accepts PDF, DOCX, or direct portfolio web links.
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Accepts PDF, DOCX, or direct portfolio links.
                     </p>
                   </div>
-
-                  <div className="rounded-xl border border-dashed border-border bg-muted/30 p-5 text-center space-y-2 hover:border-lime-600/50 dark:hover:border-[#CCFF00]/50 transition-colors cursor-pointer">
-                    <div className="size-10 rounded-full bg-lime-500/10 dark:bg-[#CCFF00]/10 text-lime-800 dark:text-[#CCFF00] flex items-center justify-center mx-auto">
+                  <div className="rounded-2xl border border-dashed border-foreground/25 bg-secondary p-5 text-center">
+                    <span className="mx-auto flex size-10 items-center justify-center rounded-full bg-foreground text-brand">
                       <IconUpload className="size-5" />
-                    </div>
-                    <div className="text-xs font-semibold text-foreground">
+                    </span>
+                    <p className="mt-2 text-sm font-semibold">
                       sarah_patel_fullstack_cv.pdf{" "}
-                      <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-mono font-bold">
-                        (1.4 MB) <IconCheck className="size-3 stroke-[3]" />
+                      <span className="inline-flex items-center gap-1 text-emerald-700">
+                        (1.4 MB) <IconCheck className="size-3.5 stroke-[3]" />
                       </span>
-                    </div>
-                    <div className="text-[11px] text-muted-foreground">
-                      Click to replace file or paste your portfolio URL below
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-1.5 text-[11px] font-mono text-muted-foreground">
-                    <IconCheck className="size-3 text-emerald-500 stroke-[3]" />
-                    <span>Candidate PII securely stored with privacy-first encryption</span>
+                    </p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      Click to replace the file or paste a portfolio URL
+                    </p>
                   </div>
                 </div>
               )}
 
-              {/* Bottom Simulator Bar */}
-              <div className="pt-4 border-t border-border/60 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
-                <span>PRESS 1-9 OR TAB TO NAVIGATE</span>
-                <span className="text-lime-800 dark:text-[#CCFF00] font-bold">
-                  CHAIFORM v2.0 ENGINE
+              <div className="flex items-center justify-between border-t border-border pt-4 text-xs text-muted-foreground">
+                <span>Press 1-9 or Tab to navigate</span>
+                <span className="inline-flex items-center gap-1.5 font-medium text-foreground/70">
+                  <IconTile icon={current.icon} className="size-5 rounded-md [&_svg]:size-3" />
+                  {current.title}
                 </span>
               </div>
             </div>

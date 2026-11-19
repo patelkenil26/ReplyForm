@@ -36,7 +36,7 @@ export function DashboardQuota({
       className={`p-4 sm:p-5 rounded-2xl border ${landingTheme.cardBg} ${landingTheme.cardBorderHover} relative overflow-hidden transition-all`}
     >
       {/* Subtle Ambient Background Highlight */}
-      <div className="pointer-events-none absolute -top-12 -right-12 size-32 rounded-full bg-lime-500/10 dark:bg-[#CCFF00]/10 blur-2xl -z-10" />
+      <div className="pointer-events-none absolute -top-12 -right-12 size-32 rounded-full bg-lime-500/10 dark:bg-brand/10 blur-2xl -z-10" />
 
       {/* Header */}
       <div className="flex items-center justify-between mb-4">

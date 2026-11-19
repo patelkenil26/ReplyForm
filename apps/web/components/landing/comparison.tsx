@@ -120,24 +120,24 @@ export function ComparisonSection() {
           </div>
 
           {/* Card B: The ChaiForm Conversational Flow */}
-          <div className="rounded-2xl border-2 border-lime-600/40 dark:border-[#CCFF00]/50 bg-gradient-to-b from-primary/[0.08] via-card to-card p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-2xl shadow-primary/10">
+          <div className="rounded-2xl border-2 border-lime-600/40 dark:border-brand/50 bg-gradient-to-b from-primary/[0.08] via-card to-card p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-2xl shadow-primary/10">
             {/* Top Chamfered Light Sheen */}
 
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-border/60">
                 <div className="flex items-center gap-2">
-                  <span className="size-2.5 rounded-full bg-lime-600 dark:bg-[#CCFF00] animate-pulse" />
-                  <span className="font-mono text-xs font-bold text-lime-800 dark:text-[#CCFF00] uppercase tracking-wider">
+                  <span className="size-2.5 rounded-full bg-lime-600 dark:bg-brand animate-pulse" />
+                  <span className="font-mono text-xs font-bold text-lime-800 dark:text-brand uppercase tracking-wider">
                     ChaiForm 2.0 Conversational Flow
                   </span>
                 </div>
-                <IconMoodSmile className="size-5 text-lime-700 dark:text-[#CCFF00]" />
+                <IconMoodSmile className="size-5 text-lime-700 dark:text-brand" />
               </div>
 
               {/* Mockup of fluid conversational card */}
-              <div className="mt-6 rounded-xl border border-lime-600/30 dark:border-[#CCFF00]/30 bg-card p-5 space-y-3 pointer-events-none shadow-md">
+              <div className="mt-6 rounded-xl border border-lime-600/30 dark:border-brand/30 bg-card p-5 space-y-3 pointer-events-none shadow-md">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1 text-xs font-mono text-lime-800 dark:text-[#CCFF00] font-bold">
+                  <span className="inline-flex items-center gap-1 text-xs font-mono text-lime-800 dark:text-brand font-bold">
                     1 <IconArrowRight className="size-3" />
                   </span>
                   <div className="text-sm font-bold text-foreground">
@@ -145,11 +145,11 @@ export function ComparisonSection() {
                   </div>
                 </div>
                 <div className="space-y-1.5 pt-1">
-                  <div className="h-8 rounded-lg border border-lime-600/30 dark:border-[#CCFF00]/40 bg-lime-500/10 dark:bg-[#CCFF00]/10 px-3 flex items-center justify-between">
+                  <div className="h-8 rounded-lg border border-lime-600/30 dark:border-brand/40 bg-lime-500/10 dark:bg-brand/10 px-3 flex items-center justify-between">
                     <span className="text-xs font-medium text-foreground">
                       A. Automate inbound lead intake
                     </span>
-                    <span className="text-[10px] font-mono text-lime-800 dark:text-[#CCFF00] flex items-center gap-1 font-bold">
+                    <span className="text-[10px] font-mono text-lime-800 dark:text-brand flex items-center gap-1 font-bold">
                       SELECTED <IconCornerDownLeft className="size-3" />
                     </span>
                   </div>
@@ -164,9 +164,7 @@ export function ComparisonSection() {
                     Press Enter <IconCornerDownLeft className="size-3 text-muted-foreground" /> to
                     continue
                   </span>
-                  <span className="text-lime-800 dark:text-[#CCFF00] font-semibold">
-                    Step 1 of 3
-                  </span>
+                  <span className="text-lime-800 dark:text-brand font-semibold">Step 1 of 3</span>
                 </div>
               </div>
             </div>
@@ -195,7 +193,7 @@ export function ComparisonSection() {
             <div className="grid grid-cols-12 bg-muted/50 p-4 border-b border-border/60 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
               <div className="col-span-4">Capability</div>
               <div className="col-span-4 text-rose-500">Traditional Forms</div>
-              <div className="col-span-4 text-lime-800 dark:text-[#CCFF00]">ChaiForm 2.0</div>
+              <div className="col-span-4 text-lime-800 dark:text-brand">ChaiForm 2.0</div>
             </div>
 
             <div className="divide-y divide-border/60">

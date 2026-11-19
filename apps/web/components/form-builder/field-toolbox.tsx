@@ -207,7 +207,7 @@ export function FieldToolbox({ onAddField }: FieldToolboxProps) {
             onClick={() => setSelectedCategory(cat.id)}
             className={`px-2 py-0.5 rounded-md text-[10px] font-medium transition-colors cursor-pointer select-none ${
               selectedCategory === cat.id
-                ? "bg-lime-500/15 text-lime-700 dark:text-[#ccff00] border border-lime-600/30 dark:border-[#ccff00]/30 font-semibold shadow-2xs"
+                ? "bg-lime-500/15 text-lime-700 dark:text-brand border border-lime-600/30 dark:border-brand/30 font-semibold shadow-2xs"
                 : "bg-muted/40 text-muted-foreground hover:text-foreground border border-transparent hover:bg-muted/60"
             }`}
           >

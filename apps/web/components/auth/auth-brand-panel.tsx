@@ -2,218 +2,131 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  IconBolt,
-  IconTrendingUp,
-  IconArrowRight,
-  IconCornerDownLeft,
-  IconStarFilled,
-  IconDeviceLaptop,
-} from "@tabler/icons-react";
+import { IconArrowRight, IconCornerDownLeft } from "@tabler/icons-react";
 import { ChaiFormLogo } from "~/components/brand/chaiform-logo";
-import { Badge } from "~/components/ui/badge";
+import { Marker } from "~/components/marketing/primitives";
+import { cn } from "~/lib/utils";
 
 export interface AuthBrandPanelProps {
   headline?: React.ReactNode;
   subtitle?: string;
 }
 
+const OPTIONS = [
+  {
+    id: "leads",
+    key: "A",
+    title: "Lead capture & waitlist",
+    desc: "Step-by-step qualification instead of a static form",
+  },
+  {
+    id: "events",
+    key: "B",
+    title: "Event RSVP & tickets",
+    desc: "Print-ready QR codes with hard capacity limits",
+  },
+  {
+    id: "feedback",
+    key: "C",
+    title: "Customer feedback & CSAT",
+    desc: "Star ratings people actually finish",
+  },
+] as const;
+
+const CHIPS = ["14 question types", "8 themes", "Embed & CSV export"];
+
+/** Left half of every auth page: cream -> gold panel with a small interactive form preview. */
 export function AuthBrandPanel({
   headline = (
     <>
-      Conversational forms that{" "}
-      <span className="text-lime-800 dark:text-[#CCFF00]">convert 3.4× higher</span>
+      Forms people <Marker>enjoy filling in.</Marker>
     </>
   ),
   subtitle = "Drag and drop your questions, share a link or QR code, and review every response in one place.",
 }: AuthBrandPanelProps) {
-  // Visual interactive choice preview
-  const [selectedGoal, setSelectedGoal] = useState<"leads" | "events" | "feedback">("leads");
+  const [selected, setSelected] = useState<(typeof OPTIONS)[number]["id"]>("leads");
 
   return (
-    <div className="hidden lg:flex lg:col-span-6 xl:col-span-7 flex-col justify-between p-5 xl:p-6 rounded-2xl sm:rounded-3xl border border-border/80 backdrop-blur-2xl relative overflow-hidden h-full min-h-0 shadow-2xl bg-card">
-      {/* Top Hairline Beam Glow */}
+    <div className="gold-panel relative hidden h-full flex-col justify-between overflow-hidden rounded-[2rem] p-8 xl:p-12 lg:flex">
+      <Link href="/" className="inline-flex w-fit items-center gap-2.5">
+        <ChaiFormLogo size={32} priority />
+        <span className="text-xl font-semibold tracking-tight text-foreground">ChaiForm</span>
+      </Link>
 
-      {/* Header & Narrative */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <Link href="/" className="inline-flex items-center gap-2 group">
-            <ChaiFormLogo
-              size={28}
-              priority
-              className="transition-transform duration-200 group-hover:scale-105"
-            />
-            <span className="text-lg font-extrabold tracking-tight text-foreground">ChaiForm</span>
-            <Badge
-              variant="outline"
-              className="text-[10px] font-mono border-lime-600/30 dark:border-[#CCFF00]/30 text-lime-800 dark:text-[#CCFF00] bg-lime-500/10 dark:bg-[#CCFF00]/10 px-1.5 py-0 font-bold"
-            >
-              v2.4
-            </Badge>
-          </Link>
+      <div className="my-8">
+        <h2 className="max-w-xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-foreground xl:text-5xl">
+          {headline}
+        </h2>
+        <p className="mt-4 max-w-md text-lg leading-relaxed text-foreground/75">{subtitle}</p>
 
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground bg-muted/60 px-2 py-0.5 rounded-full border border-border/60">
-            <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Interactive Preview</span>
-          </span>
-        </div>
-
-        <div className="space-y-1">
-          <h2 className="text-xl xl:text-2xl font-extrabold tracking-tight text-foreground leading-snug">
-            {headline}
-          </h2>
-          <p className="text-xs text-muted-foreground leading-relaxed max-w-lg">{subtitle}</p>
-        </div>
-
-        {/* LIVING CONVERSATIONAL FORM RUNNER PREVIEW CARD */}
-        <div className="rounded-xl border border-border/90 bg-card/95 p-3.5 sm:p-4 shadow-lg relative overflow-hidden">
-          {/* Card Window Header */}
-          <div className="flex items-center justify-between pb-2 border-b border-border/60 text-xs font-mono">
-            <div className="flex items-center gap-2">
-              <span className="size-2 rounded-full bg-lime-600 dark:bg-[#CCFF00] animate-pulse" />
-              <span className="text-muted-foreground uppercase text-[10px] font-semibold">
-                CONVERSATIONAL ENGINE
-              </span>
-            </div>
-            <span className="text-[10px] font-mono text-lime-800 dark:text-[#CCFF00] font-bold">
-              STEP 1 OF 3 • 100% FLUID
+        <div className="mt-8 max-w-lg rounded-3xl bg-card p-5 shadow-[0_30px_60px_-30px_rgba(60,40,0,0.45)]">
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <span className="size-1.5 rounded-full bg-emerald-500" />
+              Live preview
             </span>
+            <span>Question 1 of 3</span>
+          </div>
+          <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-secondary">
+            <div className="h-full w-[38%] rounded-full bg-foreground" />
           </div>
 
-          {/* Progress Bar */}
-          <div className="w-full bg-muted h-1 rounded-full overflow-hidden mt-2">
-            <div className="bg-lime-600 dark:bg-[#CCFF00] h-full w-[45%]" />
-          </div>
+          <h3 className="mt-5 flex items-center gap-1.5 text-lg font-semibold leading-snug">
+            <span className="text-sm text-muted-foreground">1</span>
+            <IconArrowRight className="size-3.5 text-muted-foreground" />
+            What are you launching today?
+          </h3>
 
-          {/* Interactive Question */}
-          <div className="py-2.5 space-y-2">
-            <div className="space-y-0.5">
-              <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-lime-800 dark:text-[#CCFF00]">
-                01 <IconArrowRight className="size-2.5" />
-              </span>
-              <h3 className="text-sm sm:text-base font-bold text-foreground tracking-tight">
-                What type of form are you launching today?
-              </h3>
-            </div>
-
-            {/* Options List */}
-            <div className="space-y-1.5 pt-0.5">
-              {[
-                {
-                  id: "leads" as const,
-                  key: "A",
-                  title: "Lead Capture & Waitlist",
-                  desc: "Replace static landing page inputs with step-by-step qualification",
-                },
-                {
-                  id: "events" as const,
-                  key: "B",
-                  title: "Live Event RSVP & Tickets",
-                  desc: "Generate 1024px print-ready QR codes with hard capacity limits",
-                },
-                {
-                  id: "feedback" as const,
-                  key: "C",
-                  title: "Customer CSAT & Feedback",
-                  desc: "Uncover candid sentiment with animated 5-star rating scales",
-                },
-              ].map((opt) => {
-                const isSelected = selectedGoal === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => setSelectedGoal(opt.id)}
-                    className={`w-full flex items-center justify-between p-2 rounded-lg border text-left text-xs transition-all cursor-pointer ${
-                      isSelected
-                        ? "border-lime-600 dark:border-[#CCFF00] bg-lime-500/10 dark:bg-[#CCFF00]/10 text-foreground ring-1 ring-lime-600/30 dark:ring-[#CCFF00]/40 shadow-xs"
-                        : "border-border/80 bg-muted/30 hover:border-lime-600/30 dark:hover:border-[#CCFF00]/30 hover:bg-muted/50 text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span
-                        className={`size-5 rounded-md flex items-center justify-center font-mono text-[11px] font-bold shrink-0 ${
-                          isSelected
-                            ? "bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D]"
-                            : "bg-muted border border-border text-foreground"
-                        }`}
-                      >
-                        {opt.key}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="font-semibold text-foreground text-xs truncate">
-                          {opt.title}
-                        </div>
-                        <div className="text-[10px] text-muted-foreground truncate">{opt.desc}</div>
-                      </div>
-                    </div>
-                    {isSelected && (
-                      <span className="inline-flex items-center gap-1 text-[9px] font-mono text-lime-800 dark:text-[#CCFF00] font-bold shrink-0 ml-2">
-                        <span>SELECTED</span>
-                        <IconCornerDownLeft className="size-2.5" />
-                      </span>
+          <div className="mt-4 space-y-2">
+            {OPTIONS.map((opt) => {
+              const on = selected === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setSelected(opt.id)}
+                  aria-pressed={on}
+                  className={cn(
+                    "flex w-full cursor-pointer items-center gap-3 rounded-2xl p-3 text-left transition-colors",
+                    on ? "bg-foreground text-background" : "bg-secondary hover:bg-secondary/70",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "flex size-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold",
+                      on ? "bg-brand text-brand-ink" : "bg-card text-foreground",
                     )}
-                  </button>
-                );
-              })}
-            </div>
+                  >
+                    {opt.key}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-semibold">{opt.title}</span>
+                    <span
+                      className={cn(
+                        "block truncate text-xs",
+                        on ? "text-background/65" : "text-muted-foreground",
+                      )}
+                    >
+                      {opt.desc}
+                    </span>
+                  </span>
+                  {on && <IconCornerDownLeft className="size-4 shrink-0 text-brand" />}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
 
-      {/* Bottom Proof Strip & Metric Bento */}
-      <div className="space-y-2.5 pt-3">
-        {/* Metric Grid */}
-        <div className="grid grid-cols-3 gap-2">
-          <div className="p-2 sm:p-2.5 rounded-lg border border-border/80 bg-card/60 backdrop-blur-md">
-            <div className="flex items-center gap-1 text-lime-800 dark:text-[#CCFF00] font-mono text-sm sm:text-base font-extrabold">
-              <IconTrendingUp className="size-3.5 text-emerald-500" />
-              <span>14</span>
-            </div>
-            <div className="text-[10px] text-muted-foreground">Question types</div>
-          </div>
-
-          <div className="p-2 sm:p-2.5 rounded-lg border border-border/80 bg-card/60 backdrop-blur-md">
-            <div className="flex items-center gap-1 text-lime-800 dark:text-[#CCFF00] font-mono text-sm sm:text-base font-extrabold">
-              <IconBolt className="size-3.5 text-amber-500" />
-              <span>8</span>
-            </div>
-            <div className="text-[10px] text-muted-foreground">Themes</div>
-          </div>
-
-          <div className="p-2 sm:p-2.5 rounded-lg border border-border/80 bg-card/60 backdrop-blur-md">
-            <div className="flex items-center gap-1 text-lime-800 dark:text-[#CCFF00] font-mono text-sm sm:text-base font-extrabold">
-              <IconDeviceLaptop className="size-3.5 text-blue-500" />
-              <span>1-Click</span>
-            </div>
-            <div className="text-[10px] text-muted-foreground">Embed &amp; Sync</div>
-          </div>
-        </div>
-
-        {/* Customer Social Proof Pill */}
-        <div className="flex items-center justify-between p-2 rounded-lg border border-border/70 bg-muted/40 text-xs">
-          <div className="flex items-center gap-2">
-            <div className="flex -space-x-1">
-              <span className="size-5 rounded-full bg-lime-600/30 border border-background text-[9px] font-bold flex items-center justify-center text-foreground">
-                AP
-              </span>
-              <span className="size-5 rounded-full bg-amber-500/30 border border-background text-[9px] font-bold flex items-center justify-center text-foreground">
-                MK
-              </span>
-              <span className="size-5 rounded-full bg-blue-500/30 border border-background text-[9px] font-bold flex items-center justify-center text-foreground">
-                JL
-              </span>
-            </div>
-            <span className="text-[10px] text-muted-foreground">
-              Loved by <strong className="text-foreground">2,400+</strong> product teams
-            </span>
-          </div>
-          <div className="flex items-center gap-0.5 text-amber-500">
-            {[1, 2, 3, 4, 5].map((i) => (
-              <IconStarFilled key={i} className="size-2.5" />
-            ))}
-          </div>
-        </div>
+      <div className="flex flex-wrap gap-2">
+        {CHIPS.map((c) => (
+          <span
+            key={c}
+            className="rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-foreground shadow-sm"
+          >
+            {c}
+          </span>
+        ))}
       </div>
     </div>
   );

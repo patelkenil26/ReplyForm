@@ -39,6 +39,8 @@ export interface TemplatePreviewSheetProps {
   onOpenChange: (open: boolean) => void;
   onUseTemplate: (templateId: string) => Promise<void>;
   isCloning: boolean;
+  /** Marketing pages pass "golden" so this portal-rendered sheet follows their theme. */
+  palette?: "golden";
 }
 
 export function getCategoryMeta(category?: string | null) {
@@ -90,6 +92,7 @@ export function TemplatePreviewSheet({
   onOpenChange,
   onUseTemplate,
   isCloning,
+  palette,
 }: TemplatePreviewSheetProps) {
   const formId = template?.id || "";
   const { fields, isLoading: isFieldsLoading } = useGetFields(formId);
@@ -110,6 +113,7 @@ export function TemplatePreviewSheet({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
+        data-palette={palette}
         side="right"
         className="w-full sm:max-w-xl p-0 flex flex-col bg-background border-l border-border/80 shadow-2xl"
       >
@@ -223,7 +227,10 @@ export function TemplatePreviewSheet({
                       <span className="text-xs sm:text-sm font-semibold text-foreground block leading-snug">
                         {field.label}
                         {field.isRequired && (
-                          <span className="text-rose-400 ml-1" title="Required field">
+                          <span
+                            className="text-rose-700 dark:text-rose-400 ml-1"
+                            title="Required field"
+                          >
                             *
                           </span>
                         )}

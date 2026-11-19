@@ -70,21 +70,19 @@ export function CodeEditorWindow({
 
   return (
     <div
-      className={`rounded-2xl border border-border/80 bg-card shadow-2xl overflow-hidden relative ${className}`}
+      className={`rounded-3xl bg-card shadow-[0_30px_60px_-30px_rgba(60,40,0,0.45)] overflow-hidden relative ${className}`}
     >
       {/* Top Chamfered Light Sheen */}
 
       {/* Top Bar with Platform Switcher */}
-      <div className="flex flex-wrap items-center justify-between p-3.5 sm:p-4 border-b border-border/80 bg-muted/40 gap-3 backdrop-blur-md">
+      <div className="flex flex-wrap items-center justify-between p-3.5 sm:p-4 border-b border-border bg-card gap-3">
         <div className="flex items-center gap-2">
-          <TitleIcon className="size-4 text-lime-800 dark:text-[#CCFF00]" />
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
-            {title}
-          </span>
+          <TitleIcon className="size-4 text-foreground" />
+          <span className="text-sm font-semibold text-foreground">{title}</span>
         </div>
 
         {/* Tab Switcher Pills */}
-        <div className="flex items-center p-1 rounded-xl bg-card border border-border/70 text-xs">
+        <div className="flex items-center gap-1 p-1 rounded-full bg-secondary text-xs">
           {tabs.map((tab) => {
             const isActive = tab.id === activeTab.id;
             return (
@@ -92,9 +90,9 @@ export function CodeEditorWindow({
                 key={tab.id}
                 type="button"
                 onClick={() => onTabChange(tab.id)}
-                className={`px-3 py-1.5 rounded-lg font-mono text-xs transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   isActive
-                    ? "bg-gradient-to-r from-lime-600 to-emerald-600 dark:from-[#CCFF00] dark:to-[#B8E600] text-white dark:text-[#0A0B0D] font-bold shadow-xs"
+                    ? "bg-foreground text-background"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -108,7 +106,7 @@ export function CodeEditorWindow({
         <Button
           size="sm"
           onClick={handleCopy}
-          className="bg-card hover:bg-muted text-foreground border border-border font-mono text-xs gap-1.5 cursor-pointer h-8 shadow-xs"
+          className="rounded-full bg-secondary hover:bg-secondary/70 text-foreground text-xs font-semibold gap-1.5 cursor-pointer h-9 px-4 shadow-none"
         >
           {copied ? (
             <>

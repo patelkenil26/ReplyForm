@@ -156,7 +156,7 @@ export function DashboardRecentForms({
               onClick={() => setFilterTab("published")}
               className={`px-2.5 sm:px-3 py-1 rounded-md text-[11px] sm:text-xs font-medium transition-all flex items-center justify-center gap-1.5 ${
                 filterTab === "published"
-                  ? "bg-background text-emerald-400 shadow-xs font-semibold"
+                  ? "bg-background text-emerald-700 dark:text-emerald-400 shadow-xs font-semibold"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -242,7 +242,7 @@ export function DashboardRecentForms({
           {/* Quick Starters Grid */}
           <div className="border-t border-border/50 pt-5">
             <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block mb-3 flex items-center gap-1.5">
-              <IconSparkles className="size-3 text-amber-400" />
+              <IconSparkles className="size-3 text-amber-700 dark:text-amber-400" />
               <span>Or click a popular template to start instantly:</span>
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -253,7 +253,7 @@ export function DashboardRecentForms({
                   onClick={() => onCreateOpen(tpl.title)}
                   className="text-left p-3 rounded-xl border border-border/50 bg-background/50 hover:bg-muted/40 hover:border-lime-500/40 transition-all group cursor-pointer"
                 >
-                  <span className="font-semibold text-xs text-foreground block group-hover:text-lime-700 dark:group-hover:text-[#ccff00] transition-colors">
+                  <span className="font-semibold text-xs text-foreground block group-hover:text-lime-700 dark:group-hover:text-brand transition-colors">
                     {tpl.title}
                   </span>
                   <span className="text-[11px] text-muted-foreground block mt-0.5">{tpl.desc}</span>
@@ -274,7 +274,7 @@ export function DashboardRecentForms({
               setSearchQuery("");
               setFilterTab("all");
             }}
-            className="mt-2 text-xs text-lime-700 dark:text-[#ccff00] hover:underline font-semibold"
+            className="mt-2 text-xs text-lime-700 dark:text-brand hover:underline font-semibold"
           >
             Clear Search Filter
           </Button>
@@ -318,7 +318,7 @@ export function DashboardRecentForms({
                       {form.isPublished ? (
                         <Badge
                           variant="default"
-                          className="bg-emerald-500/15 text-emerald-400 border-emerald-500/30 text-[10px] font-semibold px-2 py-0.5"
+                          className="bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 text-[10px] font-semibold px-2 py-0.5"
                           title="Form is live and accessible on public URL"
                         >
                           <span className="size-1 rounded-full bg-emerald-400 mr-1 animate-pulse" />
@@ -399,7 +399,7 @@ export function DashboardRecentForms({
                       size="sm"
                       className={`h-7.5 px-2 text-xs gap-1 border-border/60 ${
                         isCopied
-                          ? "text-emerald-400 border-emerald-500/40"
+                          ? "text-emerald-700 dark:text-emerald-400 border-emerald-500/40"
                           : landingTheme.buttonGhostHover
                       }`}
                       title="Copy public link to share on WhatsApp, Email, or Socials"
@@ -407,8 +407,10 @@ export function DashboardRecentForms({
                     >
                       {isCopied ? (
                         <>
-                          <IconCheck className="size-3 text-emerald-400" />
-                          <span className="text-[11px] font-semibold text-emerald-400">Copied</span>
+                          <IconCheck className="size-3 text-emerald-700 dark:text-emerald-400" />
+                          <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                            Copied
+                          </span>
                         </>
                       ) : (
                         <>

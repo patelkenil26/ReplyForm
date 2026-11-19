@@ -1,121 +1,99 @@
 "use client";
 
 import Link from "next/link";
-import { IconSparkles, IconArrowRight, IconCheck } from "@tabler/icons-react";
-import { Badge } from "~/components/ui/badge";
-import { Button } from "~/components/ui/button";
+import { IconArrowRight, IconCheck } from "@tabler/icons-react";
 import { IntegrationsSection } from "~/components/landing/integrations-section";
 import { CtaSection } from "~/components/landing/cta-section";
-import { landingTheme } from "~/config/landing-theme";
+import {
+  CardSheet,
+  Chip,
+  Marker,
+  PageHero,
+  SectionHeading,
+  WhiteCard,
+} from "~/components/marketing/primitives";
 import { useUser } from "~/hooks/api/auth";
+
+const QUICKSTART = [
+  {
+    title: "Grab your 1-line embed",
+    desc: "Choose between a React/Next.js component, an HTML iframe, or a Webflow script block.",
+    chip: "React · iframe · Webflow",
+  },
+  {
+    title: "Paste into your page",
+    desc: "No custom CSS overrides required. The form automatically adopts your responsive viewport.",
+    chip: "Responsive by default",
+  },
+  {
+    title: "Listen to live webhooks",
+    desc: "Point your HTTP endpoint to receive JSON payloads the moment answers are submitted.",
+    chip: "JSON payloads",
+  },
+];
 
 export function IntegrationsView() {
   const { user } = useUser();
   const ctaHref = user ? "/dashboard" : "/signup";
 
-  const developerQuickstart = [
-    {
-      step: "01",
-      title: "Grab Your 1-Line Embed",
-      desc: "Choose between React/Next.js native component, HTML iframe, or Webflow script block.",
-    },
-    {
-      step: "02",
-      title: "Paste into Your Web Page",
-      desc: "Zero custom CSS overrides required. The form automatically adopts your responsive viewport.",
-    },
-    {
-      step: "03",
-      title: "Listen to Live Webhooks",
-      desc: "Point your HTTP endpoint to receive verified JSON payloads the instant answers are submitted.",
-    },
-  ];
-
   return (
-    <div className="py-12 sm:py-16 md:py-20 relative bg-background text-foreground">
-      {/* Ambient Glow */}
-      <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center"></div>
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Page Hero */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <Badge
-            variant="outline"
-            className={`text-xs px-3.5 py-1 ${landingTheme.badge} gap-1.5 mb-4 shadow-xs font-semibold`}
+    <div>
+      <PageHero
+        eyebrow="Integrations"
+        title={
+          <>
+            Connect ChaiForm to your website, <Marker>CRM &amp; database.</Marker>
+          </>
+        }
+        lead="Embed conversational forms anywhere with a 1-line snippet. Stream responses into Google Sheets, Slack, or your own webhook endpoints."
+      >
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href={ctaHref}
+            className="group inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-7 text-sm font-semibold text-background transition-transform hover:scale-[1.02] active:scale-[0.99]"
           >
-            <IconSparkles className="size-3.5" />
-            <span>Developer Studio &amp; Integrations</span>
-          </Badge>
-
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-foreground leading-[1.08]">
-            Connect ChaiForm to your website, CRM &amp; database.
-          </h1>
-
-          <p className="mt-5 text-base sm:text-lg text-muted-foreground leading-relaxed">
-            Embed conversational forms anywhere with 1-line code snippets. Stream responses
-            automatically into Google Sheets, Slack, or your custom webhook endpoints.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button
-              asChild
-              size="lg"
-              className="h-12 px-8 text-sm font-bold bg-[#CCFF00] text-[#0A0B0D] hover:bg-[#b8e600] active:scale-[0.99] shadow-lg shadow-[#CCFF00]/25 transition-all cursor-pointer gap-2"
-            >
-              <Link href={ctaHref}>
-                <span>{user ? "Open Developer Hub" : "Start Embedding Free"}</span>
-                <IconArrowRight className="size-4.5" />
-              </Link>
-            </Button>
-
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="h-12 px-6 text-sm font-medium border-border/80 bg-card/60 hover:bg-muted/80 backdrop-blur-xs cursor-pointer"
-            >
-              <Link href="/templates">Explore Embed Templates</Link>
-            </Button>
-          </div>
+            {user ? "Open your dashboard" : "Start embedding free"}
+            <IconArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+          <Link
+            href="/templates"
+            className="inline-flex h-12 items-center rounded-full bg-white/80 px-6 text-sm font-medium text-foreground transition-colors hover:bg-white"
+          >
+            Explore templates
+          </Link>
         </div>
-      </div>
+      </PageHero>
 
-      {/* Embed Generator & Ecosystem Section */}
       <IntegrationsSection />
 
-      {/* Developer Quickstart Steps */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-mono font-bold text-lime-800 dark:text-[#CCFF00] uppercase tracking-wider">
-            Simple 3-Step Setup
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground mt-2">
-            Up and Running in Under 60 Seconds
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {developerQuickstart.map((qs) => (
-            <div
-              key={qs.step}
-              className="rounded-2xl border border-border/80 bg-card p-6 flex flex-col justify-between hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 transition-colors shadow-xs"
-            >
-              <div>
-                <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-lime-800 dark:text-[#CCFF00]">
-                  {qs.step} <IconArrowRight className="size-3" />
+      {/* Quickstart */}
+      <section className="mx-auto max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Quickstart"
+          title="Up and running in under 60 seconds"
+          lead="Three steps from a published form to live data in your stack."
+        />
+        <CardSheet className="mt-12">
+          <ol className="grid gap-3 md:grid-cols-3">
+            {QUICKSTART.map((qs, i) => (
+              <WhiteCard key={qs.title} className="flex flex-col">
+                <span className="flex size-11 items-center justify-center rounded-xl bg-brand text-lg font-semibold text-brand-ink">
+                  {i + 1}
                 </span>
-                <h3 className="text-lg font-bold text-foreground mt-2">{qs.title}</h3>
-                <p className="text-xs text-muted-foreground mt-2 leading-relaxed">{qs.desc}</p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-border/60 text-[10px] font-mono text-emerald-500 flex items-center gap-1">
-                <IconCheck className="size-3" /> ZERO RE-BUILD REQUIRED
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+                <h3 className="mt-5 text-xl font-semibold">{qs.title}</h3>
+                <p className="mt-2 leading-relaxed text-foreground/70">{qs.desc}</p>
+                <div className="mt-auto flex items-center gap-2 pt-6">
+                  <Chip>
+                    <IconCheck className="size-3.5 text-emerald-600" />
+                    {qs.chip}
+                  </Chip>
+                </div>
+              </WhiteCard>
+            ))}
+          </ol>
+        </CardSheet>
+      </section>
 
-      {/* Bottom CTA */}
       <CtaSection />
     </div>
   );

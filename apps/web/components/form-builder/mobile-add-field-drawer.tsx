@@ -141,7 +141,7 @@ export function MobileAddFieldDrawer({ onAddField }: MobileAddFieldDrawerProps) 
                     className={cn(
                       "px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer",
                       isActive
-                        ? "bg-lime-500/15 text-lime-700 dark:text-[#ccff00] border border-lime-600/30 dark:border-[#ccff00]/30 font-semibold shadow-xs"
+                        ? "bg-lime-500/15 text-lime-700 dark:text-brand border border-lime-600/30 dark:border-brand/30 font-semibold shadow-xs"
                         : "text-muted-foreground hover:text-foreground bg-muted/40 hover:bg-muted/70 border border-transparent",
                     )}
                   >
@@ -201,7 +201,7 @@ export function MobileAddFieldDrawer({ onAddField }: MobileAddFieldDrawerProps) 
                     setSearch("");
                     setSelectedCategory("all");
                   }}
-                  className="text-xs text-amber-400 hover:underline font-medium cursor-pointer"
+                  className="text-xs text-amber-700 dark:text-amber-400 hover:underline font-medium cursor-pointer"
                 >
                   Clear filters
                 </button>

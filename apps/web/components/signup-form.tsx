@@ -1,48 +1,42 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useForm, type SubmitHandler } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import {
-  IconUser,
-  IconMail,
-  IconLock,
-  IconSparkles,
-  IconCheck,
-  IconShieldCheck,
-  IconLoader2,
-  IconArrowRight,
-} from "@tabler/icons-react";
+import { IconArrowRight, IconBrandGoogle, IconLoader2, IconShieldCheck } from "@tabler/icons-react";
+import { SignUpForm as ChaiAuthSignUpForm, useChaiAuth } from "@chaiauth/react";
 import { toast } from "sonner";
 import { cn, safeRedirectPath } from "~/lib/utils";
 import { Button } from "~/components/ui/button";
-import { Input } from "~/components/ui/input";
-import { Badge } from "~/components/ui/badge";
 import { AuthErrorBanner } from "~/components/auth/auth-error-banner";
-import { PasswordInput } from "~/components/auth/password-input";
-import { useSignup, useUser } from "~/hooks/api/auth";
-import { parseAuthErrorMessage } from "~/lib/error";
+import { useUser } from "~/hooks/api/auth";
+import { ChaiAuthBoundary } from "~/components/auth/chaiauth-boundary";
+import { CHAIAUTH_THEME_CLASS } from "~/components/auth/chaiauth-theme";
+import { fetchAuthContext, TURNSTILE_SITE_KEY } from "~/lib/chaiauth";
 
-type SignupFormValues = {
-  name: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
-};
+/**
+ * Accounts live in ChaiAuth. Sign-up is either Google (one click; Google already verified the email)
+ * or the embedded email form below (ChaiAuth emails a verification link; afterwards the user signs in).
+ */
+type Props = React.ComponentProps<"div"> & { redirectUrl?: string };
 
-export function SignupForm({
-  className,
-  redirectUrl = "/dashboard",
-  ...props
-}: React.ComponentProps<"form"> & { redirectUrl?: string }) {
-  const { createUserWithEmailAndPasswordAsync } = useSignup();
+export function SignupForm(props: Props) {
+  return (
+    <ChaiAuthBoundary>
+      <SignupFormInner {...props} />
+    </ChaiAuthBoundary>
+  );
+}
+
+function SignupFormInner({ className, redirectUrl = "/dashboard", ...props }: Props) {
+  const { signInWithProvider } = useChaiAuth();
   const { user, isLoading: isUserLoading } = useUser();
   const router = useRouter();
 
   const [errorBanner, setErrorBanner] = useState<{ title: string; description: string } | null>(
     null,
   );
+  const [googleLoading, setGoogleLoading] = useState(false);
 
   useEffect(() => {
     if (!isUserLoading && user) {
@@ -50,97 +44,28 @@ export function SignupForm({
     }
   }, [user, isUserLoading, router, redirectUrl]);
 
-  const {
-    register,
-    handleSubmit,
-    setError,
-    watch,
-    formState: { isSubmitting, errors },
-  } = useForm<SignupFormValues>({
-    defaultValues: {
-      name: "",
-      email: "",
-      password: "",
-      confirmPassword: "",
-    },
-  });
-
-  const passwordValue = watch("password") || "";
-  const confirmPasswordValue = watch("confirmPassword") || "";
-
-  // Password validation checks
-  const hasMinLen = passwordValue.length >= 8;
-  const hasUppercase = /[A-Z]/.test(passwordValue);
-  const hasNumber = /\d/.test(passwordValue);
-  const passwordsMatch = confirmPasswordValue.length > 0 && passwordValue === confirmPasswordValue;
-
-  const onSubmit: SubmitHandler<SignupFormValues> = async (values) => {
+  const onGoogle = async () => {
     setErrorBanner(null);
-
-    if (values.password !== values.confirmPassword) {
-      setError("confirmPassword", { message: "Passwords do not match" });
-      const err = {
-        title: "Password Mismatch",
-        description: "Your confirm password does not match your entered password.",
-      };
-      setErrorBanner(err);
-      toast.error(err.title, { description: err.description });
-      return;
-    }
-
-    if (values.password.length < 8) {
-      setError("password", { message: "Password must be at least 8 characters" });
-      const err = {
-        title: "Password Too Short",
-        description: "Password must be at least 8 characters long.",
-      };
-      setErrorBanner(err);
-      toast.error(err.title, { description: err.description });
-      return;
-    }
-
+    setGoogleLoading(true);
     try {
-      await createUserWithEmailAndPasswordAsync({
-        email: values.email.trim().toLowerCase(),
-        fullName: values.name.trim(),
-        password: values.password,
-      });
-      toast.success("Account created successfully! Welcome to ChaiForm.");
-      router.replace(safeRedirectPath(redirectUrl));
+      const context = await fetchAuthContext(safeRedirectPath(redirectUrl));
+      await signInWithProvider("google", { context });
     } catch (err: unknown) {
-      const parsed = parseAuthErrorMessage(err);
-      setErrorBanner(parsed);
-      toast.error(parsed.title, {
-        description: parsed.description,
-      });
-      if (parsed.title === "Account Already Exists") {
-        setError("email", { message: "Email already registered. Please sign in instead." });
-      }
+      setGoogleLoading(false);
+      const description =
+        err instanceof Error ? err.message : "Something went wrong. Please try again.";
+      setErrorBanner({ title: "Google sign-up failed", description });
+      toast.error("Google sign-up failed", { description });
     }
   };
 
   return (
-    <form
-      className={cn("flex flex-col gap-4 sm:gap-5", className)}
-      onSubmit={handleSubmit(onSubmit)}
-      {...props}
-    >
+    <div className={cn("flex flex-col gap-5", className)} {...props}>
       {/* Header */}
-      <div className="space-y-1">
-        <div className="flex items-center justify-between">
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
-            Create your account
-          </h1>
-          <Badge
-            variant="outline"
-            className="text-xs px-2.5 py-0.5 border-lime-600/30 dark:border-[#CCFF00]/30 bg-lime-500/10 dark:bg-[#CCFF00]/10 text-lime-800 dark:text-[#CCFF00] font-semibold gap-1.5 shrink-0"
-          >
-            <IconSparkles className="size-3.5" />
-            <span>Free Forever</span>
-          </Badge>
-        </div>
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          Start building conversational forms with zero credit card required.
+      <div className="space-y-2">
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Create your account</h1>
+        <p className="leading-relaxed text-foreground/70">
+          Start building conversational forms. No credit card required.
         </p>
       </div>
 
@@ -152,180 +77,55 @@ export function SignupForm({
         />
       )}
 
-      <div className="space-y-3.5">
-        {/* LINE 1: Full Name (Separate Full-Width Line) */}
-        <div className="space-y-1.5">
-          <label
-            htmlFor="name"
-            className="text-xs font-semibold text-foreground flex items-center gap-1.5"
-          >
-            <IconUser className="size-3.5 text-muted-foreground" />
-            <span>Full Name</span>
-          </label>
-          <Input
-            id="name"
-            type="text"
-            placeholder="Sarah Patel"
-            className="h-11 px-3.5 rounded-xl border-border/80 bg-background/80 text-sm focus-visible:ring-2 focus-visible:ring-lime-600/40 dark:focus-visible:ring-[#CCFF00]/40 transition-all font-sans"
-            {...register("name", {
-              required: "Full name is required",
-              minLength: { value: 2, message: "Name must be at least 2 characters" },
-              onChange: () => setErrorBanner(null),
-            })}
-          />
-          {errors.name && (
-            <span className="text-xs text-rose-500 font-medium">{errors.name.message}</span>
+      <div className="space-y-3">
+        {/* Google: one click, email already verified */}
+        <Button
+          type="button"
+          disabled={googleLoading}
+          onClick={() => void onGoogle()}
+          className="w-full h-12 rounded-full bg-foreground text-background hover:bg-foreground/90 font-semibold text-sm gap-2 cursor-pointer shadow-none transition-colors disabled:opacity-50"
+        >
+          {googleLoading ? (
+            <>
+              <IconLoader2 className="size-4.5 animate-spin" />
+              <span>Opening Google...</span>
+            </>
+          ) : (
+            <>
+              <IconBrandGoogle className="size-4.5" />
+              <span>Sign up with Google</span>
+              <IconArrowRight className="size-4.5" />
+            </>
           )}
+        </Button>
+
+        <div className="relative flex items-center gap-3 text-xs text-muted-foreground">
+          <span className="h-px flex-1 bg-border" />
+          <span>or</span>
+          <span className="h-px flex-1 bg-border" />
         </div>
 
-        {/* LINE 2: Email Address (Separate Full-Width Line) */}
-        <div className="space-y-1.5">
-          <label
-            htmlFor="email"
-            className="text-xs font-semibold text-foreground flex items-center gap-1.5"
-          >
-            <IconMail className="size-3.5 text-muted-foreground" />
-            <span>Work or Personal Email</span>
-          </label>
-          <Input
-            id="email"
-            type="email"
-            placeholder="sarah@company.com"
-            className="h-11 px-3.5 rounded-xl border-border/80 bg-background/80 text-sm focus-visible:ring-2 focus-visible:ring-lime-600/40 dark:focus-visible:ring-[#CCFF00]/40 transition-all font-sans"
-            {...register("email", {
-              required: "Email address is required",
-              pattern: {
-                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                message: "Please enter a valid email address",
-              },
-              onChange: () => setErrorBanner(null),
-            })}
+        {/* Email + password: embedded ChaiAuth sign-up, themed with ChaiForm's colours */}
+        <div className={CHAIAUTH_THEME_CLASS}>
+          <ChaiAuthSignUpForm
+            title={null}
+            turnstileSiteKey={TURNSTILE_SITE_KEY}
+            submitLabel="Create account with email"
+            footer={
+              <>
+                We will email you a link to verify your address. After that,{" "}
+                <Link
+                  href="/login"
+                  className="font-semibold text-foreground underline decoration-brand decoration-2 underline-offset-4 hover:decoration-foreground"
+                >
+                  sign in
+                </Link>
+                .
+              </>
+            }
           />
-          {errors.email && (
-            <span className="text-xs text-rose-500 font-medium">{errors.email.message}</span>
-          )}
-        </div>
-
-        {/* LINE 3: Password & Confirm Password (Side-by-Side to keep form compact) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="space-y-1.5">
-            <label
-              htmlFor="password"
-              className="text-xs font-semibold text-foreground flex items-center gap-1.5"
-            >
-              <IconLock className="size-3.5 text-muted-foreground" />
-              <span>Password</span>
-            </label>
-            <PasswordInput
-              id="password"
-              placeholder="Min. 8 chars"
-              className="h-11 text-sm rounded-xl"
-              {...register("password", {
-                required: "Password is required",
-                minLength: { value: 8, message: "Password must be at least 8 characters" },
-                onChange: () => setErrorBanner(null),
-              })}
-            />
-            {errors.password && (
-              <span className="text-xs text-rose-500 font-medium">{errors.password.message}</span>
-            )}
-          </div>
-
-          <div className="space-y-1.5">
-            <label
-              htmlFor="confirm-password"
-              className="text-xs font-semibold text-foreground flex items-center gap-1.5"
-            >
-              <IconLock className="size-3.5 text-muted-foreground" />
-              <span>Confirm Password</span>
-            </label>
-            <PasswordInput
-              id="confirm-password"
-              placeholder="Re-enter password"
-              className="h-11 text-sm rounded-xl"
-              {...register("confirmPassword", {
-                required: "Please confirm your password",
-                onChange: () => setErrorBanner(null),
-              })}
-            />
-            {errors.confirmPassword && (
-              <span className="text-xs text-rose-500 font-medium">
-                {errors.confirmPassword.message}
-              </span>
-            )}
-          </div>
         </div>
       </div>
-
-      {/* Dynamic Password Security Checklist */}
-      {passwordValue && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-0.5">
-          <span
-            className={`inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md border transition-all ${
-              hasMinLen
-                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold"
-                : "border-border text-muted-foreground bg-muted/30"
-            }`}
-          >
-            <IconCheck className={`size-3.5 ${hasMinLen ? "text-emerald-500" : "opacity-30"}`} />
-            <span>8+ chars</span>
-          </span>
-
-          <span
-            className={`inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md border transition-all ${
-              hasUppercase
-                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold"
-                : "border-border text-muted-foreground bg-muted/30"
-            }`}
-          >
-            <IconCheck className={`size-3.5 ${hasUppercase ? "text-emerald-500" : "opacity-30"}`} />
-            <span>Uppercase</span>
-          </span>
-
-          <span
-            className={`inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md border transition-all ${
-              hasNumber
-                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold"
-                : "border-border text-muted-foreground bg-muted/30"
-            }`}
-          >
-            <IconCheck className={`size-3.5 ${hasNumber ? "text-emerald-500" : "opacity-30"}`} />
-            <span>Number</span>
-          </span>
-
-          <span
-            className={`inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md border transition-all ${
-              passwordsMatch
-                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold"
-                : "border-border text-muted-foreground bg-muted/30"
-            }`}
-          >
-            <IconCheck
-              className={`size-3.5 ${passwordsMatch ? "text-emerald-500" : "opacity-30"}`}
-            />
-            <span>Matches</span>
-          </span>
-        </div>
-      )}
-
-      {/* Prominent Primary CTA Button */}
-      <Button
-        type="submit"
-        disabled={isSubmitting}
-        className="w-full h-11 sm:h-12 mt-1 bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D] hover:bg-lime-700 dark:hover:bg-[#b8e600] font-bold text-sm sm:text-base rounded-xl gap-2 shadow-lg shadow-lime-500/15 dark:shadow-[#CCFF00]/20 cursor-pointer transition-all disabled:opacity-50"
-      >
-        {isSubmitting ? (
-          <>
-            <IconLoader2 className="size-4.5 animate-spin" />
-            <span>Creating your account...</span>
-          </>
-        ) : (
-          <>
-            <span>Create Free Account</span>
-            <IconArrowRight className="size-4.5" />
-          </>
-        )}
-      </Button>
 
       {/* Trust & Legal Row */}
       <div className="flex items-center justify-between text-xs text-muted-foreground pt-1 border-t border-border/60">
@@ -347,11 +147,11 @@ export function SignupForm({
         <span>Already have an account? </span>
         <Link
           href="/login"
-          className="font-bold text-lime-800 dark:text-[#CCFF00] hover:underline underline-offset-4"
+          className="font-semibold text-foreground underline decoration-brand decoration-2 underline-offset-4 hover:decoration-foreground"
         >
           Sign in here →
         </Link>
       </div>
-    </form>
+    </div>
   );
 }

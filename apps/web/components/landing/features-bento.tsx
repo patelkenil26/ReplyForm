@@ -2,343 +2,271 @@
 
 import { useState } from "react";
 import {
+  IconCheck,
+  IconForms,
+  IconKeyboard,
+  IconLock,
   IconQrcode,
   IconTerminal2,
-  IconForms,
-  IconLock,
-  IconKeyboard,
-  IconCheck,
 } from "@tabler/icons-react";
-import { Badge } from "~/components/ui/badge";
+import { cn } from "~/lib/utils";
+import {
+  CardSheet,
+  Chip,
+  IconTile,
+  SectionHeading,
+  WhiteCard,
+} from "~/components/marketing/primitives";
+
+const QR_COLORS = [
+  { label: "Gold", hex: "#d99a00" },
+  { label: "Cyber Sky", hex: "#0284c7" },
+  { label: "Emerald Mint", hex: "#059669" },
+  { label: "Classic Dark", hex: "#111111" },
+];
+
+const FIELD_TYPES = [
+  "Rating Stars",
+  "Single Choice",
+  "Multi-Select",
+  "Short Text",
+  "Long Text",
+  "Phone (E.164)",
+  "Date Picker",
+  "Email Verification",
+  "File Upload",
+  "Password Gate",
+  "Switch Toggle",
+  "Website URL",
+  "Number / Currency",
+  "Dropdown",
+];
+
+function WidgetHead({
+  icon,
+  title,
+  subtitle,
+}: {
+  icon: typeof IconQrcode;
+  title: string;
+  subtitle: string;
+}) {
+  return (
+    <div className="flex items-center gap-3">
+      <IconTile icon={icon} />
+      <div>
+        <h3 className="text-lg font-semibold leading-tight">{title}</h3>
+        <p className="text-sm text-muted-foreground">{subtitle}</p>
+      </div>
+    </div>
+  );
+}
 
 export function FeaturesBentoSection() {
-  // Interactive QR Studio state
-  const [selectedQrColor, setSelectedQrColor] = useState<string>("#16a34a");
-
-  const qrColorOptions = [
-    {
-      label: "Acid Citron",
-      hex: "#65a30d",
-      darkHex: "#CCFF00",
-      ring: "ring-lime-600 dark:ring-[#CCFF00]",
-    },
-    { label: "Cyber Sky", hex: "#0284c7", darkHex: "#38BDF8", ring: "ring-sky-500" },
-    { label: "Emerald Mint", hex: "#059669", darkHex: "#10B981", ring: "ring-emerald-500" },
-    { label: "Classic Dark", hex: "#18181b", darkHex: "#FFFFFF", ring: "ring-foreground" },
-  ];
+  const [qrColor, setQrColor] = useState<string>(QR_COLORS[0]!.hex);
 
   return (
-    <section
-      id="features"
-      className="py-20 md:py-28 relative bg-background text-foreground border-t border-border/40 overflow-hidden"
-    >
-      {/* Ambient Atmospheric Light Beam */}
-      <div className="pointer-events-none absolute inset-0 -z-10 flex flex-col items-center overflow-hidden"></div>
+    <section id="features" className="py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Built for engagement"
+          title="Engineered for high engagement & zero drop-off."
+          lead="Everything you need to craft conversational surveys, print high-res QR codes, and stream webhook payloads to your stack."
+        />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header with Metallic & Citron Text Gradients */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            <span className="text-foreground">Engineered for high engagement &amp; </span>
-            <span className="text-foreground">zero drop-off.</span>
-          </h2>
-          <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
-            Everything you need to craft viral conversational surveys, print high-res QR codes, and
-            stream automated webhook payloads to your stack.
-          </p>
-        </div>
-
-        {/* Bento Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* WIDGET 1: Interactive Live QR Code Studio (Spans 2 cols on md) */}
-          <div className="md:col-span-2 rounded-2xl border border-border/80 bg-card p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 transition-all duration-300 shadow-xs">
-            {/* Top Chamfered Light Sheen */}
-
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-3">
-                  <div className="size-10 rounded-xl bg-gradient-to-br from-lime-500/20 to-emerald-500/10 dark:from-[#CCFF00]/20 dark:to-[#CCFF00]/5 text-lime-800 dark:text-[#CCFF00] border border-lime-600/30 dark:border-[#CCFF00]/30 flex items-center justify-center">
-                    <IconQrcode className="size-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-foreground tracking-tight">
-                      Interactive QR Code Studio
-                    </h3>
-                    <p className="text-xs text-muted-foreground">
-                      Print-ready 1024px vector SVG &amp; PNG
-                    </p>
-                  </div>
-                </div>
-                <Badge
-                  variant="outline"
-                  className="text-[10px] font-mono border-border text-muted-foreground"
-                >
-                  Interactive Widget
-                </Badge>
-              </div>
-
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-lg mb-6">
+        <CardSheet className="mt-12">
+          <div className="grid gap-3 md:grid-cols-3">
+            {/* QR studio */}
+            <WhiteCard className="flex flex-col md:col-span-2">
+              <WidgetHead
+                icon={IconQrcode}
+                title="Interactive QR code studio"
+                subtitle="Print-ready 1024px vector SVG & PNG"
+              />
+              <p className="mt-5 max-w-lg leading-relaxed text-foreground/70">
                 Print ready-to-scan QR codes directly on conference badges, restaurant tables, or
                 presentation slides. Custom brand recoloring built right in.
               </p>
 
-              {/* Live QR Customizer Card */}
-              <div className="rounded-xl border border-border bg-muted/40 p-5 flex flex-col sm:flex-row items-center justify-between gap-6">
-                {/* SVG QR Code Simulation */}
-                <div className="p-3.5 rounded-xl bg-card border border-border shadow-xs flex flex-col items-center">
-                  <div className="size-36 p-2 rounded-lg bg-white flex items-center justify-center shadow-xs">
-                    {/* Simulated High-Density QR SVG Matrix */}
-                    <svg
-                      viewBox="0 0 100 100"
-                      className="size-full"
-                      style={{ color: selectedQrColor }}
-                    >
+              <div className="mt-6 grid items-center gap-5 rounded-2xl bg-secondary p-4 sm:grid-cols-[auto_1fr] sm:p-5">
+                <div className="gold-panel mx-auto flex size-44 items-center justify-center rounded-2xl p-5">
+                  <div className="size-full rounded-xl bg-white p-2 shadow-sm">
+                    <svg viewBox="0 0 100 100" className="size-full" style={{ color: qrColor }}>
                       <rect width="100" height="100" fill="#ffffff" />
-                      {/* Corner 1 */}
                       <rect x="10" y="10" width="24" height="24" rx="3" fill="currentColor" />
                       <rect x="14" y="14" width="16" height="16" rx="2" fill="#ffffff" />
                       <rect x="18" y="18" width="8" height="8" rx="1" fill="currentColor" />
-                      {/* Corner 2 */}
                       <rect x="66" y="10" width="24" height="24" rx="3" fill="currentColor" />
                       <rect x="70" y="14" width="16" height="16" rx="2" fill="#ffffff" />
                       <rect x="74" y="18" width="8" height="8" rx="1" fill="currentColor" />
-                      {/* Corner 3 */}
                       <rect x="10" y="66" width="24" height="24" rx="3" fill="currentColor" />
                       <rect x="14" y="70" width="16" height="16" rx="2" fill="#ffffff" />
                       <rect x="18" y="74" width="8" height="8" rx="1" fill="currentColor" />
-                      {/* Data Pattern Nodes */}
-                      <rect x="42" y="12" width="6" height="6" fill="currentColor" />
-                      <rect x="52" y="12" width="6" height="6" fill="currentColor" />
-                      <rect x="42" y="24" width="6" height="6" fill="currentColor" />
-                      <rect x="52" y="24" width="6" height="6" fill="currentColor" />
-                      <rect x="12" y="42" width="6" height="6" fill="currentColor" />
-                      <rect x="24" y="42" width="6" height="6" fill="currentColor" />
-                      <rect x="36" y="42" width="6" height="6" fill="currentColor" />
-                      <rect x="48" y="42" width="6" height="6" fill="currentColor" />
-                      <rect x="60" y="42" width="6" height="6" fill="currentColor" />
-                      <rect x="72" y="42" width="6" height="6" fill="currentColor" />
-                      <rect x="84" y="42" width="6" height="6" fill="currentColor" />
-                      <rect x="42" y="66" width="6" height="6" fill="currentColor" />
-                      <rect x="54" y="66" width="6" height="6" fill="currentColor" />
-                      <rect x="66" y="66" width="6" height="6" fill="currentColor" />
-                      <rect x="78" y="66" width="6" height="6" fill="currentColor" />
-                      <rect x="42" y="78" width="6" height="6" fill="currentColor" />
-                      <rect x="66" y="78" width="6" height="6" fill="currentColor" />
-                      <rect x="78" y="78" width="6" height="6" fill="currentColor" />
-                      {/* Center Brand Accent */}
+                      {[
+                        [42, 12],
+                        [52, 12],
+                        [42, 24],
+                        [52, 24],
+                        [12, 42],
+                        [24, 42],
+                        [36, 42],
+                        [48, 42],
+                        [60, 42],
+                        [72, 42],
+                        [84, 42],
+                        [42, 66],
+                        [54, 66],
+                        [66, 66],
+                        [78, 66],
+                        [42, 78],
+                        [66, 78],
+                        [78, 78],
+                      ].map(([x, y]) => (
+                        <rect
+                          key={`${x}-${y}`}
+                          x={x}
+                          y={y}
+                          width="6"
+                          height="6"
+                          fill="currentColor"
+                        />
+                      ))}
                       <circle cx="50" cy="50" r="7" fill="currentColor" />
                     </svg>
                   </div>
-                  <span className="text-[10px] font-mono text-muted-foreground mt-2">
-                    scan-test.chaiform.com
-                  </span>
                 </div>
 
-                {/* Color Selector Controls */}
-                <div className="flex-1 space-y-3 w-full">
-                  <div className="text-xs font-semibold text-foreground">Pick Brand Palette</div>
+                <div className="space-y-3">
+                  <p className="text-sm font-semibold">Pick a brand colour</p>
                   <div className="grid grid-cols-2 gap-2">
-                    {qrColorOptions.map((opt) => (
+                    {QR_COLORS.map((opt) => (
                       <button
                         key={opt.label}
                         type="button"
-                        onClick={() => setSelectedQrColor(opt.hex)}
-                        className={`flex items-center gap-2 p-2 rounded-lg border text-left transition-all cursor-pointer text-xs ${
-                          selectedQrColor === opt.hex
-                            ? "border-lime-600/60 dark:border-[#CCFF00] bg-lime-500/10 dark:bg-[#CCFF00]/10 font-bold"
-                            : "border-border bg-card/60 hover:bg-card text-muted-foreground"
-                        }`}
+                        onClick={() => setQrColor(opt.hex)}
+                        aria-pressed={qrColor === opt.hex}
+                        className={cn(
+                          "flex cursor-pointer items-center gap-2 rounded-full px-3 py-2 text-left text-sm font-medium transition-colors",
+                          qrColor === opt.hex
+                            ? "bg-foreground text-background"
+                            : "bg-card text-foreground/80 hover:bg-card/70",
+                        )}
                       >
                         <span
-                          className={`size-3.5 rounded-full border border-black/20 shrink-0 ${
-                            selectedQrColor === opt.hex ? "ring-2 " + opt.ring : ""
-                          }`}
+                          className="size-3.5 shrink-0 rounded-full ring-1 ring-black/15"
                           style={{ backgroundColor: opt.hex }}
                         />
                         <span className="truncate">{opt.label}</span>
                       </button>
                     ))}
                   </div>
-
-                  <div className="pt-2 text-[11px] text-muted-foreground flex items-center gap-1.5">
-                    <IconCheck className="size-3 text-emerald-500" />
-                    <span>High-error correction (Level H) • Scannable on low-contrast paper</span>
-                  </div>
+                  <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <IconCheck className="size-3.5 text-emerald-600" />
+                    High error correction (level H), scannable on low-contrast paper
+                  </p>
                 </div>
               </div>
-            </div>
-          </div>
+            </WhiteCard>
 
-          {/* WIDGET 2: Simulated Live Webhook Terminal */}
-          <div className="rounded-2xl border border-border/80 bg-card p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 transition-all duration-300 shadow-xs">
-            {/* Top Chamfered Light Sheen */}
-
-            <div>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="size-10 rounded-xl text-emerald-500 border border-emerald-500/30 flex items-center justify-center bg-muted">
-                  <IconTerminal2 className="size-5" />
+            {/* Webhooks */}
+            <WhiteCard className="flex flex-col">
+              <WidgetHead
+                icon={IconTerminal2}
+                title="Real-time webhooks"
+                subtitle="HTTP JSON dispatch"
+              />
+              <div className="mt-6 rounded-2xl bg-foreground p-4 font-mono text-xs text-background">
+                <div className="flex items-center justify-between border-b border-white/10 pb-2 text-[11px] text-background/60">
+                  <span>Event dispatch</span>
+                  <span className="font-semibold text-brand">● Live</span>
                 </div>
-                <div>
-                  <h3 className="text-lg font-bold text-foreground tracking-tight">
-                    Real-Time Webhooks
-                  </h3>
-                  <p className="text-xs text-muted-foreground">HTTP JSON dispatch in &lt;10ms</p>
+                <div className="mt-3 leading-relaxed">
+                  <span className="font-semibold text-brand">POST</span> /api/webhooks/response
+                  <div className="mt-1 text-[11px] text-background/55">{`{ "event": "submission.created" }`}</div>
                 </div>
-              </div>
-
-              {/* Terminal Code Preview */}
-              <div className="rounded-xl border border-border bg-neutral-950 p-3.5 font-mono text-xs space-y-2 mt-4 text-neutral-100 shadow-md">
-                <div className="flex items-center justify-between text-[10px] text-neutral-400 pb-2 border-b border-neutral-800">
-                  <span>EVENT DISPATCH</span>
-                  <span className="text-emerald-400 font-bold">● LIVE</span>
-                </div>
-                <div className="text-[11px] text-neutral-300 leading-relaxed">
-                  <span className="text-emerald-400 font-bold">POST</span> /api/webhooks/response
-                  <div className="text-neutral-500 text-[10px] mt-0.5">{`{ "event": "submission.created", "time": "8ms" }`}</div>
-                </div>
-                <div className="text-[10px] text-emerald-400 pt-1 flex items-center gap-1">
-                  <IconCheck className="size-3 text-emerald-400" />
-                  <span>200 OK • Payload delivered</span>
+                <div className="mt-3 flex items-center gap-1.5 text-[11px] text-emerald-400">
+                  <IconCheck className="size-3" />
+                  <span>200 OK · Payload delivered</span>
                 </div>
               </div>
-            </div>
+              <p className="mt-auto pt-6 text-sm text-foreground/70">
+                Sync with Slack, Zapier, Make, and custom backends.
+              </p>
+            </WhiteCard>
 
-            <div className="mt-6 pt-4 border-t border-border/60 text-xs text-muted-foreground">
-              Instant sync with Slack, Zapier, Make, and custom backends.
-            </div>
-          </div>
-
-          {/* WIDGET 3: 14 Field Types Cloud */}
-          <div className="rounded-2xl border border-border/80 bg-card p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 transition-all duration-300 shadow-xs">
-            {/* Top Chamfered Light Sheen */}
-
-            <div>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="size-10 rounded-xl bg-gradient-to-br from-blue-500/20 to-blue-500/5 text-blue-500 border border-blue-500/30 flex items-center justify-center">
-                  <IconForms className="size-5" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-foreground tracking-tight">
-                    14 Field Types
-                  </h3>
-                  <p className="text-xs text-muted-foreground">Every question pattern supported</p>
-                </div>
-              </div>
-
-              {/* Field chips cloud */}
-              <div className="flex flex-wrap gap-1.5 mt-4">
-                {[
-                  "Rating Stars",
-                  "Single Choice",
-                  "Multi-Select",
-                  "Short Text",
-                  "Long Text",
-                  "Phone (E.164)",
-                  "Date Picker",
-                  "Email Verification",
-                  "File Upload",
-                  "Password Gate",
-                  "Switch Toggle",
-                  "Website URL",
-                  "Number / Currency",
-                  "Dropdown",
-                ].map((field) => (
-                  <span
-                    key={field}
-                    className="px-2.5 py-1 rounded-md bg-muted/70 border border-border/80 text-[11px] font-medium text-foreground hover:border-lime-600/40 dark:hover:border-[#CCFF00]/30 transition-colors"
-                  >
-                    {field}
-                  </span>
+            {/* Field types */}
+            <WhiteCard className="flex flex-col">
+              <WidgetHead
+                icon={IconForms}
+                title="14 field types"
+                subtitle="Every question pattern supported"
+              />
+              <div className="mt-6 flex flex-wrap gap-1.5">
+                {FIELD_TYPES.map((f) => (
+                  <Chip key={f}>{f}</Chip>
                 ))}
               </div>
-            </div>
+              <p className="mt-auto pt-6 text-sm text-foreground/70">
+                Drag-and-drop ordering with live validation rules.
+              </p>
+            </WhiteCard>
 
-            <div className="mt-6 pt-4 border-t border-border/60 text-xs text-muted-foreground">
-              Drag-and-drop ordering with live validation rules.
-            </div>
-          </div>
-
-          {/* WIDGET 4: Kinetic Keyboard Navigation */}
-          <div className="rounded-2xl border border-border/80 bg-card p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 transition-all duration-300 shadow-xs">
-            {/* Top Chamfered Light Sheen */}
-
-            <div>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="size-10 rounded-xl bg-gradient-to-br from-lime-500/20 to-emerald-500/10 dark:from-[#CCFF00]/20 dark:to-[#CCFF00]/5 text-lime-800 dark:text-[#CCFF00] border border-lime-600/30 dark:border-[#CCFF00]/30 flex items-center justify-center">
-                  <IconKeyboard className="size-5" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-foreground tracking-tight">
-                    Full Keyboard Flow
-                  </h3>
-                  <p className="text-xs text-muted-foreground">Speedrun form completion</p>
-                </div>
-              </div>
-
-              {/* Keyboard keys preview */}
-              <div className="rounded-xl border border-border bg-muted/40 p-4 mt-4 flex items-center justify-around font-mono text-xs">
-                <div className="p-2 rounded-lg bg-card border border-border text-center min-w-[48px] shadow-xs">
-                  <div className="font-bold text-lime-800 dark:text-[#CCFF00]">1-9</div>
-                  <div className="text-[9px] text-muted-foreground">Select</div>
-                </div>
-                <div className="p-2 rounded-lg bg-card border border-border text-center min-w-[56px] shadow-xs">
-                  <div className="font-bold text-foreground">Tab ⇥</div>
-                  <div className="text-[9px] text-muted-foreground">Next</div>
-                </div>
-                <div className="p-2 rounded-lg bg-gradient-to-r from-lime-500/15 to-emerald-500/15 dark:from-[#CCFF00]/20 dark:to-[#CCFF00]/10 border border-lime-600/40 dark:border-[#CCFF00]/40 text-center min-w-[64px] shadow-xs">
-                  <div className="font-bold text-lime-800 dark:text-[#CCFF00]">Enter ↵</div>
-                  <div className="text-[9px] text-lime-800 dark:text-[#CCFF00] font-semibold">
-                    Submit
+            {/* Keyboard */}
+            <WhiteCard className="flex flex-col">
+              <WidgetHead
+                icon={IconKeyboard}
+                title="Full keyboard flow"
+                subtitle="Speedrun form completion"
+              />
+              <div className="mt-6 flex items-center justify-around gap-2 rounded-2xl bg-secondary p-4">
+                {[
+                  { k: "1-9", l: "Select" },
+                  { k: "Tab ⇥", l: "Next" },
+                  { k: "Enter ↵", l: "Submit", hot: true },
+                ].map((key) => (
+                  <div
+                    key={key.k}
+                    className={cn(
+                      "min-w-[56px] rounded-xl px-3 py-2 text-center",
+                      key.hot ? "bg-brand text-brand-ink" : "bg-card text-foreground",
+                    )}
+                  >
+                    <div className="text-sm font-semibold">{key.k}</div>
+                    <div className="text-[11px] opacity-70">{key.l}</div>
                   </div>
-                </div>
+                ))}
               </div>
-            </div>
+              <p className="mt-auto pt-6 text-sm text-foreground/70">
+                Zero mouse movement required. Respondents fly through questions.
+              </p>
+            </WhiteCard>
 
-            <div className="mt-6 pt-4 border-t border-border/60 text-xs text-muted-foreground">
-              Zero mouse movement required. Respondents fly through questions.
-            </div>
+            {/* Access control */}
+            <WhiteCard className="flex flex-col">
+              <WidgetHead
+                icon={IconLock}
+                title="Access control & caps"
+                subtitle="Auto-close on limits"
+              />
+              <div className="mt-6 space-y-2.5 rounded-2xl bg-secondary p-4">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="font-medium text-foreground/70">Capacity limit</span>
+                  <span className="font-semibold">148 / 150 spots</span>
+                </div>
+                <div className="h-2.5 w-full overflow-hidden rounded-full bg-card">
+                  <div className="h-full w-[98%] rounded-full bg-brand" />
+                </div>
+                <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <span className="size-1.5 rounded-full bg-amber-500" />
+                  Auto-locks the form when the quota is fulfilled
+                </p>
+              </div>
+              <p className="mt-auto pt-6 text-sm text-foreground/70">
+                Includes password gating for confidential executive or internal surveys.
+              </p>
+            </WhiteCard>
           </div>
-
-          {/* WIDGET 5: Access Protection & Capacity Caps */}
-          <div className="rounded-2xl border border-border/80 bg-card p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 transition-all duration-300 shadow-xs">
-            {/* Top Chamfered Light Sheen */}
-
-            <div>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="size-10 rounded-xl text-amber-500 border border-amber-500/30 flex items-center justify-center bg-muted">
-                  <IconLock className="size-5" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-foreground tracking-tight">
-                    Access Control &amp; Caps
-                  </h3>
-                  <p className="text-xs text-muted-foreground">Auto-close on limits</p>
-                </div>
-              </div>
-
-              {/* Capacity meter preview */}
-              <div className="rounded-xl border border-border bg-muted/40 p-4 mt-4 space-y-2">
-                <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-muted-foreground font-medium">CAPACITY LIMIT</span>
-                  <span className="text-lime-800 dark:text-[#CCFF00] font-bold">
-                    148 / 150 SPOTS
-                  </span>
-                </div>
-                <div className="w-full bg-muted h-2 rounded-full overflow-hidden border border-border">
-                  <div className="bg-gradient-to-r from-lime-600 to-emerald-600 dark:from-[#CCFF00] dark:to-[#A3E635] h-full w-[98%]" />
-                </div>
-                <div className="text-[10px] text-muted-foreground pt-1 flex items-center gap-1.5">
-                  <span className="size-1.5 rounded-full bg-amber-500 animate-pulse" />
-                  <span>Auto-locks form when quota is fulfilled</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-6 pt-4 border-t border-border/60 text-xs text-muted-foreground">
-              Includes password gating for confidential executive or internal surveys.
-            </div>
-          </div>
-        </div>
+        </CardSheet>
       </div>
     </section>
   );

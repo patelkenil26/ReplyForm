@@ -265,7 +265,7 @@ export function FormSettingsDialog({
         <DialogHeader className="space-y-1">
           <div className="flex items-center justify-between">
             <DialogTitle className="flex items-center gap-2 text-lg font-bold tracking-tight">
-              <IconAdjustmentsHorizontal className="size-5 text-lime-600 dark:text-[#ccff00]" />
+              <IconAdjustmentsHorizontal className="size-5 text-lime-600 dark:text-brand" />
               <span>Form Configuration & Experience</span>
             </DialogTitle>
           </div>
@@ -279,7 +279,7 @@ export function FormSettingsDialog({
           {/* Top Quick Status Badge */}
           <div className="flex items-center justify-between p-3 rounded-xl border border-border/70 bg-muted/40 text-xs">
             <span className="text-muted-foreground flex items-center gap-1.5">
-              <IconUsers className="size-3.5 text-lime-600 dark:text-[#ccff00]" />
+              <IconUsers className="size-3.5 text-lime-600 dark:text-brand" />
               Submissions Count:
             </span>
             <span className="font-semibold text-foreground">
@@ -298,7 +298,7 @@ export function FormSettingsDialog({
                 value="experience"
                 className="text-xs font-medium gap-1.5 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-2xs rounded-lg"
               >
-                <IconSparkles className="size-3.5 text-lime-600 dark:text-[#ccff00]" />
+                <IconSparkles className="size-3.5 text-lime-600 dark:text-brand" />
                 <span>Experience</span>
               </TabsTrigger>
               <TabsTrigger
@@ -325,7 +325,7 @@ export function FormSettingsDialog({
               {/* Feature 1: Custom Submit Button Text */}
               <div className="flex flex-col gap-3 rounded-xl border border-border/70 p-4 bg-card/60">
                 <div className="flex items-center gap-2">
-                  <div className="size-7 rounded-lg bg-lime-500/10 text-lime-600 dark:text-[#ccff00] flex items-center justify-center">
+                  <div className="size-7 rounded-lg bg-lime-500/10 text-lime-600 dark:text-brand flex items-center justify-center">
                     <IconSend className="size-4" />
                   </div>
                   <div>
@@ -355,7 +355,7 @@ export function FormSettingsDialog({
                         variant="outline"
                         className={`text-[10px] cursor-pointer hover:border-lime-500/60 transition ${
                           submitButtonText === preset
-                            ? "bg-lime-500/15 border-lime-500 text-lime-600 dark:text-[#ccff00]"
+                            ? "bg-lime-500/15 border-lime-500 text-lime-600 dark:text-brand"
                             : "bg-muted/40 text-muted-foreground"
                         }`}
                         onClick={() => setSubmitButtonText(preset)}
@@ -577,7 +577,7 @@ export function FormSettingsDialog({
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-1.5">
-                      <IconLock className="size-3.5 text-lime-600 dark:text-[#ccff00]" />
+                      <IconLock className="size-3.5 text-lime-600 dark:text-brand" />
                       <Label
                         htmlFor="toggle-password"
                         className="text-sm font-medium cursor-pointer"

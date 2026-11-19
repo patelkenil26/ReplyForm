@@ -177,7 +177,7 @@ export function FormsTable({
                       <div className="flex items-center gap-2 flex-wrap">
                         <Link
                           href={`/forms/${form.id}`}
-                          className="hover:text-lime-700 dark:hover:text-[#ccff00] transition-colors block text-foreground font-semibold truncate max-w-[230px]"
+                          className="hover:text-lime-700 dark:hover:text-brand transition-colors block text-foreground font-semibold truncate max-w-[230px]"
                           title={form.title}
                         >
                           {form.title}

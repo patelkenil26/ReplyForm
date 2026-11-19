@@ -10,20 +10,16 @@ import {
   IconLayoutDashboard,
 } from "@tabler/icons-react";
 import { Button } from "~/components/ui/button";
-import { Badge } from "~/components/ui/badge";
-import { landingTheme } from "~/config/landing-theme";
 import { ChaiFormLogo } from "~/components/brand/chaiform-logo";
 
 export default function NotFound() {
   const router = useRouter();
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center p-6 text-center overflow-hidden bg-background">
-      {/* Background Glow */}
-      <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
-        <div className={`h-[360px] w-[560px] rounded-full ${landingTheme.heroGlow}`} />
-      </div>
-
+    <div
+      data-palette="golden"
+      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-background p-6 text-center text-foreground"
+    >
       <div className="flex max-w-md flex-col items-center gap-6">
         {/* App Logo */}
         <Link href="/" className="flex items-center gap-2 group">
@@ -34,13 +30,10 @@ export default function NotFound() {
           <span className="text-lg font-bold tracking-tight text-foreground">ChaiForm</span>
         </Link>
 
-        {/* 404 Badge */}
-        <Badge
-          variant="outline"
-          className={`text-xs px-3 py-1 font-mono uppercase tracking-wider ${landingTheme.badge}`}
-        >
-          Error 404 • Page Not Found
-        </Badge>
+        {/* 404 */}
+        <span className="inline-flex items-center rounded-full bg-brand px-3 py-1 text-xs font-bold text-brand-ink">
+          Error 404 · Page not found
+        </span>
 
         {/* Content */}
         <div className="space-y-2">
@@ -54,7 +47,10 @@ export default function NotFound() {
 
         {/* Navigation Action Buttons */}
         <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto pt-2">
-          <Button asChild className={`w-full sm:w-auto gap-2 ${landingTheme.primaryButton}`}>
+          <Button
+            asChild
+            className="h-11 w-full gap-2 rounded-full bg-foreground px-6 font-semibold text-background hover:bg-foreground/90 sm:w-auto"
+          >
             <Link href="/dashboard">
               <IconLayoutDashboard className="size-4" />
               <span>Go to Dashboard</span>
@@ -62,7 +58,11 @@ export default function NotFound() {
             </Link>
           </Button>
 
-          <Button asChild variant="outline" className="w-full sm:w-auto gap-2">
+          <Button
+            asChild
+            variant="outline"
+            className="h-11 w-full gap-2 rounded-full border-0 bg-secondary px-6 font-semibold hover:bg-secondary/70 sm:w-auto"
+          >
             <Link href="/explore">
               <IconCompass className="size-4" />
               <span>Templates</span>

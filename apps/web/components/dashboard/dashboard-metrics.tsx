@@ -53,7 +53,7 @@ export function DashboardMetrics({
           </div>
           <div className="mt-1 text-[11px] sm:text-xs text-muted-foreground flex items-center gap-1.5 sm:gap-2 flex-wrap">
             <span
-              className="inline-flex items-center gap-1 text-emerald-400 font-semibold"
+              className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold"
               title="Forms currently live and open for responses"
             >
               <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />

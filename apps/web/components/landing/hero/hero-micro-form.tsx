@@ -89,7 +89,7 @@ export function HeroMicroForm({ className }: HeroMicroFormProps) {
         {/* Header Info */}
         <div className="flex items-center justify-between pb-4 border-b border-border/60 text-xs">
           <div className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-lime-600 dark:bg-[#CCFF00] animate-pulse" />
+            <span className="size-2 rounded-full bg-lime-600 dark:bg-brand animate-pulse" />
             <span className="font-mono text-muted-foreground uppercase tracking-wider text-[11px] font-semibold">
               Interactive Hero Demo
             </span>
@@ -112,7 +112,7 @@ export function HeroMicroForm({ className }: HeroMicroFormProps) {
         {/* Progress Line */}
         <div className="w-full bg-muted h-1 rounded-full overflow-hidden mt-3">
           <div
-            className="bg-lime-600 dark:bg-[#CCFF00] h-full transition-all duration-300 dark:shadow-[0_0_8px_rgba(204,255,0,0.5)]"
+            className="bg-lime-600 dark:bg-brand h-full transition-all duration-300 dark:shadow-[0_0_8px_rgb(var(--brand-rgb)/0.5)]"
             style={{ width: `${(microStep / 3) * 100}%` }}
           />
         </div>
@@ -121,7 +121,7 @@ export function HeroMicroForm({ className }: HeroMicroFormProps) {
         {microStep === 1 && (
           <div className="mt-5 space-y-4">
             <div className="space-y-1">
-              <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-lime-800 dark:text-[#CCFF00]">
+              <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-lime-800 dark:text-brand">
                 01 <IconArrowRight className="size-3" />
               </span>
               <h3 className="text-lg sm:text-xl font-bold text-foreground tracking-tight">
@@ -149,12 +149,12 @@ export function HeroMicroForm({ className }: HeroMicroFormProps) {
                 onClick={() => handleOptionSelect("a")}
                 className={`w-full flex items-center justify-between p-3 rounded-xl border text-left text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                   selectedOption === "a"
-                    ? "border-lime-600 dark:border-[#CCFF00] bg-lime-500/10 dark:bg-[#CCFF00]/10 text-foreground ring-1 ring-lime-600/30 dark:ring-[#CCFF00]/40"
-                    : "border-border/70 bg-card hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 text-muted-foreground hover:text-foreground"
+                    ? "border-lime-600 dark:border-brand bg-lime-500/10 dark:bg-brand/10 text-foreground ring-1 ring-lime-600/30 dark:ring-brand/40"
+                    : "border-border/70 bg-card hover:border-lime-600/40 dark:hover:border-brand/40 text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <span className="size-6 rounded-md bg-muted border border-border flex items-center justify-center font-mono text-xs font-bold text-lime-800 dark:text-[#CCFF00]">
+                  <span className="size-6 rounded-md bg-muted border border-border flex items-center justify-center font-mono text-xs font-bold text-lime-800 dark:text-brand">
                     A
                   </span>
                   <span>High drop-off rates on long, cluttered static forms</span>
@@ -167,12 +167,12 @@ export function HeroMicroForm({ className }: HeroMicroFormProps) {
                 onClick={() => handleOptionSelect("b")}
                 className={`w-full flex items-center justify-between p-3 rounded-xl border text-left text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                   selectedOption === "b"
-                    ? "border-lime-600 dark:border-[#CCFF00] bg-lime-500/10 dark:bg-[#CCFF00]/10 text-foreground ring-1 ring-lime-600/30 dark:ring-[#CCFF00]/40"
-                    : "border-border/70 bg-card hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 text-muted-foreground hover:text-foreground"
+                    ? "border-lime-600 dark:border-brand bg-lime-500/10 dark:bg-brand/10 text-foreground ring-1 ring-lime-600/30 dark:ring-brand/40"
+                    : "border-border/70 bg-card hover:border-lime-600/40 dark:hover:border-brand/40 text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <span className="size-6 rounded-md bg-muted border border-border flex items-center justify-center font-mono text-xs font-bold text-lime-800 dark:text-[#CCFF00]">
+                  <span className="size-6 rounded-md bg-muted border border-border flex items-center justify-center font-mono text-xs font-bold text-lime-800 dark:text-brand">
                     B
                   </span>
                   <span>Paying $59-$99/month for Typeform per-seat tiers</span>
@@ -185,12 +185,12 @@ export function HeroMicroForm({ className }: HeroMicroFormProps) {
                 onClick={() => handleOptionSelect("c")}
                 className={`w-full flex items-center justify-between p-3 rounded-xl border text-left text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                   selectedOption === "c"
-                    ? "border-lime-600 dark:border-[#CCFF00] bg-lime-500/10 dark:bg-[#CCFF00]/10 text-foreground ring-1 ring-lime-600/30 dark:ring-[#CCFF00]/40"
-                    : "border-border/70 bg-card hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 text-muted-foreground hover:text-foreground"
+                    ? "border-lime-600 dark:border-brand bg-lime-500/10 dark:bg-brand/10 text-foreground ring-1 ring-lime-600/30 dark:ring-brand/40"
+                    : "border-border/70 bg-card hover:border-lime-600/40 dark:hover:border-brand/40 text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <span className="size-6 rounded-md bg-muted border border-border flex items-center justify-center font-mono text-xs font-bold text-lime-800 dark:text-[#CCFF00]">
+                  <span className="size-6 rounded-md bg-muted border border-border flex items-center justify-center font-mono text-xs font-bold text-lime-800 dark:text-brand">
                     C
                   </span>
                   <span>Need a clean, embeddable form for Next.js</span>
@@ -205,7 +205,7 @@ export function HeroMicroForm({ className }: HeroMicroFormProps) {
         {microStep === 2 && (
           <div className="mt-5 space-y-4">
             <div className="space-y-1">
-              <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-lime-800 dark:text-[#CCFF00]">
+              <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-lime-800 dark:text-brand">
                 02 <IconArrowRight className="size-3" />
               </span>
               <h3 className="text-lg sm:text-xl font-bold text-foreground tracking-tight">
@@ -241,7 +241,7 @@ export function HeroMicroForm({ className }: HeroMicroFormProps) {
               <Button
                 size="sm"
                 onClick={() => setMicroStep(3)}
-                className="bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D] hover:bg-lime-700 dark:hover:bg-[#b8e600] font-bold text-xs gap-1.5 cursor-pointer shadow-xs"
+                className="bg-lime-600 dark:bg-brand text-white dark:text-brand-ink hover:bg-lime-700 dark:hover:bg-brand-hover font-bold text-xs gap-1.5 cursor-pointer shadow-xs"
               >
                 <span>Continue</span>
                 <IconCornerDownLeft className="size-3.5" />
@@ -253,7 +253,7 @@ export function HeroMicroForm({ className }: HeroMicroFormProps) {
         {/* Micro Question 3: Success Screen */}
         {microStep === 3 && (
           <div className="mt-5 py-4 text-center space-y-3">
-            <div className="size-12 rounded-full bg-lime-500/15 dark:bg-[#CCFF00]/15 text-lime-800 dark:text-[#CCFF00] border border-lime-600/30 dark:border-[#CCFF00]/30 flex items-center justify-center mx-auto shadow-md">
+            <div className="size-12 rounded-full bg-lime-500/15 dark:bg-brand/15 text-lime-800 dark:text-brand border border-lime-600/30 dark:border-brand/30 flex items-center justify-center mx-auto shadow-md">
               <IconCheck className="size-6 stroke-[3]" />
             </div>
             <h3 className="text-xl font-bold text-foreground tracking-tight">
@@ -267,7 +267,7 @@ export function HeroMicroForm({ className }: HeroMicroFormProps) {
               <Button
                 asChild
                 size="sm"
-                className="bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D] hover:bg-lime-700 dark:hover:bg-[#b8e600] font-bold text-xs gap-1.5 cursor-pointer shadow-md"
+                className="bg-lime-600 dark:bg-brand text-white dark:text-brand-ink hover:bg-lime-700 dark:hover:bg-brand-hover font-bold text-xs gap-1.5 cursor-pointer shadow-md"
               >
                 <Link href={ctaHref}>
                   <span>Build Your First Form Free</span>

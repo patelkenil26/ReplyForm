@@ -1,6 +1,5 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { LandingNavbar } from "~/components/landing/navbar";
 import { HeroSection } from "~/components/landing/hero";
 import { ProductShowcaseSection } from "~/components/landing/product-showcase";
 import { HowItWorksSection } from "~/components/landing/how-it-works";
@@ -8,8 +7,6 @@ import { FeaturesGridSection } from "~/components/landing/features-grid";
 import { UseCasesSection } from "~/components/landing/use-cases";
 import { FaqSection } from "~/components/landing/faq-section";
 import { CtaSection } from "~/components/landing/cta-section";
-import { LandingFooter } from "~/components/landing/footer";
-import { landingTheme } from "~/config/landing-theme";
 
 import { homeMetadata, SoftwareAppJsonLd, LandingFaqJsonLd } from "~/seo";
 
@@ -23,22 +20,16 @@ export default async function HomePage() {
   }
 
   return (
-    <div
-      className={`min-h-screen bg-background text-foreground flex flex-col ${landingTheme.selection}`}
-    >
+    <>
       <SoftwareAppJsonLd />
       <LandingFaqJsonLd />
-      <LandingNavbar />
-      <main className="flex-1">
-        <HeroSection />
-        <HowItWorksSection />
-        <ProductShowcaseSection />
-        <FeaturesGridSection />
-        <UseCasesSection />
-        <FaqSection />
-        <CtaSection />
-      </main>
-      <LandingFooter />
-    </div>
+      <HeroSection />
+      <HowItWorksSection />
+      <ProductShowcaseSection />
+      <FeaturesGridSection />
+      <UseCasesSection />
+      <FaqSection />
+      <CtaSection />
+    </>
   );
 }

@@ -53,7 +53,7 @@ export function FormUnlockCard({
         <div
           className={`relative mx-auto size-16 rounded-2xl ${landingTheme.iconBg} flex items-center justify-center shadow-inner`}
         >
-          <IconLock className="size-8 animate-pulse text-lime-600 dark:text-[#ccff00]" />
+          <IconLock className="size-8 animate-pulse text-lime-600 dark:text-brand" />
           <div className="absolute -top-1 -right-1 size-4 bg-emerald-500 rounded-full border-2 border-background flex items-center justify-center">
             <IconShieldCheck className="size-2.5 text-white" />
           </div>

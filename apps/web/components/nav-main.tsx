@@ -82,17 +82,17 @@ export function NavMain({ items }: { items: NavMainItem[] }) {
                     className={cn(
                       "size-4 shrink-0 transition-colors",
                       active
-                        ? "text-primary stroke-[2.2]"
-                        : "text-foreground/70 dark:text-zinc-400 group-hover:text-foreground dark:group-hover:text-zinc-200",
+                        ? "text-primary-foreground stroke-[2.2]"
+                        : "text-muted-foreground group-hover:text-foreground",
                     )}
                   />
                 )}
                 <span
                   className={cn(
-                    "truncate text-xs transition-colors",
+                    "truncate text-sm transition-colors",
                     active
-                      ? "text-foreground font-semibold"
-                      : "text-foreground/80 dark:text-zinc-300 font-medium group-hover:text-foreground dark:group-hover:text-zinc-100",
+                      ? "text-primary-foreground font-semibold"
+                      : "text-foreground/75 font-medium group-hover:text-foreground",
                   )}
                 >
                   {item.title}
@@ -101,10 +101,10 @@ export function NavMain({ items }: { items: NavMainItem[] }) {
                 {item.badge !== undefined && item.badge !== null && (
                   <span
                     className={cn(
-                      "ml-auto text-[10px] font-mono font-medium px-1.5 py-0.2 rounded-full border transition-colors",
+                      "ml-auto text-[11px] font-semibold px-2 py-0.5 rounded-full transition-colors tabular-nums",
                       active
-                        ? "bg-primary/20 text-foreground border-primary/40 font-bold"
-                        : "bg-muted/50 text-foreground/70 dark:text-zinc-400 border-border/60 group-hover:text-foreground",
+                        ? "bg-primary-foreground/20 text-primary-foreground"
+                        : "bg-card text-foreground/70 group-hover:text-foreground",
                     )}
                   >
                     {item.badge}
@@ -112,7 +112,7 @@ export function NavMain({ items }: { items: NavMainItem[] }) {
                 )}
 
                 {active && !item.badge && (
-                  <span className="ml-auto size-1.5 rounded-full bg-primary shrink-0 shadow-[0_0_8px_rgba(204,255,0,0.5)]" />
+                  <span className="ml-auto size-1.5 rounded-full bg-brand shrink-0" />
                 )}
               </>
             );
@@ -124,10 +124,10 @@ export function NavMain({ items }: { items: NavMainItem[] }) {
                   isActive={active}
                   tooltip={item.title}
                   className={cn(
-                    "relative transition-all duration-150 rounded-lg px-2.5 py-2 cursor-pointer group",
+                    "relative transition-colors duration-150 rounded-full px-3 py-2.5 h-auto cursor-pointer group",
                     active
-                      ? "bg-primary/10 text-foreground font-semibold border border-primary/35 shadow-xs"
-                      : "text-foreground/80 dark:text-zinc-300 hover:bg-muted/50 dark:hover:bg-white/[0.05] border border-transparent",
+                      ? "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground font-semibold"
+                      : "text-foreground/75 hover:bg-card",
                   )}
                 >
                   {item.onClick ? (

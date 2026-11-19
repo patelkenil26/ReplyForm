@@ -420,7 +420,7 @@ export function SubmissionsTable({
               <Card
                 key={submission.id}
                 onClick={() => handleOpenDetail(submission.id)}
-                className="p-4 rounded-2xl border border-border/70 hover:border-lime-600/40 dark:hover:border-[#ccff00]/40 bg-card hover:bg-muted/20 transition-all cursor-pointer group space-y-3"
+                className="p-4 rounded-2xl border border-border/70 hover:border-lime-600/40 dark:hover:border-brand/40 bg-card hover:bg-muted/20 transition-all cursor-pointer group space-y-3"
               >
                 {/* Top: Index, Date, Answered Badge */}
                 <div className="flex items-center justify-between border-b border-border/40 pb-2.5">
@@ -463,7 +463,7 @@ export function SubmissionsTable({
                 </div>
 
                 {/* Bottom: Action hint */}
-                <div className="pt-2 border-t border-border/40 flex items-center justify-between text-[11px] text-muted-foreground group-hover:text-lime-700 dark:group-hover:text-[#ccff00] transition-colors">
+                <div className="pt-2 border-t border-border/40 flex items-center justify-between text-[11px] text-muted-foreground group-hover:text-lime-700 dark:group-hover:text-brand transition-colors">
                   <span>Click to view all answers</span>
                   <IconArrowRight className="size-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </div>
@@ -491,7 +491,9 @@ export function SubmissionsTable({
                     >
                       <span className="truncate block" title={field.label}>
                         {field.label}
-                        {field.isRequired && <span className="text-rose-400 ml-0.5">*</span>}
+                        {field.isRequired && (
+                          <span className="text-rose-700 dark:text-rose-400 ml-0.5">*</span>
+                        )}
                       </span>
                     </TableHead>
                   ))}
@@ -514,7 +516,7 @@ export function SubmissionsTable({
                       key={submission.id}
                       onClick={() => handleOpenDetail(submission.id)}
                       className={`cursor-pointer transition-colors ${
-                        isSelected ? "bg-lime-500/10 dark:bg-[#CCFF00]/10" : "hover:bg-muted/40"
+                        isSelected ? "bg-lime-500/10 dark:bg-brand/10" : "hover:bg-muted/40"
                       }`}
                       title="Click to inspect complete conversational answers"
                     >
@@ -548,7 +550,7 @@ export function SubmissionsTable({
                           >
                             {val !== undefined && val !== "" ? (
                               field.type === "RATING" ? (
-                                <span className="inline-flex items-center gap-1 font-semibold text-amber-400">
+                                <span className="inline-flex items-center gap-1 font-semibold text-amber-700 dark:text-amber-400">
                                   <IconStarFilled className="size-3.5 fill-amber-400" />
                                   <span>{val} / 5</span>
                                 </span>

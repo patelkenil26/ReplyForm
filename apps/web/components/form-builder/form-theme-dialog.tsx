@@ -146,7 +146,7 @@ export function FormThemeDialog({
         <DialogHeader className="space-y-1">
           <div className="flex items-center justify-between">
             <DialogTitle className="flex items-center gap-2 text-base sm:text-lg font-bold tracking-tight">
-              <IconPalette className="size-5 text-lime-600 dark:text-[#ccff00]" />
+              <IconPalette className="size-5 text-lime-600 dark:text-brand" />
               <span>Form Design & Theme Customizer</span>
             </DialogTitle>
           </div>
@@ -244,7 +244,7 @@ export function FormThemeDialog({
                 value="presets"
                 className="text-xs font-medium gap-1.5 py-1.5 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-2xs rounded-lg cursor-pointer truncate"
               >
-                <IconColorSwatch className="size-3.5 text-lime-600 dark:text-[#ccff00] shrink-0" />
+                <IconColorSwatch className="size-3.5 text-lime-600 dark:text-brand shrink-0" />
                 <span className="truncate">Presets ({FORM_THEME_PRESETS.length})</span>
               </TabsTrigger>
               <TabsTrigger

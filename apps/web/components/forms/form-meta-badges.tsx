@@ -25,7 +25,7 @@ export function FormMetaBadges({
   return (
     <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap text-xs">
       {slug && (
-        <span className="text-[11px] font-mono px-2 py-0.5 rounded-md border border-lime-500/30 bg-lime-500/10 dark:bg-[#ccff00]/10 text-lime-700 dark:text-[#ccff00]">
+        <span className="text-[11px] font-mono px-2 py-0.5 rounded-md border border-lime-500/30 bg-lime-500/10 dark:bg-brand/10 text-lime-700 dark:text-brand">
           /form/{slug}
         </span>
       )}
@@ -48,7 +48,7 @@ export function FormMetaBadges({
       )}
 
       {isPasswordProtected && (
-        <span className="inline-flex items-center gap-1 text-[11px] font-medium font-mono text-lime-700 dark:text-[#ccff00] bg-lime-500/10 dark:bg-[#ccff00]/10 border border-lime-500/20 px-1.5 py-0.5 rounded-md">
+        <span className="inline-flex items-center gap-1 text-[11px] font-medium font-mono text-lime-700 dark:text-brand bg-lime-500/10 dark:bg-brand/10 border border-lime-500/20 px-1.5 py-0.5 rounded-md">
           <IconLock className="size-3" />
           Protected
         </span>

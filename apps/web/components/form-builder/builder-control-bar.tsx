@@ -57,17 +57,17 @@ export function BuilderControlBar({
         ) : hasDrafts ? (
           <Badge
             variant="secondary"
-            className="text-[11px] bg-lime-500/10 dark:bg-[#ccff00]/10 text-lime-700 dark:text-[#ccff00] border border-lime-500/30 gap-1 font-medium"
+            className="text-[11px] bg-lime-500/10 dark:bg-brand/10 text-lime-700 dark:text-brand border border-lime-500/30 gap-1 font-medium"
           >
-            <span className="size-1.5 rounded-full bg-lime-500 dark:bg-[#ccff00] animate-pulse" />
+            <span className="size-1.5 rounded-full bg-lime-500 dark:bg-brand animate-pulse" />
             Unsaved Changes
           </Badge>
         ) : editingFieldId ? (
           <Badge
             variant="secondary"
-            className="text-[11px] bg-lime-500/10 dark:bg-[#ccff00]/10 text-lime-700 dark:text-[#ccff00] border border-lime-500/30 gap-1 font-medium"
+            className="text-[11px] bg-lime-500/10 dark:bg-brand/10 text-lime-700 dark:text-brand border border-lime-500/30 gap-1 font-medium"
           >
-            <span className="size-1.5 rounded-full bg-lime-500 dark:bg-[#ccff00]" />
+            <span className="size-1.5 rounded-full bg-lime-500 dark:bg-brand" />
             Editing 1 Question
           </Badge>
         ) : (

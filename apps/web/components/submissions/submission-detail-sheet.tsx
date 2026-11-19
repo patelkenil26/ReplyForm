@@ -230,7 +230,7 @@ export function SubmissionDetailSheet({
               <IconFingerprint className="size-3 text-muted-foreground" />
               <span>{submission.id.slice(0, 10)}...</span>
               {copiedId ? (
-                <IconCheck className="size-3 text-emerald-400" />
+                <IconCheck className="size-3 text-emerald-700 dark:text-emerald-400" />
               ) : (
                 <IconCopy className="size-3" />
               )}
@@ -271,7 +271,7 @@ export function SubmissionDetailSheet({
               return (
                 <div
                   key={field.id}
-                  className="rounded-xl border border-border/60 bg-muted/15 p-4 hover:border-lime-600/30 dark:hover:border-[#ccff00]/30 transition-all space-y-2.5"
+                  className="rounded-xl border border-border/60 bg-muted/15 p-4 hover:border-lime-600/30 dark:hover:border-brand/30 transition-all space-y-2.5"
                 >
                   {/* Question Title & Type Badge */}
                   <div className="flex items-start justify-between gap-3">
@@ -282,7 +282,10 @@ export function SubmissionDetailSheet({
                       <h4 className="text-xs sm:text-sm font-semibold text-foreground leading-snug">
                         {field.label}
                         {field.isRequired && (
-                          <span className="text-rose-400 ml-1" title="Required field">
+                          <span
+                            className="text-rose-700 dark:text-rose-400 ml-1"
+                            title="Required field"
+                          >
                             *
                           </span>
                         )}
@@ -302,7 +305,7 @@ export function SubmissionDetailSheet({
                     {hasAnswer ? (
                       field.type === "RATING" ? (
                         <div className="flex items-center gap-1.5">
-                          <div className="flex items-center gap-0.5 text-amber-400">
+                          <div className="flex items-center gap-0.5 text-amber-700 dark:text-amber-400">
                             {[1, 2, 3, 4, 5].map((star) =>
                               star <= Number(strVal) ? (
                                 <IconStarFilled key={star} className="size-4 fill-amber-400" />
@@ -344,8 +347,10 @@ export function SubmissionDetailSheet({
             >
               {copiedAnswers ? (
                 <>
-                  <IconCheck className="size-3.5 text-emerald-400" />
-                  <span className="text-emerald-400 font-semibold">Copied Answers!</span>
+                  <IconCheck className="size-3.5 text-emerald-700 dark:text-emerald-400" />
+                  <span className="text-emerald-700 dark:text-emerald-400 font-semibold">
+                    Copied Answers!
+                  </span>
                 </>
               ) : (
                 <>

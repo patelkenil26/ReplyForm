@@ -40,7 +40,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       size="icon"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className={cn(
-        "size-9 rounded-lg border border-border/60 hover:bg-muted text-foreground transition-all cursor-pointer relative",
+        "size-9 rounded-full border-0 bg-card hover:bg-secondary text-foreground transition-colors cursor-pointer relative",
         className,
       )}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
@@ -54,7 +54,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       />
       <IconMoon
         className={cn(
-          "size-4 text-[#CCFF00] dark:text-[#CCFF00] transition-all duration-300 absolute",
+          "size-4 text-brand dark:text-brand transition-all duration-300 absolute",
           isDark ? "scale-100 rotate-0 opacity-100" : "scale-0 -rotate-90 opacity-0",
         )}
       />

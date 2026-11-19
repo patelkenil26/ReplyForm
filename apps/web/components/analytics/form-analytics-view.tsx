@@ -359,7 +359,7 @@ export function FormAnalyticsView({
                 totalCompletions === 0
                   ? "bg-muted text-muted-foreground"
                   : dropOffRate > 50
-                    ? "bg-rose-500/10 text-rose-400"
+                    ? "bg-rose-500/10 text-rose-700 dark:text-rose-400"
                     : "bg-amber-500/10 text-amber-500"
               }`}
             >
@@ -490,7 +490,7 @@ export function FormAnalyticsView({
         <Card className="p-6">
           <CardHeader className="p-0 pb-4">
             <CardTitle className="text-base font-bold flex items-center gap-2">
-              <IconStarFilled className="size-4 text-amber-400" />
+              <IconStarFilled className="size-4 text-amber-700 dark:text-amber-400" />
               Respondent Rating Distribution
             </CardTitle>
             <CardDescription className="text-xs">

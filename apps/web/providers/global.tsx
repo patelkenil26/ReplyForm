@@ -28,12 +28,7 @@ export const GlobalProviders: React.FC<{ children: React.ReactNode }> = ({ child
   );
   return (
     <QueryClientProvider client={queryClient}>
-      <NextThemesProvider
-        attribute="class"
-        defaultTheme="dark"
-        enableSystem
-        disableTransitionOnChange
-      >
+      <NextThemesProvider attribute="class" defaultTheme="light" disableTransitionOnChange>
         <trpc.Provider queryClient={queryClient} client={trpcClient}>
           {children}
           <Toaster position="top-right" />

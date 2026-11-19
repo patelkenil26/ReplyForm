@@ -49,7 +49,7 @@ export function SubmissionsSummaryCards({
           </div>
           <div className="mt-1 text-[11px] sm:text-xs text-muted-foreground flex items-center gap-1.5 truncate">
             {submissionsCount > 0 ? (
-              <span className="inline-flex items-center gap-1 text-emerald-400 font-semibold">
+              <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold">
                 <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 Live &amp; recording
               </span>

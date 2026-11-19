@@ -17,7 +17,7 @@ export function ShowcaseResponses() {
             Live Response Stream (Real-Time)
           </span>
         </div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-lime-500/10 dark:bg-[#CCFF00]/10 border border-lime-600/25 dark:border-[#CCFF00]/25 text-xs font-bold text-lime-800 dark:text-[#CCFF00]">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-lime-500/10 dark:bg-brand/10 border border-lime-600/25 dark:border-brand/25 text-xs font-bold text-lime-800 dark:text-brand">
           <IconFileSpreadsheet className="size-3.5" />
           <span>1-Click CSV Ready</span>
         </div>

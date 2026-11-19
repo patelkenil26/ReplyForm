@@ -3,40 +3,99 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  IconCheck,
-  IconShieldCheck,
   IconBolt,
-  IconFlame,
   IconBuildingStore,
-  IconStarFilled,
-  IconX,
+  IconCheck,
   IconChevronDown,
+  IconClock,
+  IconFlame,
+  IconLink,
   IconLock,
   IconQrcode,
-  IconLink,
-  IconClock,
-  IconCalculator,
+  IconShieldCheck,
   IconTrendingDown,
-  IconTerminal2,
+  IconX,
 } from "@tabler/icons-react";
-import { Button } from "~/components/ui/button";
+import { cn } from "~/lib/utils";
+import { CtaSection } from "~/components/landing/cta-section";
+import {
+  CardSheet,
+  Chip,
+  IconTile,
+  Marker,
+  PageHero,
+  Segmented,
+  SectionHeading,
+  WhiteCard,
+} from "~/components/marketing/primitives";
+
+type PlanId = "starter" | "pro" | "team";
+type MatrixTab = "all" | "limits" | "design" | "security";
+
+const FAQS = [
+  {
+    q: "Do respondents need a ChaiForm account to submit?",
+    a: "Never. Respondents fill and submit your forms anonymously on desktop or mobile with zero friction.",
+  },
+  {
+    q: "Can I upgrade or downgrade whenever I want?",
+    a: "Yes. Plan adjustments take effect immediately with prorated billing from your account settings.",
+  },
+  {
+    q: "What happens if I hit my response limit on Starter?",
+    a: "Your responses are never deleted. When you hit 250 responses, your form rests until your next 30-day reset cycle, or you can instantly upgrade to Pro for 10,000 responses.",
+  },
+  {
+    q: "Which payment options are supported?",
+    a: "We accept all major global credit cards (Visa, Mastercard, Amex). For Indian founders choosing INR, we support domestic cards, Netbanking, and instant UPI (GPay, PhonePe, Paytm).",
+  },
+];
+
+const HIGHLIGHTS = [
+  {
+    icon: IconLink,
+    title: "Custom brand slugs",
+    text: "Clean shareable links like /f/founder-q3 rather than long random query strings.",
+  },
+  {
+    icon: IconClock,
+    title: "Auto-close & caps",
+    text: "Auto-close registrations when 100 entries are hit, or set an automated deadline.",
+  },
+  {
+    icon: IconLock,
+    title: "Password protection",
+    text: "Secure internal feedback, stakeholder forms, and confidential briefs behind passcodes.",
+  },
+  {
+    icon: IconQrcode,
+    title: "Vector QR engine",
+    text: "Generate 1024px PNG and print-ready SVG QR codes in 5 curated brand palettes.",
+  },
+];
+
+function Check({ children, strong }: { children: React.ReactNode; strong?: boolean }) {
+  return (
+    <li className="flex items-start gap-2.5">
+      <IconCheck className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+      <span
+        className={cn("text-sm", strong ? "font-semibold text-foreground" : "text-foreground/75")}
+      >
+        {children}
+      </span>
+    </li>
+  );
+}
 
 export function PricingView() {
   const [isYearly, setIsYearly] = useState(true);
   const [sliderIndex, setSliderIndex] = useState(2); // default 10,000 responses
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [activeMatrixTab, setActiveMatrixTab] = useState<"all" | "limits" | "design" | "security">(
-    "all",
-  );
+  const [matrixTab, setMatrixTab] = useState<MatrixTab>("all");
 
   // Response tiers for the interactive savings calculator (INR)
   const responseTiers = [
-    {
-      responses: "500",
-      typeformCostINR: 2400,
-      bestPlan: "starter",
-      chaiformINR: 0,
-    },
+    { responses: "500", typeformCostINR: 2400, bestPlan: "starter", chaiformINR: 0 },
     {
       responses: "2,500",
       typeformCostINR: 4900,
@@ -67,7 +126,7 @@ export function PricingView() {
   const monthlySavingsINR = currentTier.typeformCostINR - currentTier.chaiformINR;
   const yearlySavingsINR = monthlySavingsINR * 12;
 
-  const getPrice = (plan: "starter" | "pro" | "team") => {
+  const getPrice = (plan: PlanId) => {
     if (plan === "starter") {
       return {
         display: "₹0",
@@ -84,7 +143,6 @@ export function PricingView() {
           }
         : { display: "₹1,499", period: "/ month", subtext: "Billed monthly • Launching soon" };
     }
-    // Team
     return isYearly
       ? {
           display: "₹3,199",
@@ -94,707 +152,453 @@ export function PricingView() {
       : { display: "₹3,999", period: "/ month", subtext: "Billed monthly • Launching soon" };
   };
 
+  const starterPrice = getPrice("starter");
   const proPrice = getPrice("pro");
   const teamPrice = getPrice("team");
-  const starterPrice = getPrice("starter");
+
+  const showLimits = matrixTab === "all" || matrixTab === "limits";
+  const showDesign = matrixTab === "all" || matrixTab === "design";
+  const showSecurity = matrixTab === "all" || matrixTab === "security";
+
+  const proCell = "bg-brand/15 text-center";
+  const yes = <IconCheck className="mx-auto size-4 text-emerald-600" />;
+  const no = <IconX className="mx-auto size-4 text-muted-foreground/50" />;
 
   return (
-    <div className="relative overflow-hidden bg-background text-foreground">
-      {/* Precision Technical Grid Background */}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(currentColor_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.04] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-
-      {/* 1. HERO SECTION */}
-      <section className="relative pt-20 pb-12 text-center max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono tracking-tight border border-border bg-card text-foreground mb-6 shadow-xs">
-          <IconTerminal2 className="size-3.5 text-lime-700 dark:text-[#CCFF00]" />
-          <span>ZERO TYPEFORM TAX • OPEN SAAS PRICING</span>
-        </div>
-
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-foreground leading-[1.06]">
-          Higher form conversions. <br />
-          <span className="text-lime-800 dark:text-[#CCFF00] underline decoration-[#CCFF00]/40 decoration-wavy decoration-2 underline-offset-8">
-            Flat, honest pricing.
+    <div>
+      {/* 1. HERO */}
+      <PageHero
+        eyebrow="Pricing"
+        title={
+          <>
+            Higher form conversions. <Marker>Flat, honest pricing.</Marker>
+          </>
+        }
+        lead="10,000 monthly verified responses included. No hidden per-seat fees. No artificial question limits."
+      >
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Segmented
+            value={isYearly ? "yearly" : "monthly"}
+            onChange={(v) => setIsYearly(v === "yearly")}
+            options={[
+              { value: "monthly", label: "Monthly" },
+              {
+                value: "yearly",
+                label: (
+                  <>
+                    Annual
+                    <span className="rounded-full bg-brand px-1.5 py-0.5 text-[10px] font-bold text-brand-ink">
+                      -20%
+                    </span>
+                  </>
+                ),
+              },
+            ]}
+          />
+          <span className="rounded-full bg-card/80 px-3.5 py-2 text-sm font-medium text-foreground/80">
+            Prices in INR (₹) · Beta
           </span>
-        </h1>
-
-        <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-          10,000 monthly verified responses included. No hidden per-seat fees. No artificial
-          question limits.
-        </p>
-
-        {/* Technical Floating Control Bar */}
-        <div className="mt-10 inline-flex flex-wrap items-center justify-center gap-3 p-1.5 rounded-2xl bg-muted/70 border border-border/80 shadow-md">
-          {/* Indian Currency Indicator */}
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-card border border-border/70 text-xs font-mono font-semibold text-foreground">
-            <span className="size-2 rounded-full bg-lime-500 dark:bg-[#CCFF00] animate-pulse" />
-            <span>INDIAN RUPEES (₹)</span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground uppercase font-bold">
-              BETA
-            </span>
-          </div>
-
-          <div className="h-5 w-[1px] bg-border hidden sm:block" />
-
-          {/* Billing Frequency Toggle */}
-          <div className="flex items-center p-0.5 rounded-xl bg-card border border-border/70 text-xs font-semibold">
-            <button
-              type="button"
-              onClick={() => setIsYearly(false)}
-              className={`px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
-                !isYearly
-                  ? "bg-foreground text-primary-foreground shadow-xs font-bold"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Monthly
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsYearly(true)}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
-                isYearly
-                  ? "bg-foreground text-primary-foreground shadow-xs font-bold"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <span>Annual</span>
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[#CCFF00] text-[#0A0B0D]">
-                -20%
-              </span>
-            </button>
-          </div>
         </div>
-      </section>
+      </PageHero>
 
-      {/* 2. INTERACTIVE SAVINGS ENGINE */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 mb-16">
-        <div className="relative rounded-2xl border border-border/80 bg-card p-6 sm:p-8 shadow-xl">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="text-left max-w-sm">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-lime-800 dark:text-[#CCFF00]">
-                <IconCalculator className="size-4" />
-                <span>Real-Time ROI Engine</span>
+      {/* 2. SAVINGS CALCULATOR */}
+      <section className="mx-auto mt-16 max-w-4xl px-4 sm:px-6 md:mt-24">
+        <CardSheet>
+          <WhiteCard className="p-6 sm:p-9">
+            <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+              <div className="max-w-sm">
+                <h2 className="text-2xl font-semibold leading-tight sm:text-3xl">
+                  Select your expected monthly volume
+                </h2>
+                <p className="mt-2 text-sm text-foreground/70">
+                  Compare your actual monthly spend against equivalent Typeform tiers.
+                </p>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-foreground mt-1">
-                Select your expected monthly volume
-              </h3>
-              <p className="text-xs text-muted-foreground mt-1.5">
-                Compare your actual monthly spend against equivalent Typeform tiers.
-              </p>
+
+              <div className="w-full shrink-0 rounded-3xl bg-foreground px-7 py-5 text-background md:w-auto">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-background/70">
+                  <IconTrendingDown className="size-4 text-brand" />
+                  <span>Annual savings</span>
+                </div>
+                <div className="mt-1 text-4xl font-semibold tabular-nums text-brand">
+                  {`₹${yearlySavingsINR.toLocaleString("en-IN")}`}
+                  <span className="ml-1 text-sm font-normal text-background/60">/ yr</span>
+                </div>
+                <span className="mt-0.5 block text-xs text-background/60">
+                  vs Typeform (₹{(currentTier.typeformCostINR * 12).toLocaleString("en-IN")}/yr)
+                </span>
+              </div>
             </div>
 
-            {/* Savings Callout Box */}
-            <div className="rounded-xl border border-lime-600/30 dark:border-[#CCFF00]/40 bg-lime-500/10 dark:bg-[#CCFF00]/[0.06] px-6 py-4 text-center shrink-0 w-full md:w-auto">
-              <div className="flex items-center justify-center gap-1.5 text-xs font-mono font-bold text-lime-800 dark:text-[#CCFF00]">
-                <IconTrendingDown className="size-4" />
-                <span>ANNUAL SAVINGS</span>
-              </div>
-              <div className="text-3xl font-black text-foreground mt-0.5 font-mono">
-                {`₹${yearlySavingsINR.toLocaleString("en-IN")}`}
-                <span className="text-xs font-normal text-muted-foreground"> / yr</span>
-              </div>
-              <span className="text-[11px] text-muted-foreground block mt-0.5">
-                vs Typeform (₹{(currentTier.typeformCostINR * 12).toLocaleString("en-IN")}/yr)
-              </span>
-            </div>
-          </div>
-
-          {/* Response Slider Chips */}
-          <div className="mt-8">
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
               {responseTiers.map((tier, idx) => {
-                const isSelected = sliderIndex === idx;
+                const selected = sliderIndex === idx;
                 return (
                   <button
-                    key={idx}
+                    key={tier.responses}
                     type="button"
                     onClick={() => setSliderIndex(idx)}
-                    className={`p-3 rounded-xl border text-center transition-all cursor-pointer ${
-                      isSelected
-                        ? "bg-primary/10 border-lime-600 dark:border-[#CCFF00] text-foreground shadow-md ring-1 ring-lime-600/30 dark:ring-[#CCFF00]/30"
-                        : "bg-muted/40 border-border/70 text-muted-foreground hover:border-border hover:text-foreground"
-                    }`}
+                    aria-pressed={selected}
+                    className={cn(
+                      "cursor-pointer rounded-2xl px-3 py-3.5 text-center transition-colors",
+                      selected
+                        ? "bg-foreground text-background"
+                        : "bg-secondary text-foreground hover:bg-secondary/70",
+                    )}
                   >
-                    <span className="block text-sm font-mono font-bold text-foreground">
+                    <span className="block text-base font-semibold tabular-nums">
                       {tier.responses}
                     </span>
-                    <span className="block text-[11px] text-muted-foreground mt-0.5">
+                    <span
+                      className={cn(
+                        "mt-0.5 block text-xs",
+                        selected ? "text-background/70" : "text-muted-foreground",
+                      )}
+                    >
                       responses / mo
                     </span>
                     <span
-                      className={`inline-block mt-2 text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
-                        isSelected
-                          ? "bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D]"
-                          : "bg-muted text-muted-foreground"
-                      }`}
+                      className={cn(
+                        "mt-2 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase",
+                        selected ? "bg-brand text-brand-ink" : "bg-card text-muted-foreground",
+                      )}
                     >
-                      {tier.bestPlan.toUpperCase()}
+                      {tier.bestPlan}
                     </span>
                   </button>
                 );
               })}
             </div>
-          </div>
-        </div>
+          </WhiteCard>
+        </CardSheet>
       </section>
 
-      {/* 3. ASYMMETRICAL PLANS ARCHITECTURE */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* Plan 1: Starter (Col-span 3) */}
-          <div className="lg:col-span-3 rounded-2xl border border-border/80 bg-card p-6 sm:p-7 flex flex-col justify-between transition-all hover:border-border shadow-xs">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
-                  <div className="size-8 rounded-lg bg-muted border border-border/70 flex items-center justify-center text-muted-foreground">
-                    <IconBolt className="size-4" />
-                  </div>
-                  <h3 className="font-bold text-base text-foreground">Starter</h3>
-                </div>
-                <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-muted text-muted-foreground">
-                  Free
-                </span>
+      {/* 3. PLANS */}
+      <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 md:mt-24 lg:px-8">
+        <SectionHeading
+          eyebrow="Plans"
+          title="Start free. Grow when you need to."
+          lead="Starter is free in beta. Pro and Agency are launching soon."
+          align="center"
+        />
+        <CardSheet className="mt-12">
+          <div className="grid items-stretch gap-3 lg:grid-cols-12">
+            {/* Starter */}
+            <WhiteCard className="flex flex-col lg:col-span-3">
+              <div className="flex items-center gap-3">
+                <IconTile icon={IconBolt} />
+                <h3 className="text-xl font-semibold">Starter</h3>
+                <Chip className="ml-auto">Free</Chip>
               </div>
-
-              <p className="text-xs text-muted-foreground leading-relaxed min-h-[34px]">
+              <p className="mt-4 min-h-[40px] text-sm text-foreground/70">
                 For hobbyists and indie experiments testing conversational flow.
               </p>
-
               <div className="my-5">
-                <span className="text-3xl font-extrabold text-foreground font-mono">
-                  {starterPrice.display}
-                </span>
-                <span className="text-xs text-muted-foreground ml-1">{starterPrice.period}</span>
-                <span className="text-[11px] text-muted-foreground block mt-1">
+                <span className="text-4xl font-semibold tabular-nums">{starterPrice.display}</span>
+                <span className="ml-1 text-sm text-muted-foreground">{starterPrice.period}</span>
+                <span className="mt-1 block text-xs text-muted-foreground">
                   {starterPrice.subtext}
                 </span>
               </div>
-
-              <div className="border-t border-border/60 pt-4 space-y-3 text-xs text-muted-foreground">
-                <div className="flex items-center gap-2 text-foreground font-medium">
-                  <IconCheck className="size-4 text-emerald-500 shrink-0" />
-                  <span>Up to 14 active published forms</span>
-                </div>
-                <div className="flex items-center gap-2 text-foreground font-medium">
-                  <IconCheck className="size-4 text-emerald-500 shrink-0" />
-                  <span>250 responses / month</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <IconCheck className="size-4 text-emerald-500 shrink-0" />
-                  <span>All 14 question types</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <IconCheck className="size-4 text-emerald-500 shrink-0" />
-                  <span>Instant CSV exports</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <IconCheck className="size-4 text-emerald-500 shrink-0" />
-                  <span>Responsive iframe embed</span>
-                </div>
+              <ul className="space-y-3 border-t border-border pt-5">
+                <Check strong>Up to 14 active published forms</Check>
+                <Check strong>250 responses / month</Check>
+                <Check>All 14 question types</Check>
+                <Check>Instant CSV exports</Check>
+                <Check>Responsive iframe embed</Check>
+              </ul>
+              <div className="mt-auto pt-8">
+                <Link
+                  href="/forms"
+                  className="inline-flex h-11 w-full items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background transition-opacity hover:opacity-90"
+                >
+                  Start free (14 forms)
+                </Link>
               </div>
-            </div>
+            </WhiteCard>
 
-            <div className="mt-8 pt-4 border-t border-border/60">
-              <Button
-                asChild
-                variant="outline"
-                className="w-full text-xs font-semibold h-10 border-border bg-card hover:bg-muted text-foreground cursor-pointer"
-              >
-                <Link href="/forms">Start Free (14 Forms)</Link>
-              </Button>
-            </div>
-          </div>
-
-          {/* Plan 2: Pro Creator (Col-span 6 - HERO COMMAND CARD) */}
-          <div className="lg:col-span-6 relative rounded-3xl bg-card border-2 border-lime-600 dark:border-[#CCFF00] p-7 sm:p-9 flex flex-col justify-between shadow-2xl shadow-lime-600/10 dark:shadow-[#CCFF00]/15">
-            {/* Top Citron Pill */}
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D] text-[11px] font-mono font-bold tracking-wide uppercase shadow-md">
-                <IconStarFilled className="size-3 text-white dark:text-[#0A0B0D]" /> PRO TIER •
-                COMING SOON
+            {/* Pro (hero card) */}
+            <div className="relative flex flex-col rounded-3xl bg-foreground p-7 text-background sm:p-9 lg:col-span-6">
+              <span className="absolute right-6 top-6 rounded-full bg-brand px-3 py-1 text-xs font-bold text-brand-ink">
+                Coming soon
               </span>
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-3">
-                  <div className="size-10 rounded-xl bg-lime-500/15 dark:bg-[#CCFF00]/10 border border-lime-600/30 dark:border-[#CCFF00]/30 flex items-center justify-center text-lime-800 dark:text-[#CCFF00]">
-                    <IconFlame className="size-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-extrabold text-2xl text-foreground">Pro Creator</h3>
-                    <span className="text-xs text-muted-foreground font-medium">
-                      Built for founders, marketers &amp; serious lead capture
-                    </span>
-                  </div>
-                </div>
-                <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-lime-500/15 dark:bg-[#CCFF00]/15 text-lime-800 dark:text-[#CCFF00] border border-lime-600/30 dark:border-[#CCFF00]/30">
-                  GROWTH
+              <div className="flex items-center gap-3">
+                <span className="flex size-11 items-center justify-center rounded-xl bg-brand text-brand-ink">
+                  <IconFlame className="size-5" />
                 </span>
+                <div>
+                  <h3 className="text-2xl font-semibold">Pro Creator</h3>
+                  <span className="text-sm text-background/65">
+                    Built for founders, marketers &amp; serious lead capture
+                  </span>
+                </div>
               </div>
 
-              {/* Price Banner */}
-              <div className="my-6 p-4 rounded-xl bg-muted/40 border border-border/80 flex items-baseline justify-between flex-wrap gap-2">
+              <div className="my-7 flex flex-wrap items-end justify-between gap-3 rounded-2xl bg-white/[0.07] p-5">
                 <div>
                   <div className="flex items-baseline gap-2">
                     {isYearly && (
-                      <span className="text-lg line-through text-muted-foreground/60 font-mono">
+                      <span className="text-lg tabular-nums text-background/45 line-through">
                         ₹1,499
                       </span>
                     )}
-                    <span className="text-5xl font-black tracking-tight text-foreground font-mono">
+                    <span className="text-4xl font-semibold tabular-nums tracking-tight sm:text-5xl">
                       {proPrice.display}
                     </span>
-                    <span className="text-sm text-muted-foreground">{proPrice.period}</span>
+                    <span className="text-sm text-background/65">{proPrice.period}</span>
                   </div>
-                  <span className="text-xs text-lime-800 dark:text-[#CCFF00] font-mono font-medium block mt-1">
-                    {proPrice.subtext}
-                  </span>
+                  <span className="mt-1 block text-sm text-brand">{proPrice.subtext}</span>
                 </div>
                 <div className="text-right">
-                  <span className="text-xs text-muted-foreground block font-mono">
-                    INCLUDED CAPACITY
-                  </span>
-                  <span className="text-sm font-extrabold text-lime-800 dark:text-[#CCFF00] font-mono">
-                    10,000 Responses / mo
-                  </span>
+                  <span className="block text-xs text-background/60">Included capacity</span>
+                  <span className="text-base font-semibold text-brand">10,000 responses / mo</span>
                 </div>
               </div>
 
-              {/* 2-Column Feature Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs text-muted-foreground pt-1">
-                <div className="flex items-center gap-2 text-foreground font-semibold">
-                  <IconCheck className="size-4 text-emerald-500 shrink-0" />
-                  <span>Unlimited active forms</span>
-                </div>
-                <div className="flex items-center gap-2 text-foreground font-semibold">
-                  <IconCheck className="size-4 text-emerald-500 shrink-0" />
-                  <span>10,000 submissions / month</span>
-                </div>
-                <div className="flex items-center gap-2 text-foreground/90">
-                  <IconCheck className="size-4 text-emerald-500 shrink-0" />
-                  <span>Custom URL slugs (/f/your-brand)</span>
-                </div>
-                <div className="flex items-center gap-2 text-foreground/90">
-                  <IconCheck className="size-4 text-emerald-500 shrink-0" />
-                  <span>Password-protected access</span>
-                </div>
-                <div className="flex items-center gap-2 text-foreground/90">
-                  <IconCheck className="size-4 text-emerald-500 shrink-0" />
-                  <span>Response caps &amp; auto-expiry</span>
-                </div>
-                <div className="flex items-center gap-2 text-foreground/90">
-                  <IconCheck className="size-4 text-emerald-500 shrink-0" />
-                  <span>Vector SVG QR generator</span>
-                </div>
-                <div className="flex items-center gap-2 text-foreground/90">
-                  <IconCheck className="size-4 text-emerald-500 shrink-0" />
-                  <span>Real-time email notifications</span>
-                </div>
-                <div className="flex items-center gap-2 text-foreground/90">
-                  <IconCheck className="size-4 text-emerald-500 shrink-0" />
-                  <span>Priority creator support</span>
-                </div>
+              <ul className="grid gap-3.5 sm:grid-cols-2 [&_svg]:text-brand [&_span]:text-background/85!">
+                <Check strong>Unlimited active forms</Check>
+                <Check strong>10,000 submissions / month</Check>
+                <Check>Custom URL slugs (/f/your-brand)</Check>
+                <Check>Password-protected access</Check>
+                <Check>Response caps &amp; auto-expiry</Check>
+                <Check>Vector SVG QR generator</Check>
+                <Check>Real-time email notifications</Check>
+                <Check>Priority creator support</Check>
+              </ul>
+
+              <div className="mt-auto pt-8">
+                <button
+                  type="button"
+                  disabled
+                  className="inline-flex h-12 w-full cursor-not-allowed items-center justify-center gap-2 rounded-full bg-white/10 text-sm font-semibold text-background/80"
+                >
+                  <IconLock className="size-4 text-brand" />
+                  <span>Coming soon · Beta access active</span>
+                </button>
               </div>
             </div>
 
-            <div className="mt-8 pt-5 border-t border-border/80">
-              <Button
-                disabled
-                className="w-full text-xs font-mono font-bold h-12 rounded-xl bg-muted border border-border text-foreground flex items-center justify-center gap-2 cursor-not-allowed opacity-90 shadow-xs"
-              >
-                <IconLock className="size-4 text-lime-600 dark:text-[#CCFF00]" />
-                <span>COMING SOON • BETA ACCESS ACTIVE</span>
-              </Button>
-            </div>
-          </div>
-
-          {/* Plan 3: Agency (Col-span 3) */}
-          <div className="lg:col-span-3 rounded-2xl border border-border/80 bg-card p-6 sm:p-7 flex flex-col justify-between transition-all hover:border-border shadow-xs">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
-                  <div className="size-8 rounded-lg bg-muted border border-border/70 flex items-center justify-center text-muted-foreground">
-                    <IconBuildingStore className="size-4" />
-                  </div>
-                  <h3 className="font-bold text-base text-foreground">Agency</h3>
-                </div>
-                <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-muted text-muted-foreground">
-                  Scale
-                </span>
+            {/* Agency */}
+            <WhiteCard className="flex flex-col lg:col-span-3">
+              <div className="flex items-center gap-3">
+                <IconTile icon={IconBuildingStore} />
+                <h3 className="text-xl font-semibold">Agency</h3>
+                <Chip className="ml-auto">Scale</Chip>
               </div>
-
-              <p className="text-xs text-muted-foreground leading-relaxed min-h-[34px]">
+              <p className="mt-4 min-h-[40px] text-sm text-foreground/70">
                 For marketing agencies &amp; high-volume teams needing 100% white-label.
               </p>
-
               <div className="my-5">
-                <span className="text-3xl font-extrabold text-foreground font-mono">
-                  {teamPrice.display}
-                </span>
-                <span className="text-xs text-muted-foreground ml-1">{teamPrice.period}</span>
-                <span className="text-[11px] text-muted-foreground block mt-1">
+                <span className="text-4xl font-semibold tabular-nums">{teamPrice.display}</span>
+                <span className="ml-1 text-sm text-muted-foreground">{teamPrice.period}</span>
+                <span className="mt-1 block text-xs text-muted-foreground">
                   {teamPrice.subtext}
                 </span>
               </div>
-
-              <div className="border-t border-border/60 pt-4 space-y-3 text-xs text-muted-foreground">
-                <div className="flex items-center gap-2 text-foreground font-medium">
-                  <IconCheck className="size-4 text-emerald-500 shrink-0" />
-                  <span>Everything in Pro</span>
-                </div>
-                <div className="flex items-center gap-2 text-foreground font-medium">
-                  <IconCheck className="size-4 text-emerald-500 shrink-0" />
-                  <span>100,000 responses / mo</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <IconCheck className="size-4 text-emerald-500 shrink-0" />
-                  <span>100% White-label (No watermark)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <IconCheck className="size-4 text-emerald-500 shrink-0" />
-                  <span>Instant webhooks to APIs</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <IconCheck className="size-4 text-emerald-500 shrink-0" />
-                  <span>Multi-theme custom palettes</span>
-                </div>
+              <ul className="space-y-3 border-t border-border pt-5">
+                <Check strong>Everything in Pro</Check>
+                <Check strong>100,000 responses / mo</Check>
+                <Check>100% white-label (no watermark)</Check>
+                <Check>Instant webhooks to APIs</Check>
+                <Check>Multi-theme custom palettes</Check>
+              </ul>
+              <div className="mt-auto pt-8">
+                <button
+                  type="button"
+                  disabled
+                  className="inline-flex h-11 w-full cursor-not-allowed items-center justify-center rounded-full bg-secondary text-sm font-semibold text-muted-foreground"
+                >
+                  Coming soon
+                </button>
               </div>
-            </div>
+            </WhiteCard>
+          </div>
+        </CardSheet>
 
-            <div className="mt-8 pt-4 border-t border-border/60">
-              <Button
-                disabled
-                variant="outline"
-                className="w-full text-xs font-semibold h-10 border-border bg-muted/40 text-muted-foreground cursor-not-allowed"
-              >
-                <span>Coming Soon</span>
-              </Button>
-            </div>
-          </div>
-        </div>
-
-        {/* Minimal Trust Strip */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-8 text-xs font-mono text-muted-foreground border-y border-border/60 py-4">
-          <div className="flex items-center gap-2">
-            <IconShieldCheck className="size-4 text-emerald-500" />
-            <span>30-DAY REFUND GUARANTEE</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <IconCheck className="size-4 text-emerald-500" />
-            <span>CANCEL ANYTIME</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <IconCheck className="size-4 text-emerald-500" />
-            <span>NO CARD REQUIRED FOR STARTER</span>
-          </div>
-        </div>
+        <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-foreground/75">
+          <li className="flex items-center gap-2">
+            <IconShieldCheck className="size-4 text-emerald-600" />
+            30-day refund guarantee
+          </li>
+          <li className="flex items-center gap-2">
+            <IconCheck className="size-4 text-emerald-600" />
+            Cancel anytime
+          </li>
+          <li className="flex items-center gap-2">
+            <IconCheck className="size-4 text-emerald-600" />
+            No card required for Starter
+          </li>
+        </ul>
       </section>
 
-      {/* 4. ARCHITECTURAL BENTO GRID */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-mono font-bold text-lime-800 dark:text-[#CCFF00] uppercase tracking-widest block mb-2">
-            ENGINEERING CRAFT
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-            Built for high conversion &amp; clean workflows
-          </h2>
-          <p className="text-sm text-muted-foreground mt-2">
-            Key tools designed to eliminate drop-offs and collect reliable data.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {/* Bento 1: Custom Slugs */}
-          <div className="rounded-2xl border border-border/80 bg-card p-6 hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 transition-all group shadow-xs">
-            <div className="size-10 rounded-xl bg-muted border border-border/70 text-lime-800 dark:text-[#CCFF00] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-              <IconLink className="size-5" />
-            </div>
-            <h4 className="font-bold text-base text-foreground">Custom Brand Slugs</h4>
-            <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-              Clean shareable links like{" "}
-              <span className="text-lime-800 dark:text-[#CCFF00] font-mono">/f/founder-q3</span>{" "}
-              rather than long random query strings.
-            </p>
+      {/* 4. HIGHLIGHTS */}
+      <section className="mx-auto mt-24 max-w-6xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Built-in"
+          title="Built for high conversion & clean workflows"
+          lead="Key tools designed to eliminate drop-offs and collect reliable data."
+        />
+        <CardSheet className="mt-12">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {HIGHLIGHTS.map((h) => (
+              <WhiteCard key={h.title}>
+                <IconTile icon={h.icon} />
+                <h3 className="mt-5 text-lg font-semibold">{h.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-foreground/70">{h.text}</p>
+              </WhiteCard>
+            ))}
           </div>
-
-          {/* Bento 2: Expiry & Caps */}
-          <div className="rounded-2xl border border-border/80 bg-card p-6 hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 transition-all group shadow-xs">
-            <div className="size-10 rounded-xl bg-muted border border-border/70 text-lime-800 dark:text-[#CCFF00] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-              <IconClock className="size-5" />
-            </div>
-            <h4 className="font-bold text-base text-foreground">Auto-Close &amp; Caps</h4>
-            <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-              Auto-close registrations when 100 entries are hit, or set an automated deadline.
-            </p>
-          </div>
-
-          {/* Bento 3: Password Protection */}
-          <div className="rounded-2xl border border-border/80 bg-card p-6 hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 transition-all group shadow-xs">
-            <div className="size-10 rounded-xl bg-muted border border-border/70 text-lime-800 dark:text-[#CCFF00] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-              <IconLock className="size-5" />
-            </div>
-            <h4 className="font-bold text-base text-foreground">Password Protection</h4>
-            <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-              Secure internal feedback, stakeholder forms, and confidential briefs behind passcodes.
-            </p>
-          </div>
-
-          {/* Bento 4: Vector QR Generator */}
-          <div className="rounded-2xl border border-border/80 bg-card p-6 hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 transition-all group shadow-xs">
-            <div className="size-10 rounded-xl bg-muted border border-border/70 text-lime-800 dark:text-[#CCFF00] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-              <IconQrcode className="size-5" />
-            </div>
-            <h4 className="font-bold text-base text-foreground">Vector QR Engine</h4>
-            <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-              Generate 1024px PNG and print-ready SVG QR codes in 5 curated brand palettes.
-            </p>
-          </div>
-        </div>
+        </CardSheet>
       </section>
 
-      {/* 5. FILTERABLE CAPABILITY MATRIX */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 mb-24">
-        <div className="text-center mb-10">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
-            Detailed Capability Matrix
-          </h2>
-          <p className="text-xs text-muted-foreground mt-1">
-            Full technical breakdown across each subscription tier.
-          </p>
-
-          {/* Filter Pills */}
-          <div className="mt-6 inline-flex p-1 rounded-xl bg-muted/60 border border-border/80 text-xs font-mono">
-            <button
-              type="button"
-              onClick={() => setActiveMatrixTab("all")}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                activeMatrixTab === "all"
-                  ? "bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D] font-bold shadow-xs"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              All Features
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveMatrixTab("limits")}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                activeMatrixTab === "limits"
-                  ? "bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D] font-bold shadow-xs"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Volume &amp; Limits
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveMatrixTab("design")}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                activeMatrixTab === "design"
-                  ? "bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D] font-bold shadow-xs"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Branding
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveMatrixTab("security")}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                activeMatrixTab === "security"
-                  ? "bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D] font-bold shadow-xs"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Security
-            </button>
-          </div>
+      {/* 5. CAPABILITY MATRIX */}
+      <section className="mx-auto mt-24 max-w-5xl px-4 sm:px-6">
+        <SectionHeading
+          eyebrow="Compare"
+          title="Detailed capability matrix"
+          lead="Full breakdown across each subscription tier."
+          align="center"
+        />
+        <div className="mt-8 flex justify-center">
+          <Segmented<MatrixTab>
+            tone="grey"
+            value={matrixTab}
+            onChange={setMatrixTab}
+            options={[
+              { value: "all", label: "All features" },
+              { value: "limits", label: "Volume & limits" },
+              { value: "design", label: "Branding" },
+              { value: "security", label: "Security" },
+            ]}
+          />
         </div>
 
-        <div className="rounded-2xl border border-border/80 bg-card overflow-hidden shadow-xl">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[560px] text-left border-collapse text-xs">
-              <thead>
-                <tr className="bg-muted/50 border-b border-border/80">
-                  <th className="p-4 sm:p-5 font-bold text-foreground uppercase tracking-wider w-2/5 font-mono">
-                    Capability
-                  </th>
-                  <th className="p-4 sm:p-5 font-bold text-muted-foreground uppercase tracking-wider text-center w-1/5 font-mono">
-                    Starter
-                  </th>
-                  <th className="p-4 sm:p-5 font-bold text-lime-800 dark:text-[#CCFF00] uppercase tracking-wider text-center w-1/5 bg-lime-500/10 dark:bg-[#CCFF00]/[0.05] border-x border-lime-600/20 dark:border-[#CCFF00]/20 font-mono">
-                    Pro Creator
-                  </th>
-                  <th className="p-4 sm:p-5 font-bold text-muted-foreground uppercase tracking-wider text-center w-1/5 font-mono">
-                    Agency
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border/50">
-                {(activeMatrixTab === "all" || activeMatrixTab === "limits") && (
-                  <>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-4 font-medium text-foreground">Active Forms</td>
-                      <td className="p-4 text-center text-muted-foreground font-mono">14 (Beta)</td>
-                      <td className="p-4 text-center font-mono font-bold text-lime-800 dark:text-[#CCFF00] bg-lime-500/5 dark:bg-[#CCFF00]/[0.03] border-x border-lime-600/15 dark:border-[#CCFF00]/15">
-                        UNLIMITED (Soon)
-                      </td>
-                      <td className="p-4 text-center font-mono font-bold text-foreground">
-                        UNLIMITED (Soon)
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-4 font-medium text-foreground">Monthly Submissions</td>
-                      <td className="p-4 text-center text-muted-foreground font-mono">250 / mo</td>
-                      <td className="p-4 text-center font-mono font-bold text-lime-800 dark:text-[#CCFF00] bg-lime-500/5 dark:bg-[#CCFF00]/[0.03] border-x border-lime-600/15 dark:border-[#CCFF00]/15">
-                        10,000 / mo
-                      </td>
-                      <td className="p-4 text-center font-mono font-bold text-foreground">
-                        100,000 / mo
-                      </td>
-                    </tr>
-                  </>
-                )}
-
-                {(activeMatrixTab === "all" || activeMatrixTab === "design") && (
-                  <>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-4 font-medium text-foreground">Custom Brand URL Slug</td>
-                      <td className="p-4 text-center">
-                        <IconX className="size-4 text-muted-foreground/50 mx-auto" />
-                      </td>
-                      <td className="p-4 text-center bg-lime-500/5 dark:bg-[#CCFF00]/[0.03] border-x border-lime-600/15 dark:border-[#CCFF00]/15">
-                        <IconCheck className="size-4 text-emerald-500 mx-auto" />
-                      </td>
-                      <td className="p-4 text-center">
-                        <IconCheck className="size-4 text-emerald-500 mx-auto" />
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-4 font-medium text-foreground">
-                        White-Label (Remove ChaiForm Badge)
-                      </td>
-                      <td className="p-4 text-center">
-                        <IconX className="size-4 text-muted-foreground/50 mx-auto" />
-                      </td>
-                      <td className="p-4 text-center bg-lime-500/5 dark:bg-[#CCFF00]/[0.03] border-x border-lime-600/15 dark:border-[#CCFF00]/15">
-                        <IconX className="size-4 text-muted-foreground/50 mx-auto" />
-                      </td>
-                      <td className="p-4 text-center">
-                        <IconCheck className="size-4 text-emerald-500 mx-auto" />
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-4 font-medium text-foreground">
-                        1024px High-Res Vector QR Codes
-                      </td>
-                      <td className="p-4 text-center text-muted-foreground font-mono">Standard</td>
-                      <td className="p-4 text-center font-mono font-bold text-lime-800 dark:text-[#CCFF00] bg-lime-500/5 dark:bg-[#CCFF00]/[0.03] border-x border-lime-600/15 dark:border-[#CCFF00]/15">
-                        PNG &amp; SVG
-                      </td>
-                      <td className="p-4 text-center font-mono font-bold text-foreground">
-                        PNG &amp; SVG
-                      </td>
-                    </tr>
-                  </>
-                )}
-
-                {(activeMatrixTab === "all" || activeMatrixTab === "security") && (
-                  <>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-4 font-medium text-foreground">Password Protected Forms</td>
-                      <td className="p-4 text-center">
-                        <IconX className="size-4 text-muted-foreground/50 mx-auto" />
-                      </td>
-                      <td className="p-4 text-center bg-lime-500/5 dark:bg-[#CCFF00]/[0.03] border-x border-lime-600/15 dark:border-[#CCFF00]/15">
-                        <IconCheck className="size-4 text-emerald-500 mx-auto" />
-                      </td>
-                      <td className="p-4 text-center">
-                        <IconCheck className="size-4 text-emerald-500 mx-auto" />
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-4 font-medium text-foreground">
-                        Auto-Close Expiry &amp; Response Limits
-                      </td>
-                      <td className="p-4 text-center">
-                        <IconX className="size-4 text-muted-foreground/50 mx-auto" />
-                      </td>
-                      <td className="p-4 text-center bg-lime-500/5 dark:bg-[#CCFF00]/[0.03] border-x border-lime-600/15 dark:border-[#CCFF00]/15">
-                        <IconCheck className="size-4 text-emerald-500 mx-auto" />
-                      </td>
-                      <td className="p-4 text-center">
-                        <IconCheck className="size-4 text-emerald-500 mx-auto" />
-                      </td>
-                    </tr>
-                  </>
-                )}
-              </tbody>
-            </table>
+        <CardSheet className="mt-8">
+          <div className="overflow-hidden rounded-3xl bg-card">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-border">
+                    <th className="w-2/5 p-4 font-semibold sm:p-5">Capability</th>
+                    <th className="w-1/5 p-4 text-center font-semibold text-muted-foreground sm:p-5">
+                      Starter
+                    </th>
+                    <th className="w-1/5 bg-brand/25 p-4 text-center font-semibold sm:p-5">
+                      Pro Creator
+                    </th>
+                    <th className="w-1/5 p-4 text-center font-semibold text-muted-foreground sm:p-5">
+                      Agency
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {showLimits && (
+                    <>
+                      <tr>
+                        <td className="p-4 font-medium">Active forms</td>
+                        <td className="p-4 text-center text-muted-foreground">14 (Beta)</td>
+                        <td className={cn("p-4 font-semibold", proCell)}>Unlimited (soon)</td>
+                        <td className="p-4 text-center font-semibold">Unlimited (soon)</td>
+                      </tr>
+                      <tr>
+                        <td className="p-4 font-medium">Monthly submissions</td>
+                        <td className="p-4 text-center text-muted-foreground">250 / mo</td>
+                        <td className={cn("p-4 font-semibold", proCell)}>10,000 / mo</td>
+                        <td className="p-4 text-center font-semibold">100,000 / mo</td>
+                      </tr>
+                    </>
+                  )}
+                  {showDesign && (
+                    <>
+                      <tr>
+                        <td className="p-4 font-medium">Custom brand URL slug</td>
+                        <td className="p-4">{no}</td>
+                        <td className={cn("p-4", proCell)}>{yes}</td>
+                        <td className="p-4">{yes}</td>
+                      </tr>
+                      <tr>
+                        <td className="p-4 font-medium">White-label (remove ChaiForm badge)</td>
+                        <td className="p-4">{no}</td>
+                        <td className={cn("p-4", proCell)}>{no}</td>
+                        <td className="p-4">{yes}</td>
+                      </tr>
+                      <tr>
+                        <td className="p-4 font-medium">1024px high-res vector QR codes</td>
+                        <td className="p-4 text-center text-muted-foreground">Standard</td>
+                        <td className={cn("p-4 font-semibold", proCell)}>PNG &amp; SVG</td>
+                        <td className="p-4 text-center font-semibold">PNG &amp; SVG</td>
+                      </tr>
+                    </>
+                  )}
+                  {showSecurity && (
+                    <>
+                      <tr>
+                        <td className="p-4 font-medium">Password protected forms</td>
+                        <td className="p-4">{no}</td>
+                        <td className={cn("p-4", proCell)}>{yes}</td>
+                        <td className="p-4">{yes}</td>
+                      </tr>
+                      <tr>
+                        <td className="p-4 font-medium">Auto-close expiry &amp; response limits</td>
+                        <td className="p-4">{no}</td>
+                        <td className={cn("p-4", proCell)}>{yes}</td>
+                        <td className="p-4">{yes}</td>
+                      </tr>
+                    </>
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
+        </CardSheet>
       </section>
 
-      {/* 6. TECHNICAL FAQ */}
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-24">
-        <div className="text-center mb-10">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
-            Frequently Asked Questions
-          </h2>
-          <p className="text-xs text-muted-foreground mt-1">
-            Direct answers to subscription and platform questions.
-          </p>
-        </div>
-
-        <div className="space-y-3">
-          {[
-            {
-              q: "Do respondents need a ChaiForm account to submit?",
-              a: "Never. Respondents fill and submit your forms anonymously on desktop or mobile with zero friction.",
-            },
-            {
-              q: "Can I upgrade or downgrade whenever I want?",
-              a: "Yes. Plan adjustments take effect immediately with prorated billing from your account settings.",
-            },
-            {
-              q: "What happens if I hit my response limit on Starter?",
-              a: "Your responses are never deleted. When you hit 250 responses, your form rests until your next 30-day reset cycle, or you can instantly upgrade to Pro for 10,000 responses.",
-            },
-            {
-              q: "Which payment options are supported?",
-              a: "We accept all major global credit cards (Visa, Mastercard, Amex). For Indian founders choosing INR, we support domestic cards, Netbanking, and instant UPI (GPay, PhonePe, Paytm).",
-            },
-          ].map((faq, idx) => {
+      {/* 6. FAQ */}
+      <section className="mx-auto mt-24 max-w-3xl px-4 sm:px-6">
+        <SectionHeading
+          eyebrow="FAQ"
+          title="Questions about pricing"
+          lead="Direct answers to subscription and platform questions."
+          align="center"
+        />
+        <CardSheet className="mt-10 space-y-2">
+          {FAQS.map((faq, idx) => {
             const isOpen = openFaq === idx;
             return (
-              <div
-                key={idx}
-                className="rounded-xl border border-border/80 bg-card overflow-hidden transition-all duration-200 shadow-xs"
-              >
+              <div key={faq.q} className="overflow-hidden rounded-2xl bg-card">
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-muted/40"
+                  aria-expanded={isOpen}
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left"
                 >
-                  <span className="font-semibold text-sm text-foreground">{faq.q}</span>
-                  <IconChevronDown
-                    className={`size-4 text-muted-foreground shrink-0 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-lime-800 dark:text-[#CCFF00]" : ""
-                    }`}
-                  />
+                  <span className="font-semibold">{faq.q}</span>
+                  <span
+                    className={cn(
+                      "flex size-7 shrink-0 items-center justify-center rounded-full transition-colors",
+                      isOpen ? "bg-foreground text-background" : "bg-secondary text-foreground",
+                    )}
+                  >
+                    <IconChevronDown
+                      className={cn(
+                        "size-4 transition-transform duration-200",
+                        isOpen && "rotate-180",
+                      )}
+                    />
+                  </span>
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-0 text-xs text-muted-foreground leading-relaxed border-t border-border/40">
-                    {faq.a}
-                  </div>
+                  <p className="px-5 pb-5 text-sm leading-relaxed text-foreground/70">{faq.a}</p>
                 )}
               </div>
             );
           })}
-        </div>
+        </CardSheet>
       </section>
+
+      <div className="mt-8">
+        <CtaSection />
+      </div>
     </div>
   );
 }

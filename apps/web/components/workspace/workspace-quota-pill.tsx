@@ -41,7 +41,7 @@ export function WorkspaceQuotaPill() {
           />
           <IconBolt
             className={`size-3.5 shrink-0 ${
-              isNearLimit ? "text-amber-400" : landingTheme.iconColor
+              isNearLimit ? "text-amber-700 dark:text-amber-400" : landingTheme.iconColor
             }`}
           />
 
@@ -85,7 +85,7 @@ export function WorkspaceQuotaPill() {
               </div>
             </div>
 
-            <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-semibold">
+            <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold">
               <span className="size-1 rounded-full bg-emerald-400 animate-pulse" />
               <span>Active</span>
             </span>
@@ -114,7 +114,7 @@ export function WorkspaceQuotaPill() {
           {/* Plan Feature Snapshot */}
           <div className="rounded-xl bg-muted/30 border border-border/40 p-2.5 text-[11px] text-muted-foreground space-y-1">
             <div className="flex items-center gap-1.5 text-foreground font-medium text-[10px] uppercase tracking-wider">
-              <IconShieldCheck className="size-3 text-emerald-400" />
+              <IconShieldCheck className="size-3 text-emerald-700 dark:text-emerald-400" />
               <span>Free Plan Includes</span>
             </div>
             <p className="text-[10px] leading-relaxed">

@@ -10,6 +10,7 @@ import { apiReference } from "@scalar/express-api-reference";
 import { serverRouter, createContext } from "@repo/trpc/server";
 
 import { env } from "./env";
+import { chaiAuthRouter } from "./chaiauth";
 import cookieParser from "cookie-parser";
 
 export const app = express();
@@ -26,6 +27,7 @@ const allowedOrigins = [
   "https://kenilpatel.in",
   "https://chaiform.kenilpatel.in",
   "http://localhost:3000",
+  "http://localhost:3001",
 ]
   .filter(Boolean)
   .map((o) => o.replace(/\/+$/, ""));
@@ -58,6 +60,8 @@ app.use(cors(corsOptions));
 app.use(cookieParser());
 
 app.use(express.json({ limit: "1mb" }));
+
+app.use("/auth/chaiauth", chaiAuthRouter);
 
 app.get("/", (req, res) => {
   return res.json({ message: " is up and running..." });

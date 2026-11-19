@@ -206,7 +206,7 @@ export function NavUser({ user }: NavUserProps) {
                   className="flex items-center justify-between gap-2"
                 >
                   <div className="flex items-center gap-2">
-                    <IconSparkles className="size-4 text-amber-400" />
+                    <IconSparkles className="size-4 text-amber-700 dark:text-amber-400" />
                     <span>Upgrade to Pro</span>
                   </div>
                   <span className="text-[10px] px-1.5 py-0.5 rounded-full font-mono bg-amber-500/10 text-amber-500 border border-amber-500/20 font-semibold">

@@ -114,7 +114,7 @@ export function SubmissionsToolbar({
             {isFiltered ? (
               <Badge
                 variant="outline"
-                className="font-mono text-[10px] gap-1 bg-lime-500/10 text-lime-700 dark:text-[#ccff00] border-lime-600/30 dark:border-[#ccff00]/30 font-semibold"
+                className="font-mono text-[10px] gap-1 bg-lime-500/10 text-lime-700 dark:text-brand border-lime-600/30 dark:border-brand/30 font-semibold"
               >
                 {filteredCount} of {totalCount}
               </Badge>
@@ -195,7 +195,7 @@ export function SubmissionsToolbar({
                   onClick={onExportCsv}
                   className="text-xs flex items-center gap-2 cursor-pointer py-2 rounded-lg"
                 >
-                  <IconFileSpreadsheet className="size-4 text-emerald-400" />
+                  <IconFileSpreadsheet className="size-4 text-emerald-700 dark:text-emerald-400" />
                   <div className="flex flex-col">
                     <span className="font-semibold text-foreground">Export as CSV</span>
                     <span className="text-[10px] text-muted-foreground">
@@ -208,7 +208,7 @@ export function SubmissionsToolbar({
                     onClick={onExportJson}
                     className="text-xs flex items-center gap-2 cursor-pointer py-2 rounded-lg"
                   >
-                    <IconFileCode className="size-4 text-lime-600 dark:text-[#ccff00]" />
+                    <IconFileCode className="size-4 text-lime-600 dark:text-brand" />
                     <div className="flex flex-col">
                       <span className="font-semibold text-foreground">Export as JSON</span>
                       <span className="text-[10px] text-muted-foreground">

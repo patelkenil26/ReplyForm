@@ -37,7 +37,7 @@ const UPCOMING_THEMES = [
     desc: "Neon green & cyan highlights, dark terminal backgrounds, and futuristic monospace styling.",
     icon: IconTerminal,
     accent: "from-emerald-500 to-cyan-500",
-    badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+    badgeColor: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20",
   },
   {
     name: "Anime Aesthetic",
@@ -45,7 +45,7 @@ const UPCOMING_THEMES = [
     desc: "Soft pastel gradients, high-energy accents, rounded bouncy card geometry, and playful fonts.",
     icon: IconBrush,
     accent: "from-pink-500 to-purple-500",
-    badgeColor: "bg-pink-500/10 text-pink-400 border-pink-500/20",
+    badgeColor: "bg-pink-500/10 text-pink-700 dark:text-pink-400 border-pink-500/20",
   },
   {
     name: "Movies & Cinema",
@@ -53,7 +53,7 @@ const UPCOMING_THEMES = [
     desc: "Deep obsidian backdrop, rich champagne gold accents, and cinematic serif typography.",
     icon: IconMovie,
     accent: "from-amber-500 to-orange-600",
-    badgeColor: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+    badgeColor: "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20",
   },
   {
     name: "Nature / Calm",
@@ -61,7 +61,7 @@ const UPCOMING_THEMES = [
     desc: "Earthy moss greens, soothing warm tones, clean organic aesthetics, and peaceful typography.",
     icon: IconLeaf,
     accent: "from-emerald-600 to-teal-500",
-    badgeColor: "bg-teal-500/10 text-teal-400 border-teal-500/20",
+    badgeColor: "bg-teal-500/10 text-teal-700 dark:text-teal-400 border-teal-500/20",
   },
 ];
 

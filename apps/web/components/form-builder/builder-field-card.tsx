@@ -108,7 +108,7 @@ export function BuilderFieldCard({
         field.hasError
           ? "border-destructive/80 bg-destructive/5"
           : field.isDraft
-            ? "border-lime-500/40 bg-lime-500/5 dark:bg-[#ccff00]/5 shadow-2xs"
+            ? "border-lime-500/40 bg-lime-500/5 dark:bg-brand/5 shadow-2xs"
             : isEditMode
               ? "border-border/90 bg-card"
               : "border-border/60 bg-card/60"
@@ -181,7 +181,7 @@ export function BuilderFieldCard({
                     className={`h-8 text-sm font-medium rounded-lg w-full pr-14 bg-background/80 transition ${
                       field.hasError
                         ? "border-destructive focus-visible:ring-destructive"
-                        : "border-border/80 focus-visible:ring-lime-500/30 focus-visible:border-lime-500/50 dark:focus-visible:ring-[#ccff00]/30"
+                        : "border-border/80 focus-visible:ring-lime-500/30 focus-visible:border-lime-500/50 dark:focus-visible:ring-brand/30"
                     }`}
                     autoFocus={!field.label}
                   />
@@ -232,7 +232,7 @@ export function BuilderFieldCard({
                     }
                     className={`h-7 px-2.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer select-none inline-flex items-center gap-1 ${
                       field.isRequired
-                        ? "bg-lime-500/10 dark:bg-[#ccff00]/10 border-lime-500/30 text-lime-700 dark:text-[#ccff00]"
+                        ? "bg-lime-500/10 dark:bg-brand/10 border-lime-500/30 text-lime-700 dark:text-brand"
                         : "bg-muted/40 border-border/50 text-muted-foreground hover:text-foreground"
                     }`}
                     title="Click to toggle required"
@@ -291,7 +291,7 @@ export function BuilderFieldCard({
                   {field.isRequired ? (
                     <Badge
                       variant="secondary"
-                      className="text-[10px] bg-lime-500/10 dark:bg-[#ccff00]/10 text-lime-700 dark:text-[#ccff00] border border-lime-500/20 font-medium py-0 px-1.5"
+                      className="text-[10px] bg-lime-500/10 dark:bg-brand/10 text-lime-700 dark:text-brand border border-lime-500/20 font-medium py-0 px-1.5"
                     >
                       Required
                     </Badge>

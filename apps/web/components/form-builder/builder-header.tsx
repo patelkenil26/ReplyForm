@@ -162,7 +162,7 @@ export function BuilderHeader({
                   {form.slug && (
                     <Badge
                       variant="outline"
-                      className="text-xs font-mono border-lime-500/30 bg-lime-500/10 dark:bg-[#ccff00]/10 text-lime-700 dark:text-[#ccff00] gap-1"
+                      className="text-xs font-mono border-lime-500/30 bg-lime-500/10 dark:bg-brand/10 text-lime-700 dark:text-brand gap-1"
                     >
                       <IconLink className="size-3" />
                       /form/{form.slug}
@@ -205,7 +205,7 @@ export function BuilderHeader({
                   {form.isPasswordProtected && (
                     <Badge
                       variant="outline"
-                      className="text-xs font-mono border-lime-500/30 bg-lime-500/10 dark:bg-[#ccff00]/10 text-lime-700 dark:text-[#ccff00] gap-1"
+                      className="text-xs font-mono border-lime-500/30 bg-lime-500/10 dark:bg-brand/10 text-lime-700 dark:text-brand gap-1"
                     >
                       <IconLock className="size-3" />
                       Protected
@@ -309,7 +309,7 @@ export function BuilderHeader({
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild className="cursor-pointer gap-2 text-xs">
                   <Link href={`/forms/${formId}/submissions`}>
-                    <IconChartBar className="size-3.5 text-lime-600 dark:text-[#ccff00]" />
+                    <IconChartBar className="size-3.5 text-lime-600 dark:text-brand" />
                     <span>View Submissions</span>
                   </Link>
                 </DropdownMenuItem>
@@ -371,10 +371,10 @@ export function BuilderHeader({
             variant="outline"
             size="sm"
             onClick={onOpenTheme}
-            className="h-8 text-xs gap-1.5 cursor-pointer hover:border-lime-500/40 dark:hover:border-[#ccff00]/40 transition-colors"
+            className="h-8 text-xs gap-1.5 cursor-pointer hover:border-lime-500/40 dark:hover:border-brand/40 transition-colors"
             title="Choose curated gradient themes, background colors, and button accents"
           >
-            <IconPalette className="size-3.5 text-lime-600 dark:text-[#ccff00]" />
+            <IconPalette className="size-3.5 text-lime-600 dark:text-brand" />
             <span>Design & Theme</span>
           </Button>
 
@@ -382,10 +382,10 @@ export function BuilderHeader({
             variant="outline"
             size="sm"
             onClick={onOpenLimits}
-            className="h-8 text-xs gap-1.5 cursor-pointer hover:border-lime-500/40 dark:hover:border-[#ccff00]/40 transition-colors"
+            className="h-8 text-xs gap-1.5 cursor-pointer hover:border-lime-500/40 dark:hover:border-brand/40 transition-colors"
             title="Configure Custom Slug, Password Protection, Limits & Expiry"
           >
-            <IconAdjustmentsHorizontal className="size-3.5 text-lime-600 dark:text-[#ccff00]" />
+            <IconAdjustmentsHorizontal className="size-3.5 text-lime-600 dark:text-brand" />
             <span>Settings & Access</span>
           </Button>
 

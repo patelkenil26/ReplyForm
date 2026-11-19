@@ -69,7 +69,7 @@ export const INITIAL_BUILDER_QUESTIONS: BuilderQuestionItem[] = [
 ];
 
 export const BUILDER_FIELD_TYPES: BuilderFieldTypeOption[] = [
-  { id: "rating", label: "Rating Stars", dotColorClass: "bg-lime-600 dark:bg-[#CCFF00]" },
+  { id: "rating", label: "Rating Stars", dotColorClass: "bg-lime-600 dark:bg-brand" },
   { id: "choice", label: "Multiple Choice", dotColorClass: "bg-blue-500" },
   { id: "text", label: "Short Text", dotColorClass: "bg-emerald-500" },
   { id: "file", label: "File Upload", dotColorClass: "bg-purple-500" },

@@ -36,7 +36,7 @@ export function BuilderEmptyCanvas({
           : "border-border/60 bg-card/20 hover:border-border/80"
       }`}
     >
-      <div className="size-12 rounded-2xl bg-lime-500/10 dark:bg-[#ccff00]/10 border border-lime-500/20 text-lime-700 dark:text-[#ccff00] flex items-center justify-center mb-3 shadow-xs">
+      <div className="size-12 rounded-2xl bg-lime-500/10 dark:bg-brand/10 border border-lime-500/20 text-lime-700 dark:text-brand flex items-center justify-center mb-3 shadow-xs">
         <IconSparkles className="size-6" />
       </div>
       <h3 className="text-base font-semibold text-foreground tracking-tight">
@@ -66,9 +66,9 @@ export function BuilderEmptyCanvas({
               key={chip.type}
               type="button"
               onClick={() => onAddFirstQuestion(chip.type)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-background hover:bg-muted/80 text-foreground border border-border/70 hover:border-lime-500/40 dark:hover:border-[#ccff00]/40 transition-colors shadow-2xs active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-background hover:bg-muted/80 text-foreground border border-border/70 hover:border-lime-500/40 dark:hover:border-brand/40 transition-colors shadow-2xs active:scale-[0.98] cursor-pointer"
             >
-              <Icon className="size-3.5 text-lime-600 dark:text-[#ccff00]" />
+              <Icon className="size-3.5 text-lime-600 dark:text-brand" />
               <span>+ {chip.label}</span>
             </button>
           );

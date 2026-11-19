@@ -2,22 +2,23 @@
 
 import { useState } from "react";
 import {
-  IconFileSpreadsheet,
-  IconBrandSlack,
-  IconWebhook,
-  IconMail,
   IconBrandNextjs,
-  IconWorld,
+  IconBrandSlack,
   IconCode,
+  IconFileSpreadsheet,
+  IconMail,
+  IconWebhook,
+  IconWorld,
 } from "@tabler/icons-react";
 import { CodeEditorWindow } from "~/components/common/code-editor-window";
+import { CardSheet, IconTile, SectionHeading, WhiteCard } from "~/components/marketing/primitives";
 import { EMBED_TABS_CONFIG } from "./integrations/snippets-data";
 
 const ECOSYSTEM_TOOLS = [
-  { name: "Google Sheets", desc: "1-Click CSV sync", icon: IconFileSpreadsheet },
+  { name: "Google Sheets", desc: "1-click CSV sync", icon: IconFileSpreadsheet },
   { name: "Slack", desc: "Instant lead pings", icon: IconBrandSlack },
   { name: "Webhooks", desc: "Realtime JSON stream", icon: IconWebhook },
-  { name: "Email Alerts", desc: "Instant submissions dispatch", icon: IconMail },
+  { name: "Email alerts", desc: "Instant submissions dispatch", icon: IconMail },
   { name: "Next.js & React", desc: "Native clean embed", icon: IconBrandNextjs },
   { name: "Webflow & Framer", desc: "Zero iframe resizing bugs", icon: IconWorld },
 ] as const;
@@ -26,54 +27,38 @@ export function IntegrationsSection() {
   const [embedTab, setEmbedTab] = useState<string>("nextjs");
 
   return (
-    <section
-      id="integrations"
-      className="py-20 md:py-28 relative bg-background text-foreground border-t border-border/40 overflow-hidden"
-    >
-      {/* Ambient Atmospheric Light Beam */}
-      <div className="pointer-events-none absolute inset-0 -z-10 flex flex-col items-center overflow-hidden"></div>
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            <span className="text-foreground">Embed anywhere. </span>
-            <span className="text-foreground">Export to everything.</span>
-          </h2>
-          <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
-            Drop your conversational form into Next.js, Webflow, or Framer with a 1-line snippet.
-            Verified responses stream automatically into your spreadsheet or backend.
-          </p>
-        </div>
-
-        {/* Modular Code Editor Studio Component */}
-        <CodeEditorWindow
-          title="Embed Snippet Generator"
-          titleIcon={IconCode}
-          tabs={EMBED_TABS_CONFIG}
-          activeTabId={embedTab}
-          onTabChange={setEmbedTab}
-          className="mb-16"
+    <section id="integrations" className="py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Embed & export"
+          title="Embed anywhere. Export to everything."
+          lead="Drop your conversational form into Next.js, Webflow, or Framer with a 1-line snippet. Verified responses stream automatically into your spreadsheet or backend."
         />
 
-        {/* Ecosystem Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-          {ECOSYSTEM_TOOLS.map((tool) => {
-            const Icon = tool.icon;
-            return (
-              <div
-                key={tool.name}
-                className="rounded-xl border border-border/80 bg-card p-4 text-center flex flex-col items-center justify-center hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 transition-colors group shadow-xs"
-              >
-                <div className="size-9 rounded-lg bg-muted border border-border/70 flex items-center justify-center mb-2.5 group-hover:scale-105 transition-transform">
-                  <Icon className="size-5 text-muted-foreground group-hover:text-lime-800 dark:group-hover:text-[#CCFF00] transition-colors" />
-                </div>
-                <div className="font-semibold text-xs text-foreground">{tool.name}</div>
-                <div className="text-[10px] text-muted-foreground mt-0.5">{tool.desc}</div>
-              </div>
-            );
-          })}
+        <div className="gold-panel mt-12 rounded-[2rem] p-3 sm:p-8 md:p-12">
+          <CodeEditorWindow
+            title="Embed snippet generator"
+            titleIcon={IconCode}
+            tabs={EMBED_TABS_CONFIG}
+            activeTabId={embedTab}
+            onTabChange={setEmbedTab}
+          />
         </div>
+
+        <CardSheet className="mt-6">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {ECOSYSTEM_TOOLS.map((tool) => (
+              <WhiteCard
+                key={tool.name}
+                className="flex flex-col items-center p-5 text-center sm:p-5"
+              >
+                <IconTile icon={tool.icon} />
+                <div className="mt-3 text-sm font-semibold">{tool.name}</div>
+                <div className="mt-0.5 text-xs text-muted-foreground">{tool.desc}</div>
+              </WhiteCard>
+            ))}
+          </div>
+        </CardSheet>
       </div>
     </section>
   );

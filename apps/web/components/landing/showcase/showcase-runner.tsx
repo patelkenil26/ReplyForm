@@ -78,7 +78,7 @@ export function ShowcaseRunner() {
             QUESTION {Math.min(step, TOTAL_RUNNER_STEPS)} OF {TOTAL_RUNNER_STEPS}
           </span>
           <span className="text-muted-foreground/30">•</span>
-          <span className="text-[11px] text-lime-800 dark:text-[#CCFF00] font-mono font-bold">
+          <span className="text-[11px] text-lime-800 dark:text-brand font-mono font-bold">
             100% Conversational Flow
           </span>
         </div>
@@ -89,7 +89,7 @@ export function ShowcaseRunner() {
             onClick={() => setShowJsonInspector((prev) => !prev)}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono border transition-all cursor-pointer ${
               showJsonInspector
-                ? "bg-lime-500/15 dark:bg-[#CCFF00]/15 text-lime-800 dark:text-[#CCFF00] border-lime-600/40 dark:border-[#CCFF00]/40 font-semibold"
+                ? "bg-lime-500/15 dark:bg-brand/15 text-lime-800 dark:text-brand border-lime-600/40 dark:border-brand/40 font-semibold"
                 : "bg-muted/60 text-muted-foreground border-border hover:text-foreground"
             }`}
           >
@@ -111,7 +111,7 @@ export function ShowcaseRunner() {
       {/* Progress Bar Indicator */}
       <div className="w-full bg-muted h-1.5 rounded-full overflow-hidden mt-2 border border-border/50">
         <div
-          className="bg-lime-600 dark:bg-[#CCFF00] h-full transition-all duration-300"
+          className="bg-lime-600 dark:bg-brand h-full transition-all duration-300"
           style={{ width: `${progressPercentage}%` }}
         />
       </div>
@@ -120,7 +120,7 @@ export function ShowcaseRunner() {
       {step === 1 && (
         <div className="my-auto py-8 max-w-xl space-y-4">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-lime-800 dark:text-[#CCFF00]">
+            <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-lime-800 dark:text-brand">
               01 <IconArrowRight className="size-3" />
             </span>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
@@ -139,14 +139,14 @@ export function ShowcaseRunner() {
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleNextStep();
               }}
-              className="h-12 text-base px-4 rounded-xl border-border bg-background text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-lime-600/40 dark:focus-visible:ring-[#CCFF00]/40"
+              className="h-12 text-base px-4 rounded-xl border-border bg-background text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-lime-600/40 dark:focus-visible:ring-brand/40"
             />
           </div>
 
           <div className="flex items-center gap-3 pt-2">
             <Button
               onClick={handleNextStep}
-              className="h-10 px-5 bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D] hover:bg-lime-700 dark:hover:bg-[#b8e600] font-bold text-xs gap-1.5 cursor-pointer shadow-md"
+              className="h-10 px-5 bg-lime-600 dark:bg-brand text-white dark:text-brand-ink hover:bg-lime-700 dark:hover:bg-brand-hover font-bold text-xs gap-1.5 cursor-pointer shadow-md"
             >
               <span>Next Question</span>
               <IconCornerDownLeft className="size-3.5" />
@@ -165,7 +165,7 @@ export function ShowcaseRunner() {
       {step === 2 && (
         <div className="my-auto py-8 max-w-xl space-y-4">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-lime-800 dark:text-[#CCFF00]">
+            <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-lime-800 dark:text-brand">
               02 <IconArrowRight className="size-3" />
             </span>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
@@ -187,12 +187,12 @@ export function ShowcaseRunner() {
                 }}
                 className={`p-3.5 rounded-xl border text-left text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   useCase === item
-                    ? "border-lime-600 dark:border-[#CCFF00] bg-lime-500/10 dark:bg-[#CCFF00]/10 text-foreground shadow-xs ring-1 ring-lime-600/30 dark:ring-[#CCFF00]/40"
-                    : "border-border bg-card hover:border-lime-600/40 dark:hover:border-[#CCFF00]/40 text-muted-foreground hover:text-foreground"
+                    ? "border-lime-600 dark:border-brand bg-lime-500/10 dark:bg-brand/10 text-foreground shadow-xs ring-1 ring-lime-600/30 dark:ring-brand/40"
+                    : "border-border bg-card hover:border-lime-600/40 dark:hover:border-brand/40 text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
-                  <span className="size-2 rounded-full bg-lime-600 dark:bg-[#CCFF00]" />
+                  <span className="size-2 rounded-full bg-lime-600 dark:bg-brand" />
                   <IconCornerDownLeft className="size-3.5 text-muted-foreground opacity-60" />
                 </div>
                 <span>{item}</span>
@@ -206,7 +206,7 @@ export function ShowcaseRunner() {
       {step === 3 && (
         <div className="my-auto py-8 max-w-xl space-y-4">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-lime-800 dark:text-[#CCFF00]">
+            <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-lime-800 dark:text-brand">
               03 <IconArrowRight className="size-3" />
             </span>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
@@ -242,7 +242,7 @@ export function ShowcaseRunner() {
       {/* Completion Screen */}
       {step > TOTAL_RUNNER_STEPS && (
         <div className="my-auto py-8 text-center space-y-3">
-          <div className="size-14 rounded-full bg-lime-500/15 dark:bg-[#CCFF00]/15 text-lime-800 dark:text-[#CCFF00] border border-lime-600/30 dark:border-[#CCFF00]/30 flex items-center justify-center mx-auto shadow-md">
+          <div className="size-14 rounded-full bg-lime-500/15 dark:bg-brand/15 text-lime-800 dark:text-brand border border-lime-600/30 dark:border-brand/30 flex items-center justify-center mx-auto shadow-md">
             <IconCheck className="size-7 stroke-[3]" />
           </div>
           <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
@@ -255,7 +255,7 @@ export function ShowcaseRunner() {
           <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
             <Button
               asChild
-              className="bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D] hover:bg-lime-700 dark:hover:bg-[#b8e600] font-bold text-xs gap-1.5 cursor-pointer h-10 px-5 shadow-md"
+              className="bg-lime-600 dark:bg-brand text-white dark:text-brand-ink hover:bg-lime-700 dark:hover:bg-brand-hover font-bold text-xs gap-1.5 cursor-pointer h-10 px-5 shadow-md"
             >
               <Link href={ctaHref}>
                 <span>Build Your Own Free</span>

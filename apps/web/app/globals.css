@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/* dark: variants do not apply inside a [data-palette] scope (the landing is always light) */
+@custom-variant dark (&:is(.dark *):not([data-palette] *));
 
 @theme inline {
   --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
@@ -44,75 +45,108 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  /* Brand accent: used by the landing + theme presets, switchable per [data-palette] */
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
 }
 
 :root {
+  /* ChaiForm "golden" design tokens (light). Neutral grey surfaces, white cards, near-black ink,
+     warm golden-yellow accent. Marketing and auth pages additionally pin this via [data-palette]. */
   --radius: 0.75rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: #f2f2f1;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --secondary: #e8e8e7;
+  --secondary-foreground: #111111;
+  --muted: #e8e8e7;
+  --muted-foreground: #666666;
+  --accent: #fdf0c3;
+  --accent-foreground: #6b5200;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --border: #e0e0df;
+  --input: #e0e0df;
+  --ring: rgba(245, 197, 66, 0.55);
+  --chart-1: #f5c542;
+  --chart-2: #0284c7;
+  --chart-3: #059669;
+  --chart-4: #e11d48;
+  --chart-5: #7c3aed;
+  --sidebar: #e8e8e7;
+  --sidebar-foreground: #111111;
+  --sidebar-primary: #111111;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: #111111;
+  --sidebar-border: #dcdcdb;
+  --sidebar-ring: rgba(245, 197, 66, 0.55);
+  /* Brand accent used by landingTheme + brand-* utilities */
+  --brand: #f5c542;
+  --brand-hover: #eab42c;
+  --brand-ink: #111111;
+  --brand-rgb: 245 197 66;
+  /* Tailwind's lime-* scale is remapped to gold so legacy lime-* classes follow the brand */
+  --color-lime-50: #fffaeb;
+  --color-lime-100: #fff3c8;
+  --color-lime-200: #fbe39a;
+  --color-lime-300: #f8d56a;
+  --color-lime-400: #f5c542;
+  --color-lime-500: #f2b92a;
+  --color-lime-600: #111111;
+  --color-lime-700: #1f1f1f;
+  --color-lime-800: #6b5200;
+  --color-lime-900: #453400;
+  --color-lime-950: #261d00;
 }
 
 .dark {
-  --background: #0A0B0D;
-  --foreground: #ECECED;
-  --card: #12141A;
-  --card-foreground: #ECECED;
-  --popover: #161822;
-  --popover-foreground: #ECECED;
-  --primary: #CCFF00;
-  --primary-foreground: #0A0B0D;
-  --secondary: rgba(255, 255, 255, 0.06);
-  --secondary-foreground: #ECECED;
-  --muted: rgba(255, 255, 255, 0.05);
-  --muted-foreground: #8E929B;
-  --accent: rgba(204, 255, 0, 0.12);
-  --accent-foreground: #CCFF00;
+  --background: #0f0f10;
+  --foreground: #f2f2f1;
+  --card: #1a1a1b;
+  --card-foreground: #f2f2f1;
+  --popover: #202022;
+  --popover-foreground: #f2f2f1;
+  --primary: #f5c542;
+  --primary-foreground: #111111;
+  --secondary: rgba(255, 255, 255, 0.07);
+  --secondary-foreground: #f2f2f1;
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: #9b9b9d;
+  --accent: rgba(245, 197, 66, 0.14);
+  --accent-foreground: #f8d56a;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.10);
-  --ring: rgba(204, 255, 0, 0.40);
-  --chart-1: #CCFF00;
-  --chart-2: #38BDF8;
-  --chart-3: #10B981;
-  --chart-4: #F59E0B;
-  --chart-5: #A855F7;
-  --sidebar: #0D0E12;
-  --sidebar-foreground: #ECECED;
-  --sidebar-primary: #CCFF00;
-  --sidebar-primary-foreground: #0A0B0D;
-  --sidebar-accent: rgba(204, 255, 0, 0.10);
-  --sidebar-accent-foreground: #CCFF00;
-  --sidebar-border: rgba(255, 255, 255, 0.07);
-  --sidebar-ring: rgba(204, 255, 0, 0.40);
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: rgba(245, 197, 66, 0.4);
+  --chart-1: #f5c542;
+  --chart-2: #38bdf8;
+  --chart-3: #10b981;
+  --chart-4: #fb7185;
+  --chart-5: #a78bfa;
+  --sidebar: #0b0b0c;
+  --sidebar-foreground: #f2f2f1;
+  --sidebar-primary: #f5c542;
+  --sidebar-primary-foreground: #111111;
+  --sidebar-accent: rgba(255, 255, 255, 0.08);
+  --sidebar-accent-foreground: #f2f2f1;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: rgba(245, 197, 66, 0.4);
+  --brand: #f5c542;
+  --brand-hover: #f8d56a;
+  --brand-ink: #111111;
+  --brand-rgb: 245 197 66;
+  /* On a dark surface the black "lime-600" of light mode would vanish, so the scale flips to gold */
+  --color-lime-500: #f5c542;
+  --color-lime-600: #f5c542;
+  --color-lime-700: #f8d56a;
+  --color-lime-800: #f8d56a;
+  --color-lime-900: #fbe39a;
 }
 
 @layer base {
@@ -221,4 +255,62 @@
   html {
     scroll-behavior: auto;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Landing theme: <div data-palette="golden"> (Vidyst-style)           */
+/* Neutral light-grey surfaces, white cards, near-black ink and a warm */
+/* golden-yellow accent. Tailwind's lime-* scale is remapped so every  */
+/* existing lime-* / brand class follows. No data-palette = the current */
+/* look (dashboard unaffected).                                        */
+/* ------------------------------------------------------------------ */
+[data-palette="golden"] {
+  color-scheme: light;
+  --background: #f2f2f1;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --secondary: #e8e8e7;
+  --secondary-foreground: #111111;
+  --muted: #e8e8e7;
+  --muted-foreground: #666666;
+  --accent: #fdf0c3;
+  --accent-foreground: #6b5200;
+  --border: #e0e0df;
+  --input: #e0e0df;
+  --ring: rgba(245, 197, 66, 0.55);
+  --brand: #f5c542;
+  --brand-hover: #eab42c;
+  --brand-ink: #111111;
+  --brand-rgb: 245 197 66;
+  --color-lime-50: #fffaeb;
+  --color-lime-100: #fff3c8;
+  --color-lime-200: #fbe39a;
+  --color-lime-300: #f8d56a;
+  --color-lime-400: #f5c542;
+  --color-lime-500: #f2b92a;
+  --color-lime-600: #111111;
+  --color-lime-700: #1f1f1f;
+  --color-lime-800: #6b5200;
+  --color-lime-900: #453400;
+  --color-lime-950: #261d00;
+}
+
+/* Cream -> gold gradient used behind product visuals (Vidyst-style illustration panel) */
+.gold-panel {
+  background:
+    radial-gradient(90% 80% at 0% 0%, #fff8d8 0%, rgba(255, 248, 216, 0) 60%),
+    linear-gradient(135deg, #fff1bd 0%, #fadb73 52%, #f5c542 100%);
+}
+/* The landing is always light, so its theme toggle is hidden */
+[data-palette] .theme-toggle-slot {
+  display: none;
+}
+/* The logo artwork is lime green; on the golden landing it is shifted to gold */
+[data-palette="golden"] img[alt="ChaiForm Logo"] {
+  filter: hue-rotate(-42deg) saturate(1.1) brightness(1.08);
 }

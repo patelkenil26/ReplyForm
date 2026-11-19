@@ -18,7 +18,7 @@ export function ProductShowcaseSection() {
   return (
     <section
       id="interactive-canvas"
-      className="py-20 md:py-28 relative overflow-hidden border-t border-border/40 bg-background text-foreground"
+      className="py-20 md:py-28 relative overflow-hidden text-foreground"
     >
       {/* Target anchor fallback for old #live-demo */}
       <div id="live-demo" className="absolute -top-24" />
@@ -40,71 +40,73 @@ export function ProductShowcaseSection() {
         </div>
 
         {/* Unified Living OS Window Frame */}
-        <div className="rounded-2xl border border-border/80 bg-card shadow-2xl overflow-hidden relative">
-          {/* Top Chamfered Light Sheen */}
+        <div className="gold-panel rounded-[2rem] p-3 sm:p-8 md:p-12">
+          <div className="rounded-3xl bg-card shadow-[0_30px_60px_-30px_rgba(60,40,0,0.45)] overflow-hidden relative">
+            {/* Top Chamfered Light Sheen */}
 
-          {/* Top Window Bar */}
-          <div className="flex flex-wrap items-center justify-between px-4 sm:px-6 py-3.5 border-b border-border/60 bg-muted/40 gap-3 backdrop-blur-md">
-            {/* macOS Window Controls + Fake URL */}
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1.5">
-                <span className="size-3 rounded-full bg-rose-500/80 inline-block" />
-                <span className="size-3 rounded-full bg-amber-500/80 inline-block" />
-                <span className="size-3 rounded-full bg-emerald-500/80 inline-block" />
+            {/* Top Window Bar */}
+            <div className="flex flex-wrap items-center justify-between px-4 sm:px-6 py-3.5 border-b border-border/60 bg-muted/40 gap-3 backdrop-blur-md">
+              {/* macOS Window Controls + Fake URL */}
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-1.5">
+                  <span className="size-3 rounded-full bg-rose-500/80 inline-block" />
+                  <span className="size-3 rounded-full bg-amber-500/80 inline-block" />
+                  <span className="size-3 rounded-full bg-emerald-500/80 inline-block" />
+                </div>
+                <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-card border border-border/70 text-[11px] font-mono text-muted-foreground">
+                  <span className="text-emerald-500 font-semibold">https://</span>
+                  <span>chaiform.com/flow/conversational-demo</span>
+                </div>
               </div>
-              <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-card border border-border/70 text-[11px] font-mono text-muted-foreground">
-                <span className="text-emerald-500 font-semibold">https://</span>
-                <span>chaiform.com/flow/conversational-demo</span>
+
+              {/* View Switcher Tabs */}
+              <div className="flex items-center p-1 rounded-xl bg-card border border-border/70 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("runner")}
+                  className={`px-3 sm:px-4 py-1.5 rounded-lg transition-all cursor-pointer font-bold text-xs flex items-center gap-1.5 ${
+                    activeTab === "runner"
+                      ? "bg-lime-600 dark:bg-brand text-white dark:text-brand-ink shadow-xs"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <IconBolt className="size-3.5" />
+                  <span>Live Runner</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("builder")}
+                  className={`px-3 sm:px-4 py-1.5 rounded-lg transition-all cursor-pointer font-bold text-xs flex items-center gap-1.5 ${
+                    activeTab === "builder"
+                      ? "bg-lime-600 dark:bg-brand text-white dark:text-brand-ink shadow-xs"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <IconSparkles className="size-3.5" />
+                  <span>Form Builder</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("analytics")}
+                  className={`px-3 sm:px-4 py-1.5 rounded-lg transition-all cursor-pointer font-bold text-xs flex items-center gap-1.5 ${
+                    activeTab === "analytics"
+                      ? "bg-lime-600 dark:bg-brand text-white dark:text-brand-ink shadow-xs"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <IconChartBar className="size-3.5" />
+                  <span>Live Responses</span>
+                </button>
               </div>
             </div>
 
-            {/* View Switcher Tabs */}
-            <div className="flex items-center p-1 rounded-xl bg-card border border-border/70 text-xs">
-              <button
-                type="button"
-                onClick={() => setActiveTab("runner")}
-                className={`px-3 sm:px-4 py-1.5 rounded-lg transition-all cursor-pointer font-bold text-xs flex items-center gap-1.5 ${
-                  activeTab === "runner"
-                    ? "bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D] shadow-xs"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <IconBolt className="size-3.5" />
-                <span>Live Runner</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setActiveTab("builder")}
-                className={`px-3 sm:px-4 py-1.5 rounded-lg transition-all cursor-pointer font-bold text-xs flex items-center gap-1.5 ${
-                  activeTab === "builder"
-                    ? "bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D] shadow-xs"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <IconSparkles className="size-3.5" />
-                <span>Form Builder</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setActiveTab("analytics")}
-                className={`px-3 sm:px-4 py-1.5 rounded-lg transition-all cursor-pointer font-bold text-xs flex items-center gap-1.5 ${
-                  activeTab === "analytics"
-                    ? "bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D] shadow-xs"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <IconChartBar className="size-3.5" />
-                <span>Live Responses</span>
-              </button>
-            </div>
+            {/* Sub-Components View Routing */}
+            {activeTab === "runner" && <ShowcaseRunner />}
+            {activeTab === "builder" && <ShowcaseBuilder />}
+            {activeTab === "analytics" && <ShowcaseResponses />}
           </div>
-
-          {/* Sub-Components View Routing */}
-          {activeTab === "runner" && <ShowcaseRunner />}
-          {activeTab === "builder" && <ShowcaseBuilder />}
-          {activeTab === "analytics" && <ShowcaseResponses />}
         </div>
       </div>
     </section>

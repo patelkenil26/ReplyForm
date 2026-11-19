@@ -18,6 +18,13 @@ const envSchema = z.object({
 
   // 2. Allowed Frontend Client URL (For CORS & auth redirects)
   FRONTEND_URL: z.string().min(1, "FRONTEND_URL is required in apps/api/.env"),
+
+  // 3. ChaiAuth (OIDC provider) - login is disabled until CLIENT_ID + CLIENT_SECRET are set
+  CHAIAUTH_CLIENT_ID: z.string().optional(),
+  CHAIAUTH_CLIENT_SECRET: z.string().optional(),
+  CHAIAUTH_ISSUER: z.string().default("https://auth-api.kenilpatel.in"),
+  CHAIAUTH_AUTHORIZE_URL: z.string().default("https://chaiauth.kenilpatel.in/authorize"),
+  JWT_SECRET: z.string().min(1, "JWT_SECRET is required"),
 });
 
 function createEnv(env: NodeJS.ProcessEnv) {

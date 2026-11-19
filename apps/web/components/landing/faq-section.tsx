@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { IconChevronDown } from "@tabler/icons-react";
+import { cn } from "~/lib/utils";
+import { CardSheet, SectionHeading } from "~/components/marketing/primitives";
 
 const FAQS = [
   {
@@ -41,100 +43,57 @@ const FAQS = [
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-  const toggle = (idx: number) => {
-    setOpenIndex(openIndex === idx ? null : idx);
-  };
-
   return (
-    <section
-      id="faq"
-      className="py-20 md:py-28 relative bg-background text-foreground border-t border-border/40"
-    >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
-            Frequently Asked Questions
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Everything you need to know about ChaiForm, limits, and conversational data collection.
-          </p>
-        </div>
+    <section id="faq" className="py-20 md:py-28">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          align="center"
+          eyebrow="FAQ"
+          title="Frequently asked questions"
+          lead="Everything you need to know about ChaiForm, limits, and data collection."
+        />
 
-        {/* Animated Accordion List */}
-        <div className="space-y-3.5">
+        <CardSheet className="mt-12 space-y-2">
           {FAQS.map((faq, idx) => {
             const isOpen = openIndex === idx;
-            const indexFormatted = String(idx + 1).padStart(2, "0");
-
             return (
-              <div
-                key={faq.q}
-                className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
-                  isOpen
-                    ? "border-lime-600/40 dark:border-[#CCFF00]/50 bg-gradient-to-b from-primary/[0.05] via-card to-card shadow-xl ring-1 ring-lime-600/20 dark:ring-[#CCFF00]/20"
-                    : "border-border/70 bg-card hover:border-border hover:bg-muted/30"
-                }`}
-              >
+              <div key={faq.q} className="overflow-hidden rounded-2xl bg-card">
                 <button
                   type="button"
-                  onClick={() => toggle(idx)}
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer select-none group"
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left"
                 >
-                  <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-                    <span
-                      className={`font-mono text-xs font-bold shrink-0 transition-colors duration-200 ${
-                        isOpen
-                          ? "text-lime-800 dark:text-[#CCFF00]"
-                          : "text-muted-foreground/60 group-hover:text-foreground"
-                      }`}
-                    >
-                      {indexFormatted}
-                    </span>
-                    <span
-                      className={`font-semibold text-sm sm:text-base tracking-tight transition-colors duration-200 ${
-                        isOpen
-                          ? "text-foreground"
-                          : "text-foreground/90 group-hover:text-foreground"
-                      }`}
-                    >
-                      {faq.q}
-                    </span>
-                  </div>
-
-                  {/* Smooth Spring Icon Pill */}
-                  <div
-                    className={`size-8 rounded-xl flex items-center justify-center shrink-0 border transition-all duration-300 ${
-                      isOpen
-                        ? "bg-lime-600 dark:bg-[#CCFF00] text-white dark:text-[#0A0B0D] border-lime-600 dark:border-[#CCFF00] rotate-180 shadow-md"
-                        : "bg-muted border-border text-muted-foreground group-hover:border-border/80 group-hover:text-foreground"
-                    }`}
+                  <span className="font-semibold">{faq.q}</span>
+                  <span
+                    className={cn(
+                      "flex size-8 shrink-0 items-center justify-center rounded-full transition-colors duration-200",
+                      isOpen ? "bg-foreground text-background" : "bg-secondary text-foreground",
+                    )}
                   >
-                    <IconChevronDown className="size-4 transition-transform duration-300" />
-                  </div>
+                    <IconChevronDown
+                      className={cn(
+                        "size-4 transition-transform duration-300",
+                        isOpen && "rotate-180",
+                      )}
+                    />
+                  </span>
                 </button>
 
-                {/* Animated CSS Grid Accordion Container (0fr -> 1fr interpolation) */}
                 <div
-                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${
-                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                  }`}
+                  className={cn(
+                    "grid transition-[grid-template-rows] duration-300 ease-out",
+                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+                  )}
                 >
                   <div className="overflow-hidden">
-                    <div
-                      className={`px-5 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-muted-foreground leading-relaxed border-t transition-opacity duration-300 pt-4 pl-12 sm:pl-14 ${
-                        isOpen ? "opacity-100 border-border/60" : "opacity-0 border-transparent"
-                      }`}
-                    >
-                      {faq.a}
-                    </div>
+                    <p className="px-5 pb-5 leading-relaxed text-foreground/70">{faq.a}</p>
                   </div>
                 </div>
               </div>
             );
           })}
-        </div>
+        </CardSheet>
       </div>
     </section>
   );
