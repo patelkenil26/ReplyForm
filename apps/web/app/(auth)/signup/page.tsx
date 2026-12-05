@@ -20,7 +20,7 @@ export default async function SignupPage({
           { name: "Sign Up", path: "/signup" },
         ]}
       />
-      <AuthShell switchPrompt={{ text: "Already registered?", label: "Sign in", href: "/login" }}>
+      <AuthShell tab="signup" redirectUrl={redirectUrl}>
         <SignupForm redirectUrl={redirectUrl} />
       </AuthShell>
     </>

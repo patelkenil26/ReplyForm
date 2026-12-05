@@ -55,7 +55,7 @@ export function BuilderCanvas({
       onDragOver={onCanvasDragOver}
       onDragLeave={onCanvasDragLeave}
       onDrop={onCanvasDrop}
-      className={`min-h-[380px] rounded-2xl border transition-all p-3 sm:p-4 flex flex-col gap-3 ${
+      className={`builder-surface min-h-[380px] rounded-3xl border transition-all p-3 sm:p-4 flex flex-col gap-3 ${
         isDraggingOverCanvas
           ? "border-brand bg-brand/10 ring-4 ring-brand/20 border-dashed"
           : "border-border/50 bg-secondary/40"

@@ -9,17 +9,16 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   return (
     <DashboardAuthGuard>
       <SidebarProvider
+        data-app="studio"
         style={
           {
             "--sidebar-width": "calc(var(--spacing) * 58)",
-            "--header-height": "calc(var(--spacing) * 12)",
+            "--header-height": "calc(var(--spacing) * 16)",
           } as React.CSSProperties
         }
       >
-        <AppSidebar variant="inset" />
-        <SidebarInset
-          className={`relative overflow-hidden md:peer-data-[variant=inset]:rounded-3xl md:peer-data-[variant=inset]:shadow-none ${landingTheme.selection}`}
-        >
+        <AppSidebar />
+        <SidebarInset className={`relative min-w-0 ${landingTheme.selection}`}>
           <SiteHeader />
           <ReportIssueDialog />
           <div className="flex flex-1 flex-col">

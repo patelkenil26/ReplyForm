@@ -3,14 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import {
-  IconMail,
-  IconLock,
-  IconArrowRight,
-  IconBrandGoogle,
-  IconLoader2,
-  IconKey,
-} from "@tabler/icons-react";
+import { IconArrowRight, IconBrandGoogle, IconLoader2 } from "@tabler/icons-react";
 import { toast } from "sonner";
 import { useChaiAuth, type AuthContext, type SignInResult } from "@chaiauth/react";
 import { cn, safeRedirectPath } from "~/lib/utils";
@@ -32,9 +25,9 @@ const CHAIAUTH_ERRORS: Record<string, string> = {
 type Step = "credentials" | "code" | "mfa";
 
 const INPUT_CLASS =
-  "h-12 rounded-xl border-0 bg-card px-4 text-sm shadow-none ring-1 ring-border transition-shadow placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-foreground";
+  "h-12 rounded-xl border-0 bg-white px-4 text-sm shadow-none ring-1 ring-border transition-shadow placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-foreground";
 const PRIMARY_BUTTON_CLASS =
-  "w-full h-12 mt-2 rounded-full bg-foreground text-background hover:bg-foreground/90 font-semibold text-sm gap-2 cursor-pointer shadow-none transition-colors disabled:opacity-50";
+  "w-full h-12 mt-2 rounded-full bg-brand text-brand-ink hover:bg-brand-hover font-semibold text-sm gap-2 cursor-pointer shadow-none transition-colors disabled:opacity-50";
 const LINK_CLASS =
   "text-sm font-semibold text-foreground underline decoration-brand decoration-2 underline-offset-4 hover:decoration-foreground cursor-pointer";
 
@@ -204,12 +197,8 @@ function LoginFormInner({ className, redirectUrl = "/dashboard", oauthError, ...
         {banner}
         <form onSubmit={onMfa} className="space-y-4">
           <div className="space-y-1.5">
-            <label
-              htmlFor="mfa-code"
-              className="text-sm font-medium text-foreground flex items-center gap-1.5"
-            >
-              <IconKey className="size-3.5 text-muted-foreground" />
-              <span>Authentication code</span>
+            <label htmlFor="mfa-code" className="text-sm font-semibold">
+              Authentication code
             </label>
             <Input
               id="mfa-code"
@@ -251,12 +240,8 @@ function LoginFormInner({ className, redirectUrl = "/dashboard", oauthError, ...
         {banner}
         <form onSubmit={onCode} className="space-y-4">
           <div className="space-y-1.5">
-            <label
-              htmlFor="email-code"
-              className="text-sm font-medium text-foreground flex items-center gap-1.5"
-            >
-              <IconKey className="size-3.5 text-muted-foreground" />
-              <span>Sign-in code</span>
+            <label htmlFor="email-code" className="text-sm font-semibold">
+              Sign-in code
             </label>
             <Input
               id="email-code"
@@ -307,20 +292,29 @@ function LoginFormInner({ className, redirectUrl = "/dashboard", oauthError, ...
   // ── Credentials step ─────────────────────────────────────
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
-      {header(
-        "Welcome back",
-        "Log in with your credentials to manage forms and analyze responses.",
-      )}
+      {header("Welcome back", "Sign in to manage your forms and read responses.")}
       {banner}
+
+      <Button
+        type="button"
+        disabled={busy}
+        onClick={onGoogle}
+        className="h-12 w-full cursor-pointer gap-2 rounded-full bg-foreground text-sm font-semibold text-background shadow-none hover:bg-foreground/85"
+      >
+        {pending === "google" ? spinner : <IconBrandGoogle className="size-4.5" />}
+        <span>{pending === "google" ? "Opening Google..." : "Continue with Google"}</span>
+      </Button>
+
+      <div className="flex items-center gap-3 text-xs text-muted-foreground">
+        <span className="h-px flex-1 bg-border" />
+        <span>or use your email</span>
+        <span className="h-px flex-1 bg-border" />
+      </div>
 
       <form onSubmit={passwordless ? requestCode : onPassword} className="space-y-4">
         <div className="space-y-1.5">
-          <label
-            htmlFor="email"
-            className="text-sm font-medium text-foreground flex items-center gap-1.5"
-          >
-            <IconMail className="size-3.5 text-muted-foreground" />
-            <span>Email Address</span>
+          <label htmlFor="email" className="text-sm font-semibold">
+            Email Address
           </label>
           <Input
             id="email"
@@ -340,12 +334,8 @@ function LoginFormInner({ className, redirectUrl = "/dashboard", oauthError, ...
         {!passwordless && (
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label
-                htmlFor="password"
-                className="text-sm font-medium text-foreground flex items-center gap-1.5"
-              >
-                <IconLock className="size-3.5 text-muted-foreground" />
-                <span>Password</span>
+              <label htmlFor="password" className="text-sm font-semibold">
+                Password
               </label>
               <Link href="/forgot-password" className={LINK_CLASS}>
                 Forgot password?
@@ -394,34 +384,6 @@ function LoginFormInner({ className, redirectUrl = "/dashboard", oauthError, ...
         >
           {passwordless ? "Use your password instead" : "Email me a sign-in code instead"}
         </button>
-
-        <div className="relative flex items-center gap-3 text-xs text-muted-foreground">
-          <span className="h-px flex-1 bg-border" />
-          <span>or</span>
-          <span className="h-px flex-1 bg-border" />
-        </div>
-
-        <Button
-          type="button"
-          variant="outline"
-          disabled={busy}
-          onClick={onGoogle}
-          className="w-full h-12 rounded-full border-0 bg-card font-semibold text-sm gap-2 cursor-pointer shadow-none ring-1 ring-border hover:bg-secondary"
-        >
-          {pending === "google" ? spinner : <IconBrandGoogle className="size-4.5" />}
-          <span>{pending === "google" ? "Opening Google..." : "Continue with Google"}</span>
-        </Button>
-
-        {/* Switch to Signup */}
-        <div className="border-t border-border pt-5 text-center text-sm text-foreground/70">
-          <span>Don&apos;t have an account yet? </span>
-          <Link
-            href="/signup"
-            className="font-semibold text-foreground underline decoration-brand decoration-2 underline-offset-4 hover:decoration-foreground"
-          >
-            Create account free →
-          </Link>
-        </div>
       </form>
     </div>
   );

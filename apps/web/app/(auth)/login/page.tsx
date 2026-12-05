@@ -13,10 +13,7 @@ export default async function LoginPage({
   const redirectUrl = params?.redirect || "/dashboard";
 
   return (
-    <AuthShell
-      switchPrompt={{ text: "New to ChaiForm?", label: "Sign up free", href: "/signup" }}
-      headline="Your forms are waiting."
-    >
+    <AuthShell tab="login" redirectUrl={redirectUrl} headline="Your forms are waiting.">
       <LoginForm redirectUrl={redirectUrl} oauthError={params?.error} />
     </AuthShell>
   );

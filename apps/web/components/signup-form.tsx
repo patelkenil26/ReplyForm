@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { IconArrowRight, IconBrandGoogle, IconLoader2, IconShieldCheck } from "@tabler/icons-react";
+import { IconArrowRight, IconBrandGoogle, IconLoader2 } from "@tabler/icons-react";
 import { SignUpForm as ChaiAuthSignUpForm, useChaiAuth } from "@chaiauth/react";
 import { toast } from "sonner";
 import { cn, safeRedirectPath } from "~/lib/utils";
@@ -64,9 +64,7 @@ function SignupFormInner({ className, redirectUrl = "/dashboard", ...props }: Pr
       {/* Header */}
       <div className="space-y-2">
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Create your account</h1>
-        <p className="leading-relaxed text-foreground/70">
-          Start building conversational forms. No credit card required.
-        </p>
+        <p className="leading-relaxed text-foreground/70">Free to start. No credit card needed.</p>
       </div>
 
       {errorBanner && (
@@ -101,7 +99,7 @@ function SignupFormInner({ className, redirectUrl = "/dashboard", ...props }: Pr
 
         <div className="relative flex items-center gap-3 text-xs text-muted-foreground">
           <span className="h-px flex-1 bg-border" />
-          <span>or</span>
+          <span>or use your email</span>
           <span className="h-px flex-1 bg-border" />
         </div>
 
@@ -127,31 +125,17 @@ function SignupFormInner({ className, redirectUrl = "/dashboard", ...props }: Pr
         </div>
       </div>
 
-      {/* Trust & Legal Row */}
-      <div className="flex items-center justify-between text-xs text-muted-foreground pt-1 border-t border-border/60">
-        <div className="flex items-center gap-1.5">
-          <IconShieldCheck className="size-4 text-emerald-500" />
-          <span>No credit card required</span>
-        </div>
-        <p>
-          By signing up, you agree to our{" "}
-          <Link href="/terms" className="underline hover:text-foreground">
-            Terms
-          </Link>
-          .
-        </p>
-      </div>
-
-      {/* Switch to login */}
-      <div className="text-center text-xs sm:text-sm text-muted-foreground pt-0.5">
-        <span>Already have an account? </span>
-        <Link
-          href="/login"
-          className="font-semibold text-foreground underline decoration-brand decoration-2 underline-offset-4 hover:decoration-foreground"
-        >
-          Sign in here →
+      <p className="text-center text-xs text-muted-foreground">
+        By signing up, you agree to our{" "}
+        <Link href="/terms" className="underline hover:text-foreground">
+          Terms
+        </Link>{" "}
+        and{" "}
+        <Link href="/privacy" className="underline hover:text-foreground">
+          Privacy policy
         </Link>
-      </div>
+        .
+      </p>
     </div>
   );
 }

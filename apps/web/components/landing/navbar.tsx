@@ -2,234 +2,104 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  IconArrowRight,
-  IconSparkles,
-  IconMenu2,
-  IconCompass,
-  IconFlame,
-  IconCurrencyDollar,
-  IconLogin,
-  IconLayoutDashboard,
-  IconCode,
-} from "@tabler/icons-react";
-import { Button } from "~/components/ui/button";
-import { Badge } from "~/components/ui/badge";
+import { usePathname } from "next/navigation";
+import { IconMenu2 } from "@tabler/icons-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "~/components/ui/sheet";
-import { useUser } from "~/hooks/api/auth";
-import { landingTheme } from "~/config/landing-theme";
 import { ChaiFormLogo } from "~/components/brand/chaiform-logo";
-import { ThemeToggle } from "~/components/theme-toggle";
+import { ButtonLink } from "~/components/marketing/primitives";
+import { useUser } from "~/hooks/api/auth";
+import { cn } from "~/lib/utils";
+
+const LINKS = [
+  { href: "/features", label: "Features" },
+  { href: "/templates", label: "Templates" },
+  { href: "/integrations", label: "Integrations" },
+  { href: "/pricing", label: "Pricing" },
+];
 
 export function LandingNavbar() {
   const { user, isLoading } = useUser();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const signedIn = Boolean(user) && !isLoading;
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-background/90 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <ChaiFormLogo
-            size={36}
-            priority
-            className="transition-transform duration-200 group-hover:scale-105"
-          />
-          <div className="flex flex-col">
-            <div className="flex items-center gap-1.5">
-              <span className="text-base font-bold tracking-tight text-foreground">ChaiForm</span>
-              <Badge
-                variant="outline"
-                className="hidden sm:inline-flex text-[10px] py-0 px-1.5 h-4 border-0 bg-secondary text-foreground/70 font-semibold"
-              >
-                v2.0
-              </Badge>
-            </div>
-            <span className="text-[10px] text-muted-foreground font-medium hidden sm:block">
-              Simple form builder
-            </span>
-          </div>
+    <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-lg">
+      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+        <Link href="/" className="flex items-center gap-2.5">
+          <ChaiFormLogo size={32} priority />
+          <span className="text-lg font-semibold tracking-tight">ChaiForm</span>
         </Link>
 
-        {/* Center Nav Links (Desktop) */}
-        <nav className="hidden md:flex items-center gap-1 text-sm font-medium text-foreground/70">
-          <Link
-            href="/templates"
-            className="rounded-full px-4 py-2 transition-colors hover:bg-secondary hover:text-foreground text-sm font-medium"
-          >
-            Templates
-          </Link>
-          <Link
-            href="/features"
-            className="rounded-full px-4 py-2 transition-colors hover:bg-secondary hover:text-foreground text-sm font-medium"
-          >
-            Features
-          </Link>
-          <Link
-            href="/integrations"
-            className="rounded-full px-4 py-2 transition-colors hover:bg-secondary hover:text-foreground text-sm font-medium"
-          >
-            Integrations
-          </Link>
-          <Link
-            href="/pricing"
-            className="rounded-full px-4 py-2 transition-colors hover:bg-secondary hover:text-foreground text-sm font-medium"
-          >
-            Pricing
-          </Link>
+        <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
+          {LINKS.map((l) => {
+            const active = pathname === l.href;
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "relative py-1 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:bg-brand after:transition-transform",
+                  active
+                    ? "text-foreground after:scale-x-100"
+                    : "text-foreground/65 after:scale-x-0 hover:text-foreground hover:after:scale-x-100",
+                )}
+              >
+                {l.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        {/* Right CTA Actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Theme Toggle (Light / Dark) */}
-          <div className="theme-toggle-slot">
-            <ThemeToggle />
-          </div>
-
-          {user && !isLoading ? (
-            <Button
-              asChild
-              size="sm"
-              className={`hidden sm:inline-flex gap-2 ${landingTheme.primaryButton}`}
-            >
-              <Link href="/dashboard">
-                <span>Go to Dashboard</span>
-                <IconArrowRight className="size-4" />
-              </Link>
-            </Button>
-          ) : (
-            <div className="hidden sm:flex items-center gap-2">
-              <Button variant="ghost" size="sm" asChild className="text-xs sm:text-sm">
-                <Link href="/login">Sign In</Link>
-              </Button>
-              <Button
-                asChild
-                size="sm"
-                className={`gap-1.5 text-xs sm:text-sm ${landingTheme.primaryButton}`}
-              >
-                <Link href="/signup">
-                  <IconSparkles className="size-3.5" />
-                  <span>Get Started Free</span>
-                </Link>
-              </Button>
-            </div>
+        <div className="flex items-center gap-2">
+          {!signedIn && (
+            <Link href="/login" className="hidden px-3 text-sm font-semibold sm:block">
+              Sign in
+            </Link>
           )}
+          <ButtonLink
+            href={signedIn ? "/dashboard" : "/signup"}
+            tone="yellow"
+            className="hidden h-10 px-5 sm:inline-flex"
+          >
+            {signedIn ? "Dashboard" : "Start free"}
+          </ButtonLink>
 
-          {/* Mobile Menu Drawer Toggle */}
-          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger asChild>
-              <Button
-                variant="outline"
-                size="icon"
-                className="md:hidden size-9 border-border/70"
-                aria-label="Open navigation menu"
-              >
-                <IconMenu2 className="size-5 text-foreground" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent
-              data-palette="golden"
-              side="right"
-              className="w-[300px] sm:w-[350px] p-6 flex flex-col justify-between"
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger
+              aria-label="Open menu"
+              className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-border md:hidden"
             >
-              <div>
-                <SheetHeader className="text-left border-b border-border/50 pb-4 mb-4">
-                  <SheetTitle className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <ChaiFormLogo size={28} />
-                      <span className="font-bold text-base">ChaiForm</span>
-                      <Badge
-                        variant="outline"
-                        className="text-[10px] py-0 px-1.5 h-4 border-0 bg-secondary text-foreground/70 font-semibold"
-                      >
-                        v2.0
-                      </Badge>
-                    </div>
-                  </SheetTitle>
-                </SheetHeader>
-
-                {/* Mobile Navigation Links */}
-                <div className="flex flex-col gap-1.5 text-sm font-medium">
+              <IconMenu2 className="size-5" />
+            </SheetTrigger>
+            <SheetContent data-palette="golden" side="right" className="w-[300px] p-6">
+              <SheetHeader className="p-0 text-left">
+                <SheetTitle>Menu</SheetTitle>
+              </SheetHeader>
+              <nav className="flex flex-col" onClick={() => setOpen(false)}>
+                {LINKS.map((l) => (
                   <Link
-                    href="/templates"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-foreground hover:bg-muted transition-colors"
+                    key={l.href}
+                    href={l.href}
+                    className="border-b border-border py-4 text-xl font-semibold"
                   >
-                    <IconCompass className={`size-4.5 ${landingTheme.iconColor}`} />
-                    <span>Templates</span>
+                    {l.label}
                   </Link>
-
-                  <Link
-                    href="/features"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-foreground hover:bg-muted transition-colors"
-                  >
-                    <IconFlame className={`size-4.5 ${landingTheme.iconColor}`} />
-                    <span>Features</span>
-                  </Link>
-
-                  <Link
-                    href="/integrations"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-foreground hover:bg-muted transition-colors"
-                  >
-                    <IconCode className="size-4.5 text-blue-400" />
-                    <span>Integrations</span>
-                  </Link>
-
-                  <Link
-                    href="/pricing"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-foreground hover:bg-muted transition-colors"
-                  >
-                    <IconCurrencyDollar className="size-4.5 text-emerald-400" />
-                    <span>Pricing</span>
-                  </Link>
-                </div>
-              </div>
-
-              {/* Bottom Auth Actions */}
-              <div className="flex flex-col gap-2.5 pt-4 border-t border-border/50">
-                {user && !isLoading ? (
-                  <Button
-                    asChild
-                    size="sm"
-                    className={`w-full gap-2 ${landingTheme.primaryButton}`}
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    <Link href="/dashboard">
-                      <IconLayoutDashboard className="size-4" />
-                      <span>Open Dashboard</span>
-                    </Link>
-                  </Button>
-                ) : (
-                  <>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      asChild
-                      className="w-full text-xs gap-2"
-                      onClick={() => setMobileOpen(false)}
-                    >
-                      <Link href="/login">
-                        <IconLogin className="size-3.5" />
-                        <span>Sign In</span>
-                      </Link>
-                    </Button>
-                    <Button
-                      asChild
-                      size="sm"
-                      className={`w-full text-xs gap-1.5 ${landingTheme.primaryButton}`}
-                      onClick={() => setMobileOpen(false)}
-                    >
-                      <Link href="/signup">
-                        <IconSparkles className="size-3.5" />
-                        <span>Get Started Free</span>
-                      </Link>
-                    </Button>
-                  </>
+                ))}
+                <ButtonLink
+                  href={signedIn ? "/dashboard" : "/signup"}
+                  tone="yellow"
+                  className="mt-8"
+                >
+                  {signedIn ? "Open dashboard" : "Start free"}
+                </ButtonLink>
+                {!signedIn && (
+                  <ButtonLink href="/login" tone="outline" className="mt-3">
+                    Sign in
+                  </ButtonLink>
                 )}
-              </div>
+              </nav>
             </SheetContent>
           </Sheet>
         </div>

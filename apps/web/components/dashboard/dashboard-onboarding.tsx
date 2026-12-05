@@ -4,7 +4,6 @@ import Link from "next/link";
 import { IconPlus, IconCompass, IconPencil, IconRocket, IconShare3 } from "@tabler/icons-react";
 import { Card } from "~/components/ui/card";
 import { Button } from "~/components/ui/button";
-import { landingTheme } from "~/config/landing-theme";
 
 export interface DashboardOnboardingProps {
   onCreate: (presetTitle?: string) => void;
@@ -41,24 +40,28 @@ const QUICK_STARTS = [
 export function DashboardOnboarding({ onCreate }: DashboardOnboardingProps) {
   return (
     <Card className="gap-0 overflow-hidden rounded-2xl p-0">
-      <div className="flex flex-col gap-5 border-b border-border/60 p-5 sm:p-8 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-5 bg-brand p-6 text-brand-ink sm:p-8 md:flex-row md:items-center md:justify-between">
         <div className="max-w-xl">
           <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
             Create your first form in under a minute
           </h2>
-          <p className="mt-1.5 text-sm text-muted-foreground">
+          <p className="mt-1.5 text-sm text-brand-ink/70">
             ChaiForm shows one question at a time, so people actually finish. Here is how it works.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <Button
             onClick={() => onCreate()}
-            className={`h-10 gap-1.5 px-5 text-sm ${landingTheme.primaryButton}`}
+            className="h-11 cursor-pointer gap-1.5 rounded-full bg-[#12100b] px-6 text-sm text-white hover:bg-[#12100b]/85"
           >
             <IconPlus className="size-4" />
             Create blank form
           </Button>
-          <Button asChild variant="outline" className="h-10 gap-1.5 rounded-full px-4 text-sm">
+          <Button
+            asChild
+            variant="outline"
+            className="h-11 gap-1.5 rounded-full border-[#12100b]/20 bg-white px-5 text-sm text-[#12100b] hover:bg-white/80 hover:text-[#12100b] dark:bg-white dark:hover:bg-white/80"
+          >
             <Link href="/explore">
               <IconCompass className="size-4" />
               Browse templates

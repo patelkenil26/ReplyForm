@@ -55,36 +55,36 @@
   /* ChaiForm "golden" design tokens (light). Neutral grey surfaces, white cards, near-black ink,
      warm golden-yellow accent. Marketing and auth pages additionally pin this via [data-palette]. */
   --radius: 0.75rem;
-  --background: #f2f2f1;
-  --foreground: #111111;
+  --background: #fbf9f3;
+  --foreground: #12100b;
   --card: #ffffff;
-  --card-foreground: #111111;
+  --card-foreground: #12100b;
   --popover: #ffffff;
   --popover-foreground: #111111;
-  --primary: #111111;
+  --primary: #12100b;
   --primary-foreground: #ffffff;
-  --secondary: #e8e8e7;
+  --secondary: #f2eee2;
   --secondary-foreground: #111111;
-  --muted: #e8e8e7;
-  --muted-foreground: #666666;
+  --muted: #f2eee2;
+  --muted-foreground: #6b665a;
   --accent: #fdf0c3;
   --accent-foreground: #6b5200;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e0e0df;
-  --input: #e0e0df;
+  --border: #e7e1d0;
+  --input: #e7e1d0;
   --ring: rgba(245, 197, 66, 0.55);
   --chart-1: #f5c542;
   --chart-2: #0284c7;
   --chart-3: #059669;
   --chart-4: #e11d48;
   --chart-5: #7c3aed;
-  --sidebar: #e8e8e7;
-  --sidebar-foreground: #111111;
-  --sidebar-primary: #111111;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ffffff;
-  --sidebar-accent-foreground: #111111;
-  --sidebar-border: #dcdcdb;
+  --sidebar: #12100b;
+  --sidebar-foreground: #fbf9f3;
+  --sidebar-primary: #f5c542;
+  --sidebar-primary-foreground: #12100b;
+  --sidebar-accent: rgba(255, 255, 255, 0.08);
+  --sidebar-accent-foreground: #fbf9f3;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
   --sidebar-ring: rgba(245, 197, 66, 0.55);
   /* Brand accent used by landingTheme + brand-* utilities */
   --brand: #f5c542;
@@ -106,18 +106,18 @@
 }
 
 .dark {
-  --background: #0f0f10;
-  --foreground: #f2f2f1;
-  --card: #1a1a1b;
-  --card-foreground: #f2f2f1;
-  --popover: #202022;
-  --popover-foreground: #f2f2f1;
+  --background: #15130e;
+  --foreground: #f7f3e8;
+  --card: #1e1b14;
+  --card-foreground: #f7f3e8;
+  --popover: #232017;
+  --popover-foreground: #f7f3e8;
   --primary: #f5c542;
   --primary-foreground: #111111;
   --secondary: rgba(255, 255, 255, 0.07);
   --secondary-foreground: #f2f2f1;
   --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: #9b9b9d;
+  --muted-foreground: #a49e8e;
   --accent: rgba(245, 197, 66, 0.14);
   --accent-foreground: #f8d56a;
   --destructive: oklch(0.704 0.191 22.216);
@@ -129,7 +129,7 @@
   --chart-3: #10b981;
   --chart-4: #fb7185;
   --chart-5: #a78bfa;
-  --sidebar: #0b0b0c;
+  --sidebar: #0d0c08;
   --sidebar-foreground: #f2f2f1;
   --sidebar-primary: #f5c542;
   --sidebar-primary-foreground: #111111;
@@ -266,26 +266,27 @@
 /* ------------------------------------------------------------------ */
 [data-palette="golden"] {
   color-scheme: light;
-  --background: #f2f2f1;
-  --foreground: #111111;
+  --background: #fbf9f3;
+  --foreground: #12100b;
   --card: #ffffff;
   --card-foreground: #111111;
   --popover: #ffffff;
   --popover-foreground: #111111;
-  --primary: #111111;
+  --primary: #12100b;
   --primary-foreground: #ffffff;
-  --secondary: #e8e8e7;
-  --secondary-foreground: #111111;
-  --muted: #e8e8e7;
-  --muted-foreground: #666666;
-  --accent: #fdf0c3;
+  --secondary: #f2eee2;
+  --secondary-foreground: #12100b;
+  --muted: #f2eee2;
+  --muted-foreground: #6b665a;
+  --accent: #fff1b8;
   --accent-foreground: #6b5200;
-  --border: #e0e0df;
-  --input: #e0e0df;
-  --ring: rgba(245, 197, 66, 0.55);
+  --border: #e7e1d0;
+  --input: #e7e1d0;
+  --ring: rgba(245, 197, 66, 0.6);
   --brand: #f5c542;
   --brand-hover: #eab42c;
-  --brand-ink: #111111;
+  --brand-ink: #12100b;
+  --ink: #12100b;
   --brand-rgb: 245 197 66;
   --color-lime-50: #fffaeb;
   --color-lime-100: #fff3c8;
@@ -293,20 +294,165 @@
   --color-lime-300: #f8d56a;
   --color-lime-400: #f5c542;
   --color-lime-500: #f2b92a;
-  --color-lime-600: #111111;
+  --color-lime-600: #12100b;
   --color-lime-700: #1f1f1f;
   --color-lime-800: #6b5200;
   --color-lime-900: #453400;
   --color-lime-950: #261d00;
 }
 
-/* Cream -> gold gradient used behind product visuals (Vidyst-style illustration panel) */
-.gold-panel {
-  background:
-    radial-gradient(90% 80% at 0% 0%, #fff8d8 0%, rgba(255, 248, 216, 0) 60%),
-    linear-gradient(135deg, #fff1bd 0%, #fadb73 52%, #f5c542 100%);
+/* Black band that alternates with the light page */
+.ink-section {
+  background: #12100b;
+  color: #fbf9f3;
+}
+/* Faint dot grid behind the hero */
+.dot-grid {
+  background-image: radial-gradient(rgba(18, 16, 11, 0.13) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(70% 70% at 50% 35%, #000 0%, transparent 100%);
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 36s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+/* Scroll reveal, only where the browser supports it (content stays visible otherwise) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
 }
 /* The landing is always light, so its theme toggle is hidden */
 [data-palette] .theme-toggle-slot {
   display: none;
+}
+
+/* Yellow surfaces are never flat: cream -> gold, the same shades as the original theme */
+[data-palette="golden"] {
+  --gold-shade:
+    radial-gradient(90% 80% at 0% 0%, #fff8d8 0%, rgba(255, 248, 216, 0) 60%),
+    linear-gradient(135deg, #fff1bd 0%, #fadb73 52%, #f5c542 100%);
+}
+[data-palette="golden"] .bg-brand,
+[data-palette="golden"] .chaiauth-submit {
+  background-image: var(--gold-shade);
+}
+[data-palette="golden"] :is(a, button).bg-brand:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+[data-palette="golden"] .text-gold-shade {
+  background-image: linear-gradient(180deg, #fff1bd 0%, #fadb73 45%, #f5c542 100%);
+  background-clip: text;
+  color: transparent;
+}
+
+/* Sign in / sign up on desktop: text and controls keep their original size; only empty space tightens.
+   If the screen is still too short, the form column alone scrolls, without a visible scrollbar. */
+@media (min-width: 1024px) {
+  .auth-column {
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+  }
+  .auth-column::-webkit-scrollbar {
+    display: none;
+  }
+}
+@media (min-width: 1024px) and (max-height: 900px) {
+  .auth-column {
+    padding-block: 0.25rem;
+  }
+  .auth-body {
+    padding-block: 2.5rem 0.25rem;
+  }
+  .auth-body > nav {
+    margin-bottom: 0.875rem;
+  }
+  .auth-body .gap-5,
+  .auth-body .gap-6 {
+    gap: 0.75rem;
+  }
+  .auth-body .chaiauth-form,
+  .auth-body .chaiauth-form form {
+    gap: 0.5rem;
+  }
+  /* Terms and Privacy are already linked next to the form */
+  .auth-legal {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Signed-in app ("studio"). Scoped through body:has() so that dialogs */
+/* and menus rendered in portals pick up the same look.                */
+/* ------------------------------------------------------------------ */
+body:has([data-app="studio"]) .bg-brand {
+  background-image:
+    radial-gradient(90% 80% at 0% 0%, #fff8d8 0%, rgba(255, 248, 216, 0) 60%),
+    linear-gradient(135deg, #fff1bd 0%, #fadb73 52%, #f5c542 100%);
+}
+
+/* The sidebar is an ink panel in both light and dark mode */
+[data-sidebar="sidebar"] {
+  --foreground: #fbf9f3;
+  --muted-foreground: rgba(251, 249, 243, 0.55);
+  --card: rgba(255, 255, 255, 0.09);
+  --secondary: rgba(255, 255, 255, 0.07);
+  --muted: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.12);
+  background: var(--sidebar);
+  color: var(--sidebar-foreground);
+}
+
+body:has([data-app="studio"]) [data-slot="card"] {
+  border-radius: 1.5rem;
+  border-color: var(--border);
+}
+body:has([data-app="studio"]) [data-slot="dialog-content"],
+body:has([data-app="studio"]) [data-slot="alert-dialog-content"] {
+  border-radius: 1.5rem;
+}
+body:has([data-app="studio"]) [data-slot="table-head"] {
+  height: 2.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  background: var(--secondary);
+}
+body:has([data-app="studio"]) [data-slot="table-row"]:hover [data-slot="table-cell"] {
+  background: color-mix(in srgb, var(--brand) 9%, transparent);
+}
+body:has([data-app="studio"]) [data-slot="input"],
+body:has([data-app="studio"]) [data-slot="textarea"],
+body:has([data-app="studio"]) [data-slot="select-trigger"] {
+  box-shadow: none;
+}
+body:has([data-app="studio"]) [data-slot="input"]:focus-visible,
+body:has([data-app="studio"]) [data-slot="textarea"]:focus-visible {
+  border-color: var(--foreground);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+/* Dotted work surface in the form builder */
+.builder-surface {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--foreground) 14%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
 }

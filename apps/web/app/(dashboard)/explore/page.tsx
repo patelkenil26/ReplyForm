@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "~/components/common/page-header";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -27,7 +28,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select";
-import { TemplateCard, type PublicTemplateItem } from "~/components/templates/template-card";
+import type { PublicTemplateItem } from "~/components/templates/template-card";
+import { MarketingTemplateCard } from "~/components/marketing/template-card";
 import { TemplatePreviewSheet } from "~/components/templates/template-preview-sheet";
 import { useListForms, useListPublicForms, useUseTemplate } from "~/hooks/api/form";
 import { useUser } from "~/hooks/api/auth";
@@ -193,26 +195,18 @@ export default function DashboardExplorePage() {
 
   return (
     <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8 max-w-7xl mx-auto w-full animate-in fade-in duration-300">
-      {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight md:text-3xl text-foreground">
-            Templates
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Start from a ready-made form. Preview the questions, then make it yours in one click.
-          </p>
-        </div>
-        <Button
-          asChild
-          className={`h-10 gap-1.5 self-start px-5 text-sm sm:self-auto ${landingTheme.primaryButton}`}
-        >
-          <Link href="/forms">
-            <IconPlus className="size-4" />
-            Start from blank
-          </Link>
-        </Button>
-      </div>
+      <PageHeader
+        title="Templates"
+        description="Preview a ready-made form, then make it yours in one click."
+        actions={
+          <Button asChild className={`h-11 gap-1.5 px-6 text-sm ${landingTheme.primaryButton}`}>
+            <Link href="/forms?new=1">
+              <IconPlus className="size-4" />
+              Start from blank
+            </Link>
+          </Button>
+        }
+      />
 
       {/* Search + sort */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -318,8 +312,9 @@ export default function DashboardExplorePage() {
         </div>
       ) : sortedForms.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4.5 sm:gap-5">
-          {sortedForms.map((tpl) => (
-            <TemplateCard
+          {sortedForms.map((tpl, index) => (
+            <MarketingTemplateCard
+              index={index}
               key={tpl.id}
               template={tpl}
               onPreview={handleOpenPreview}

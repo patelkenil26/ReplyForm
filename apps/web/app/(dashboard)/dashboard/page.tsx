@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "~/components/common/page-header";
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -119,35 +120,29 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-5 sm:gap-6 p-3.5 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full animate-in fade-in duration-300">
-      {/* 1. Header & Quick Actions Bar */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight md:text-3xl text-foreground">
-            Welcome back, {user?.fullName?.split(" ")[0] || "Creator"}
-          </h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            {hasForms ? "Here is how your forms are doing." : "Let's get your first form live."}
-          </p>
-        </div>
-
-        {/* Action Controls */}
-        <div className="flex items-center gap-2.5 self-start sm:self-auto">
-          <Button asChild variant="outline" className="h-10 gap-1.5 rounded-full px-4 text-sm">
-            <Link href="/explore">
-              <IconCompass className="size-4" />
-              <span>Templates</span>
-            </Link>
-          </Button>
-
-          <Button
-            onClick={() => handleOpenCreate()}
-            className={`gap-1.5 h-10 px-5 text-sm ${landingTheme.primaryButton}`}
-          >
-            <IconPlus className="size-4" />
-            <span>Create Form</span>
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title={`Welcome back, ${user?.fullName?.split(" ")[0] || "Creator"}`}
+        description={
+          hasForms ? "Here is how your forms are doing." : "Let's get your first form live."
+        }
+        actions={
+          <>
+            <Button asChild variant="outline" className="h-11 gap-1.5 rounded-full px-5 text-sm">
+              <Link href="/explore">
+                <IconCompass className="size-4" />
+                <span>Templates</span>
+              </Link>
+            </Button>
+            <Button
+              onClick={() => handleOpenCreate()}
+              className={`h-11 gap-1.5 px-6 text-sm ${landingTheme.primaryButton}`}
+            >
+              <IconPlus className="size-4" />
+              <span>Create form</span>
+            </Button>
+          </>
+        }
+      />
 
       {/* 2. Executive KPI Metrics Strip (4 High-Contrast Cards) */}
       <DashboardMetrics

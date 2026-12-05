@@ -1,147 +1,107 @@
 "use client";
 
-import Link from "next/link";
 import {
   IconAlignLeft,
-  IconArrowRight,
   IconCalendar,
   IconCheckbox,
   IconChevronDown,
   IconCircleDot,
   IconClock,
-  IconFileSpreadsheet,
   IconHash,
   IconLetterCase,
   IconLink,
-  IconLock,
   IconMail,
-  IconPaperclip,
+  IconPassword,
   IconPhone,
-  IconShieldCheck,
   IconStar,
   IconToggleRight,
 } from "@tabler/icons-react";
-import { FeaturesBentoSection } from "~/components/landing/features-bento";
 import { CtaSection } from "~/components/landing/cta-section";
 import {
-  CardSheet,
-  Chip,
-  IconTile,
+  ButtonLink,
+  CONTAINER,
   Marker,
   PageHero,
   SectionHeading,
-  WhiteCard,
 } from "~/components/marketing/primitives";
 import { useUser } from "~/hooks/api/auth";
+import { cn } from "~/lib/utils";
 
-const FIELD_TYPES = [
+const GROUPS = [
   {
-    name: "Rating Stars",
-    desc: "1 to 5 star rating with customizable labels",
-    icon: IconStar,
-    tag: "CSAT / NPS",
+    name: "Write",
+    types: [
+      { name: "Short text", icon: IconLetterCase },
+      { name: "Long text", icon: IconAlignLeft },
+      { name: "Number", icon: IconHash },
+      { name: "Password", icon: IconPassword },
+    ],
   },
   {
-    name: "Single Choice",
-    desc: "Radio selection with keyboard shortcut keys (1-9)",
-    icon: IconCircleDot,
-    tag: "Qualification",
+    name: "Contact",
+    types: [
+      { name: "Email", icon: IconMail },
+      { name: "Phone", icon: IconPhone },
+      { name: "Website", icon: IconLink },
+    ],
   },
   {
-    name: "Multi-Select",
-    desc: "Checkboxes for selecting multiple preferences",
-    icon: IconCheckbox,
-    tag: "Surveys",
+    name: "Choose",
+    types: [
+      { name: "Single choice", icon: IconCircleDot },
+      { name: "Multiple choice", icon: IconCheckbox },
+      { name: "Dropdown", icon: IconChevronDown },
+      { name: "Yes / No", icon: IconToggleRight },
+    ],
   },
   {
-    name: "Short Text",
-    desc: "Names, job titles, and quick single-line responses",
-    icon: IconLetterCase,
-    tag: "Contact",
-  },
-  {
-    name: "Long Text",
-    desc: "Detailed customer feedback with auto-expanding textarea",
-    icon: IconAlignLeft,
-    tag: "Feedback",
-  },
-  {
-    name: "Phone Number",
-    desc: "E.164 international phone number formatting",
-    icon: IconPhone,
-    tag: "Leads",
-  },
-  {
-    name: "Date Picker",
-    desc: "Event RSVPs, birthdays, and calendar bookings",
-    icon: IconCalendar,
-    tag: "Bookings",
-  },
-  {
-    name: "Email Input",
-    desc: "RFC-compliant email validation with instant feedback",
-    icon: IconMail,
-    tag: "Capture",
-  },
-  {
-    name: "File Upload",
-    desc: "Resumes, screenshots, and PDF attachments",
-    icon: IconPaperclip,
-    tag: "Hiring",
-  },
-  {
-    name: "Password Gate",
-    desc: "Lock sensitive surveys behind access passcodes",
-    icon: IconLock,
-    tag: "Confidential",
-  },
-  {
-    name: "Switch Toggle",
-    desc: "Binary yes/no decisions and opt-in consent toggles",
-    icon: IconToggleRight,
-    tag: "Consent",
-  },
-  {
-    name: "Website URL",
-    desc: "Portfolio links, social handles, and company websites",
-    icon: IconLink,
-    tag: "Profiles",
-  },
-  {
-    name: "Number / Currency",
-    desc: "Budgets, quantities, and numerical metrics",
-    icon: IconHash,
-    tag: "Commerce",
-  },
-  {
-    name: "Dropdown Selector",
-    desc: "Long lists of countries, states, or departments",
-    icon: IconChevronDown,
-    tag: "Select",
+    name: "Measure",
+    types: [
+      { name: "Star rating", icon: IconStar },
+      { name: "Date", icon: IconCalendar },
+      { name: "Time", icon: IconClock },
+    ],
   },
 ];
 
-const SAFEGUARDS = [
+const CHAPTERS = [
   {
-    icon: IconShieldCheck,
-    title: "Password passcodes",
-    text: "Gate internal employee feedback, executive surveys, and private beta forms with custom passcodes.",
+    title: "Make it yours",
+    lead: "The form should look like it belongs to you.",
+    items: [
+      ["Themes", "Start from a ready-made theme, or set background, text and accent colours."],
+      [
+        "Welcome screen",
+        "Open with a title, a short note, the time it takes and your own button text.",
+      ],
+      ["Thank-you screen", "Write the closing message, add a button or redirect people onwards."],
+      ["Your branding", "Change the submit button text and hide the ChaiForm badge."],
+    ],
   },
   {
-    icon: IconClock,
-    title: "Capacity & expiration",
-    text: "Auto-close forms when RSVP capacity is reached or when a target closing date arrives.",
+    title: "Stay in control",
+    lead: "Decide who can answer, and for how long.",
+    items: [
+      ["Password", "Only people with the password can open the form."],
+      ["Close date", "The form stops accepting answers on the date you set."],
+      ["Response limit", "Close automatically once enough people have answered."],
+      ["Publish and archive", "Take a form offline any time without losing its answers."],
+    ],
   },
   {
-    icon: IconFileSpreadsheet,
-    title: "Instant CSV exports",
-    text: "Download clean, timestamped CSV files ready to open in Excel, Google Sheets, or your CRM.",
+    title: "Share and collect",
+    lead: "Get the form out, then get the answers back.",
+    items: [
+      ["Custom link", "Choose a short, readable address for your form."],
+      ["QR code", "Download as PNG or SVG for print."],
+      ["Embeds", "Inline, popup or floating button on your own site."],
+      ["Export", "Search and filter responses, then download CSV or JSON."],
+    ],
   },
 ];
 
 export function FeaturesView() {
   const { user } = useUser();
-  const ctaHref = user ? "/dashboard" : "/signup";
 
   return (
     <div>
@@ -149,67 +109,69 @@ export function FeaturesView() {
         eyebrow="Features"
         title={
           <>
-            Everything you need for <Marker>effortless forms</Marker> and zero drop-off.
+            Small tool. <Marker>Serious forms.</Marker>
           </>
         }
-        lead="Design conversational surveys, print high-resolution QR codes, configure webhooks, and export verified datasets."
+        lead="Everything from the first question to the final export, without a wall of settings."
       >
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href={ctaHref}
-            className="group inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-7 text-sm font-semibold text-background transition-transform hover:scale-[1.02] active:scale-[0.99]"
-          >
-            {user ? "Open your dashboard" : "Start building for free"}
-            <IconArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-          <Link
-            href="/templates"
-            className="inline-flex h-12 items-center rounded-full bg-white/80 px-6 text-sm font-medium text-foreground transition-colors hover:bg-white"
-          >
-            Explore templates
-          </Link>
-        </div>
+        <ButtonLink href={user ? "/dashboard" : "/signup"} tone="yellow" arrow>
+          {user ? "Open your dashboard" : "Start building free"}
+        </ButtonLink>
       </PageHero>
 
-      {/* 14 field types */}
-      <section className="mx-auto mt-20 max-w-6xl px-4 sm:px-6 md:mt-28 lg:px-8">
-        <SectionHeading
-          eyebrow="Question types"
-          title="14 field types for every form requirement"
-          lead="Drag, drop, and configure questions with real-time validation rules and responsive mobile viewports."
-        />
-        <CardSheet className="mt-12">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {FIELD_TYPES.map((f) => (
-              <WhiteCard key={f.name} className="flex flex-col p-5 sm:p-5">
-                <div className="flex items-center justify-between gap-2">
-                  <IconTile icon={f.icon} className="size-10 rounded-lg" />
-                  <Chip>{f.tag}</Chip>
+      <section className="py-24 md:py-32">
+        <div className={CONTAINER}>
+          <SectionHeading eyebrow="Question types" title="14 ways to ask." />
+          <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {GROUPS.map((group) => (
+              <div key={group.name} className="reveal">
+                <h3 className="border-b-4 border-foreground pb-3 text-2xl font-semibold">
+                  {group.name}
+                </h3>
+                <ul>
+                  {group.types.map((t) => (
+                    <li
+                      key={t.name}
+                      className="group flex items-center gap-3 border-b border-border py-4 font-medium transition-all hover:pl-3"
+                    >
+                      <span className="flex size-9 items-center justify-center rounded-full bg-secondary transition-colors group-hover:bg-brand">
+                        <t.icon className="size-4" />
+                      </span>
+                      {t.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {CHAPTERS.map((chapter, i) => (
+        <section
+          key={chapter.title}
+          className={cn("py-24 md:py-28", i === 1 ? "ink-section" : "border-t border-border")}
+        >
+          <div className={cn(CONTAINER, "grid gap-12 lg:grid-cols-[1fr_1.5fr]")}>
+            <SectionHeading
+              className="lg:sticky lg:top-32 lg:self-start"
+              title={chapter.title}
+              lead={chapter.lead}
+            />
+            <dl className="grid gap-x-10 gap-y-12 sm:grid-cols-2">
+              {chapter.items.map(([title, text]) => (
+                <div key={title} className="reveal">
+                  <dt className="text-xl font-semibold">
+                    <span aria-hidden className="mb-4 block size-3 rounded-full bg-brand" />
+                    {title}
+                  </dt>
+                  <dd className="mt-2 leading-relaxed opacity-70">{text}</dd>
                 </div>
-                <h3 className="mt-4 font-semibold">{f.name}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-foreground/70">{f.desc}</p>
-              </WhiteCard>
-            ))}
+              ))}
+            </dl>
           </div>
-        </CardSheet>
-      </section>
-
-      <FeaturesBentoSection />
-
-      {/* Safeguards */}
-      <section className="mx-auto max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
-        <CardSheet>
-          <div className="grid gap-3 md:grid-cols-3">
-            {SAFEGUARDS.map((s) => (
-              <WhiteCard key={s.title}>
-                <IconTile icon={s.icon} />
-                <h3 className="mt-5 text-lg font-semibold">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-foreground/70">{s.text}</p>
-              </WhiteCard>
-            ))}
-          </div>
-        </CardSheet>
-      </section>
+        </section>
+      ))}
 
       <CtaSection />
     </div>

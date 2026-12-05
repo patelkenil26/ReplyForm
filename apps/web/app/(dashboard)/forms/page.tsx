@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { PageHeader } from "~/components/common/page-header";
+import { Suspense, useMemo, useState, useEffect } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { IconPlus, IconArchive, IconLayoutList, IconSearch, IconX } from "@tabler/icons-react";
 import { toast } from "sonner";
 import { Button } from "~/components/ui/button";
@@ -20,6 +21,14 @@ import { useUser } from "~/hooks/api/auth";
 import { landingTheme } from "~/config/landing-theme";
 
 export default function FormsPage() {
+  return (
+    <Suspense>
+      <FormsPageContent />
+    </Suspense>
+  );
+}
+
+function FormsPageContent() {
   const router = useRouter();
   const { user, isLoading: isUserLoading } = useUser();
   const [activeTab, setActiveTab] = useState<"ACTIVE" | "ARCHIVED">("ACTIVE");
@@ -83,6 +92,15 @@ export default function FormsPage() {
     }
     setCreateOpen(true);
   };
+
+  const searchParams = useSearchParams();
+  const wantsNew = searchParams.get("new") === "1";
+  useEffect(() => {
+    if (!wantsNew || isLoading) return;
+    handleOpenCreateModal();
+    router.replace("/forms");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wantsNew, isLoading]);
 
   const handleCreateForm = async (values: CreateFormValues) => {
     try {
@@ -169,29 +187,30 @@ export default function FormsPage() {
 
   return (
     <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8 w-full animate-in fade-in duration-300">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Forms</h1>
-          <p className="text-sm text-muted-foreground mt-1">
+      <PageHeader
+        title="Forms"
+        description={
+          <>
             Create, publish and share your forms.{" "}
             <span
               className={
-                activeForms.length >= MAX_FORMS_LIMIT ? "text-amber-600 font-semibold" : undefined
+                activeForms.length >= MAX_FORMS_LIMIT ? "font-semibold text-amber-600" : undefined
               }
             >
               {activeForms.length} of {MAX_FORMS_LIMIT} forms used.
             </span>
-          </p>
-        </div>
-        <Button
-          onClick={handleOpenCreateModal}
-          className={`gap-1.5 self-start sm:self-auto h-10 px-5 text-sm cursor-pointer ${landingTheme.primaryButton}`}
-        >
-          <IconPlus className="size-4" />
-          <span>Create Form</span>
-        </Button>
-      </div>
+          </>
+        }
+        actions={
+          <Button
+            onClick={handleOpenCreateModal}
+            className={`h-11 cursor-pointer gap-1.5 px-6 text-sm ${landingTheme.primaryButton}`}
+          >
+            <IconPlus className="size-4" />
+            <span>Create form</span>
+          </Button>
+        }
+      />
 
       {/* Toolbar: Active/Archived, status filter, search */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">

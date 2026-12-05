@@ -1,9 +1,6 @@
-"use client";
-
-import { useState } from "react";
-import { IconChevronDown } from "@tabler/icons-react";
+import { Accordion } from "~/components/marketing/accordion";
+import { CONTAINER, SectionHeading } from "~/components/marketing/primitives";
 import { cn } from "~/lib/utils";
-import { CardSheet, SectionHeading } from "~/components/marketing/primitives";
 
 const FAQS = [
   {
@@ -41,59 +38,16 @@ const FAQS = [
 ];
 
 export function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
   return (
-    <section id="faq" className="py-20 md:py-28">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <section id="faq" className="scroll-mt-20 py-24 md:py-32">
+      <div className={cn(CONTAINER, "grid gap-12 lg:grid-cols-[1fr_1.5fr]")}>
         <SectionHeading
-          align="center"
+          className="lg:sticky lg:top-32 lg:self-start"
           eyebrow="FAQ"
-          title="Frequently asked questions"
-          lead="Everything you need to know about ChaiForm, limits, and data collection."
+          title="Good questions."
+          lead="Limits, accounts, embeds and getting your data out."
         />
-
-        <CardSheet className="mt-12 space-y-2">
-          {FAQS.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div key={faq.q} className="overflow-hidden rounded-2xl bg-card">
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left"
-                >
-                  <span className="font-semibold">{faq.q}</span>
-                  <span
-                    className={cn(
-                      "flex size-8 shrink-0 items-center justify-center rounded-full transition-colors duration-200",
-                      isOpen ? "bg-foreground text-background" : "bg-secondary text-foreground",
-                    )}
-                  >
-                    <IconChevronDown
-                      className={cn(
-                        "size-4 transition-transform duration-300",
-                        isOpen && "rotate-180",
-                      )}
-                    />
-                  </span>
-                </button>
-
-                <div
-                  className={cn(
-                    "grid transition-[grid-template-rows] duration-300 ease-out",
-                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
-                  )}
-                >
-                  <div className="overflow-hidden">
-                    <p className="px-5 pb-5 leading-relaxed text-foreground/70">{faq.a}</p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </CardSheet>
+        <Accordion items={FAQS} />
       </div>
     </section>
   );

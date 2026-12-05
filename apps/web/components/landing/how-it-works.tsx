@@ -1,58 +1,47 @@
-import { IconChartBar, IconPencil, IconShare3 } from "@tabler/icons-react";
+import { CONTAINER, SectionHeading } from "~/components/marketing/primitives";
+import { cn } from "~/lib/utils";
 
 const STEPS = [
   {
-    title: "Build",
-    icon: IconPencil,
-    text: "Drag in questions, reorder them and pick a theme. Fourteen question types cover text, choices, ratings, dates and more, with a live preview before you publish.",
-    chips: ["14 question types", "8 themes", "Live preview"],
+    title: "Build it",
+    text: "Drag questions into order, pick a theme and preview exactly what people will see before you publish.",
+    detail: "14 question types · themes · live preview",
   },
   {
-    title: "Share",
-    icon: IconShare3,
-    text: "Send the link, print the QR code, or embed it on your site. Add a password, a close date or a response limit when a form needs one.",
-    chips: ["Link", "QR code", "Embed"],
+    title: "Share it",
+    text: "Send the link, print the QR code or embed it on your site. Add a password, a close date or a response limit when you need one.",
+    detail: "Link · QR code · embed",
   },
   {
-    title: "Review",
-    icon: IconChartBar,
-    text: "Responses land in a searchable table the moment they are submitted. Filter by date, open any answer in full, and export to CSV or JSON.",
-    chips: ["Search", "Filter", "CSV / JSON"],
+    title: "Read it",
+    text: "Responses appear in a searchable table. Filter by date, open any answer in full and export when you want it elsewhere.",
+    detail: "Search · filter · CSV and JSON",
   },
 ];
 
 export function HowItWorksSection() {
   return (
-    <section id="how-it-works" className="scroll-mt-16 py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <p className="inline-flex items-center rounded-full bg-brand px-3 py-1 text-xs font-bold text-brand-ink">
-          How it works
-        </p>
-        <h2 className="mt-5 max-w-3xl text-balance text-4xl font-semibold leading-[1.05] sm:text-5xl">
-          From a blank page to live responses in minutes.
-        </h2>
-        <ol className="mt-12 grid gap-3 rounded-[2rem] bg-secondary p-3 md:grid-cols-3">
+    <section id="how-it-works" className="scroll-mt-20 py-24 md:py-32">
+      <div className={cn(CONTAINER, "grid gap-12 lg:grid-cols-[1fr_1.3fr]")}>
+        <SectionHeading
+          className="lg:sticky lg:top-32 lg:self-start"
+          eyebrow="How it works"
+          title="Three steps, start to answers."
+          lead="No setup guide needed. If you can write a question, you can ship a form."
+        />
+        <ol>
           {STEPS.map((step, i) => (
-            <li key={step.title} className="flex flex-col rounded-3xl bg-card p-6 sm:p-7">
-              <div className="flex items-center gap-3">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-foreground text-brand">
-                  <step.icon className="size-5" />
-                </span>
-                <h3 className="text-xl font-semibold">{step.title}</h3>
-                <span className="ml-auto text-sm font-semibold text-muted-foreground">
-                  0{i + 1}
-                </span>
-              </div>
-              <p className="mt-5 leading-relaxed text-foreground/70">{step.text}</p>
-              <div className="mt-auto flex flex-wrap gap-1.5 pt-6">
-                {step.chips.map((c) => (
-                  <span
-                    key={c}
-                    className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-foreground/80"
-                  >
-                    {c}
-                  </span>
-                ))}
+            <li
+              key={step.title}
+              className="reveal group flex gap-6 border-t border-border py-10 sm:gap-10"
+            >
+              <span className="text-6xl font-bold leading-none text-transparent transition-colors [-webkit-text-stroke:1.5px_var(--foreground)] group-hover:text-brand sm:text-8xl">
+                {i + 1}
+              </span>
+              <div>
+                <h3 className="text-2xl font-semibold sm:text-3xl">{step.title}</h3>
+                <p className="mt-3 leading-relaxed text-foreground/70">{step.text}</p>
+                <p className="mt-4 text-sm font-semibold">{step.detail}</p>
               </div>
             </li>
           ))}

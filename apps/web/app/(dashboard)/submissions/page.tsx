@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "~/components/common/page-header";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -135,12 +136,10 @@ function SubmissionsHubContent() {
   if (!forms || forms.length === 0) {
     return (
       <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8 w-full animate-in fade-in duration-300">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight md:text-3xl">Submissions</h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            See, search and export the answers people send in.
-          </p>
-        </div>
+        <PageHeader
+          title="Submissions"
+          description="See, search and export the answers people send in."
+        />
 
         <Card
           className={`flex flex-col items-center justify-center p-12 text-center border-dashed rounded-2xl ${landingTheme.cardBorderHover}`}
@@ -167,13 +166,10 @@ function SubmissionsHubContent() {
   const formTarget = currentForm?.slug || currentForm?.id;
   return (
     <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8 w-full animate-in fade-in duration-300">
-      {/* Header */}
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold tracking-tight md:text-3xl">Submissions</h1>
-        <p className="text-sm text-muted-foreground">
-          Pick a form to see the answers people have sent in.
-        </p>
-      </div>
+      <PageHeader
+        title="Submissions"
+        description="Pick a form to see the answers people have sent in."
+      />
 
       {/* Form picker + quick actions */}
       <div className="flex flex-col gap-3 rounded-2xl border border-border/60 bg-card p-3.5 sm:p-4 lg:flex-row lg:items-center lg:justify-between">

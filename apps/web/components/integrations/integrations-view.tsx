@@ -1,40 +1,79 @@
 "use client";
 
-import Link from "next/link";
-import { IconArrowRight, IconCheck } from "@tabler/icons-react";
-import { IntegrationsSection } from "~/components/landing/integrations-section";
+import { useState } from "react";
+import { IconCheck, IconCopy } from "@tabler/icons-react";
+import { toast } from "sonner";
 import { CtaSection } from "~/components/landing/cta-section";
 import {
-  CardSheet,
-  Chip,
+  ButtonLink,
+  CONTAINER,
   Marker,
   PageHero,
   SectionHeading,
-  WhiteCard,
 } from "~/components/marketing/primitives";
 import { useUser } from "~/hooks/api/auth";
+import { cn } from "~/lib/utils";
 
-const QUICKSTART = [
+const FORM_URL = "https://chaiform.kenilpatel.in/form/YOUR_FORM_ID";
+const SCRIPT_URL = "https://chaiform.kenilpatel.in/embed.js";
+
+const EMBEDS = [
   {
-    title: "Grab your 1-line embed",
-    desc: "Choose between a React/Next.js component, an HTML iframe, or a Webflow script block.",
-    chip: "React · iframe · Webflow",
+    id: "inline",
+    label: "Inline",
+    text: "The form sits inside your page and grows to fit its content.",
+    code: `<iframe
+  src="${FORM_URL}"
+  width="100%"
+  height="600"
+  style="border: none"
+></iframe>
+<script src="${SCRIPT_URL}" async></script>`,
   },
   {
-    title: "Paste into your page",
-    desc: "No custom CSS overrides required. The form automatically adopts your responsive viewport.",
-    chip: "Responsive by default",
+    id: "popup",
+    label: "Popup",
+    text: "Any button of yours opens the form in a modal.",
+    code: `<button data-chaiform-popup="${FORM_URL}">
+  Open form
+</button>
+<script src="${SCRIPT_URL}" async></script>`,
   },
   {
-    title: "Listen to live webhooks",
-    desc: "Point your HTTP endpoint to receive JSON payloads the moment answers are submitted.",
-    chip: "JSON payloads",
+    id: "float",
+    label: "Floating button",
+    text: "A button in the corner of every page that opens the form.",
+    code: `<script
+  src="${SCRIPT_URL}"
+  data-chaiform-float="${FORM_URL}"
+  async
+></script>`,
   },
+];
+
+const WAYS = [
+  ["Direct link", "Paste it into email, chat or a social bio. Choose a readable custom address."],
+  ["QR code", "Download PNG or SVG for posters, table cards and slides."],
+  ["Website embed", "Works anywhere you can paste HTML, including React, Webflow and WordPress."],
+  ["CSV export", "Open your responses in Excel or Google Sheets."],
+  ["JSON export", "Take the same data into your own scripts and tools."],
 ];
 
 export function IntegrationsView() {
   const { user } = useUser();
-  const ctaHref = user ? "/dashboard" : "/signup";
+  const [active, setActive] = useState("inline");
+  const [copied, setCopied] = useState(false);
+  const embed = EMBEDS.find((e) => e.id === active)!;
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(embed.code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error("Could not copy. Select the code and copy it by hand.");
+    }
+  };
 
   return (
     <div>
@@ -42,56 +81,79 @@ export function IntegrationsView() {
         eyebrow="Integrations"
         title={
           <>
-            Connect ChaiForm to your website, <Marker>CRM &amp; database.</Marker>
+            Put your form <Marker>anywhere.</Marker>
           </>
         }
-        lead="Embed conversational forms anywhere with a 1-line snippet. Stream responses into Google Sheets, Slack, or your own webhook endpoints."
+        lead="Share a link, print a code or paste a snippet into your site. Your data leaves as CSV or JSON."
       >
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href={ctaHref}
-            className="group inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-7 text-sm font-semibold text-background transition-transform hover:scale-[1.02] active:scale-[0.99]"
-          >
-            {user ? "Open your dashboard" : "Start embedding free"}
-            <IconArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-          <Link
-            href="/templates"
-            className="inline-flex h-12 items-center rounded-full bg-white/80 px-6 text-sm font-medium text-foreground transition-colors hover:bg-white"
-          >
-            Explore templates
-          </Link>
-        </div>
+        <ButtonLink href={user ? "/dashboard" : "/signup"} tone="yellow" arrow>
+          {user ? "Open your dashboard" : "Start free"}
+        </ButtonLink>
       </PageHero>
 
-      <IntegrationsSection />
+      <section className="ink-section py-24 md:py-28">
+        <div className={cn(CONTAINER, "grid gap-12 lg:grid-cols-[1fr_1.4fr]")}>
+          <div className="min-w-0">
+            <SectionHeading eyebrow="Embed" title="Three ways onto your site." />
+            <div role="tablist" className="mt-10 flex flex-wrap gap-2">
+              {EMBEDS.map((e) => (
+                <button
+                  key={e.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={e.id === active}
+                  onClick={() => {
+                    setActive(e.id);
+                    setCopied(false);
+                  }}
+                  className={cn(
+                    "cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold transition-colors",
+                    e.id === active
+                      ? "bg-brand text-brand-ink"
+                      : "border border-white/20 hover:border-white",
+                  )}
+                >
+                  {e.label}
+                </button>
+              ))}
+            </div>
+            <p className="mt-6 leading-relaxed text-white/65">{embed.text}</p>
+          </div>
 
-      {/* Quickstart */}
-      <section className="mx-auto max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Quickstart"
-          title="Up and running in under 60 seconds"
-          lead="Three steps from a published form to live data in your stack."
-        />
-        <CardSheet className="mt-12">
-          <ol className="grid gap-3 md:grid-cols-3">
-            {QUICKSTART.map((qs, i) => (
-              <WhiteCard key={qs.title} className="flex flex-col">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-brand text-lg font-semibold text-brand-ink">
-                  {i + 1}
-                </span>
-                <h3 className="mt-5 text-xl font-semibold">{qs.title}</h3>
-                <p className="mt-2 leading-relaxed text-foreground/70">{qs.desc}</p>
-                <div className="mt-auto flex items-center gap-2 pt-6">
-                  <Chip>
-                    <IconCheck className="size-3.5 text-emerald-600" />
-                    {qs.chip}
-                  </Chip>
-                </div>
-              </WhiteCard>
+          <div className="min-w-0 overflow-hidden rounded-3xl border border-white/12 bg-black/40">
+            <div className="flex items-center justify-between border-b border-white/12 px-5 py-3">
+              <span className="text-sm text-white/50">HTML</span>
+              <button
+                type="button"
+                onClick={copy}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-black"
+              >
+                {copied ? <IconCheck className="size-3.5" /> : <IconCopy className="size-3.5" />}
+                {copied ? "Copied" : "Copy"}
+              </button>
+            </div>
+            <pre className="min-h-[240px] overflow-x-auto p-6 font-mono text-sm leading-7 text-brand">
+              <code>{embed.code}</code>
+            </pre>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 md:py-32">
+        <div className={CONTAINER}>
+          <SectionHeading eyebrow="Share and export" title="In and out, without lock-in." />
+          <ul className="mt-14 border-t border-foreground">
+            {WAYS.map(([title, text]) => (
+              <li
+                key={title}
+                className="reveal grid gap-2 border-b border-border px-2 py-7 transition-colors hover:bg-brand md:grid-cols-[1fr_1.5fr] md:items-center"
+              >
+                <h3 className="text-2xl font-semibold sm:text-3xl">{title}</h3>
+                <p className="text-foreground/75">{text}</p>
+              </li>
             ))}
-          </ol>
-        </CardSheet>
+          </ul>
+        </div>
       </section>
 
       <CtaSection />

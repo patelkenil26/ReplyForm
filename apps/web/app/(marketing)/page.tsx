@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { HeroSection } from "~/components/landing/hero";
+import { FieldMarquee } from "~/components/landing/field-marquee";
 import { ProductShowcaseSection } from "~/components/landing/product-showcase";
 import { HowItWorksSection } from "~/components/landing/how-it-works";
 import { FeaturesGridSection } from "~/components/landing/features-grid";
@@ -24,6 +25,7 @@ export default async function HomePage() {
       <SoftwareAppJsonLd />
       <LandingFaqJsonLd />
       <HeroSection />
+      <FieldMarquee />
       <HowItWorksSection />
       <ProductShowcaseSection />
       <FeaturesGridSection />

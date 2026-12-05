@@ -124,10 +124,10 @@ export function NavMain({ items }: { items: NavMainItem[] }) {
                   isActive={active}
                   tooltip={item.title}
                   className={cn(
-                    "relative transition-colors duration-150 rounded-full px-3 py-2.5 h-auto cursor-pointer group",
+                    "relative transition-colors duration-150 rounded-xl px-3 py-3 h-auto cursor-pointer group",
                     active
                       ? "data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary hover:text-sidebar-primary-foreground font-semibold"
-                      : "text-foreground/75 hover:bg-card",
+                      : "text-foreground/75 hover:bg-card hover:text-foreground",
                   )}
                 >
                   {item.onClick ? (

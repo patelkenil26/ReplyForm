@@ -10,6 +10,7 @@ import {
   IconInbox,
   IconCompass,
   IconLifebuoy,
+  IconPlus,
 } from "@tabler/icons-react";
 
 import { NavMain, type NavMainItem } from "~/components/nav-main";
@@ -98,7 +99,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   <ChaiFormLogo size={28} />
                   <div className="flex flex-col gap-0.5 leading-none">
                     <span className="text-base font-semibold tracking-tight">ChaiForm</span>
-                    <span className="text-xs text-muted-foreground">Form builder</span>
+                    <span className="text-xs text-muted-foreground">Studio</span>
                   </div>
                 </Link>
               </SidebarMenuButton>
@@ -107,6 +108,18 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarHeader>
 
         <SidebarContent>
+          <div className="px-2 pt-3">
+            <Link
+              href="/forms?new=1"
+              onClick={() => {
+                if (isMobile) setOpenMobile(false);
+              }}
+              className="flex h-11 items-center justify-center gap-2 rounded-full bg-brand text-sm font-semibold text-brand-ink transition hover:brightness-95"
+            >
+              <IconPlus className="size-4" />
+              New form
+            </Link>
+          </div>
           <NavMain items={navMain} />
         </SidebarContent>
 

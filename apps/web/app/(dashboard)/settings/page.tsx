@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "~/components/common/page-header";
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
@@ -132,7 +133,7 @@ export default function SettingsPage() {
       label: "Light",
       desc: "Bright and clean",
       icon: IconSun,
-      preview: "bg-[#f2f2f1] border-[#dcdcdb]",
+      preview: "bg-[#fbf9f3] border-[#e7e1d0]",
       bar: "bg-white",
     },
     {
@@ -140,7 +141,7 @@ export default function SettingsPage() {
       label: "Dark",
       desc: "Easy on the eyes at night",
       icon: IconMoon,
-      preview: "bg-[#0b0b0c] border-white/10",
+      preview: "bg-[#15130e] border-white/10",
       bar: "bg-white/10",
     },
     {
@@ -156,12 +157,10 @@ export default function SettingsPage() {
   return (
     <div className="flex-1 space-y-6 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full animate-in fade-in duration-300">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight md:text-3xl text-foreground">Settings</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Manage your account, plan and how ChaiForm looks.
-        </p>
-      </div>
+      <PageHeader
+        title="Settings"
+        description="Manage your account, plan and how ChaiForm looks."
+      />
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-[240px_1fr] items-start">
         {/* Left navigation */}

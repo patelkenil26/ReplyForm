@@ -1,62 +1,110 @@
 import Link from "next/link";
-import { IconArrowLeft, IconShieldCheck } from "@tabler/icons-react";
+import { IconArrowLeft } from "@tabler/icons-react";
 import { ChaiFormLogo } from "~/components/brand/chaiform-logo";
 import { AuthBrandPanel, type AuthBrandPanelProps } from "~/components/auth/auth-brand-panel";
+import { cn } from "~/lib/utils";
 
 interface AuthShellProps extends AuthBrandPanelProps {
   children: React.ReactNode;
-  /** Small prompt in the top-right, e.g. "New to ChaiForm? Sign up free". */
+  /** Small prompt above the form, e.g. "Remembered it? Sign in". */
   switchPrompt?: { text: string; label: string; href: string };
+  /** On sign in and sign up: shows the two-way switch with this side selected. */
+  tab?: "login" | "signup";
+  /** Carried across the switch so people still land where they were going. */
+  redirectUrl?: string;
 }
 
+const TABS = [
+  { id: "login", href: "/login", label: "Sign in" },
+  { id: "signup", href: "/signup", label: "Create account" },
+] as const;
+
 /** Two-column frame shared by sign in, sign up, forgot / reset password and verify email. */
-export function AuthShell({ children, switchPrompt, headline, subtitle }: AuthShellProps) {
+export function AuthShell({
+  children,
+  switchPrompt,
+  tab,
+  redirectUrl,
+  headline,
+  subtitle,
+}: AuthShellProps) {
+  const query =
+    redirectUrl && redirectUrl !== "/dashboard"
+      ? `?redirect=${encodeURIComponent(redirectUrl)}`
+      : "";
+
   return (
-    <div className="grid min-h-screen w-full lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-      <div className="hidden p-3 lg:block">
-        <div className="sticky top-3 h-[calc(100vh-1.5rem)]">
+    <div className="grid min-h-screen w-full lg:h-dvh lg:min-h-0 lg:grid-cols-2 lg:overflow-hidden">
+      <div className="hidden lg:block">
+        <div className="h-dvh">
           <AuthBrandPanel headline={headline} subtitle={subtitle} />
         </div>
       </div>
 
-      <div className="flex min-h-screen flex-col px-5 py-5 sm:px-10 lg:min-h-0 lg:px-14">
-        <div className="mx-auto flex w-full max-w-md items-center justify-between gap-3">
+      <main className="auth-column relative isolate flex min-w-0 flex-col px-5 py-6 sm:px-10 lg:min-h-0 lg:overflow-y-auto">
+        <div aria-hidden className="dot-grid absolute inset-0 -z-10" />
+        <div className="flex items-center justify-between gap-3 lg:absolute lg:right-10 lg:top-4">
           <Link href="/" className="inline-flex items-center gap-2 lg:invisible">
             <ChaiFormLogo size={28} priority />
-            <span className="text-base font-semibold tracking-tight">ChaiForm</span>
+            <span className="font-semibold">ChaiForm</span>
           </Link>
-          <div className="flex items-center gap-2 text-sm">
-            {switchPrompt && (
-              <span className="hidden text-foreground/70 sm:inline">
-                {switchPrompt.text}{" "}
-                <Link
-                  href={switchPrompt.href}
-                  className="font-semibold text-foreground underline decoration-brand decoration-2 underline-offset-4"
-                >
-                  {switchPrompt.label}
-                </Link>
-              </span>
-            )}
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/70"
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
+          >
+            <IconArrowLeft className="size-4" />
+            Back to website
+          </Link>
+        </div>
+
+        <div className="auth-body animate-rise mx-auto my-auto w-full max-w-sm py-10 lg:py-6">
+          {tab && (
+            <nav
+              aria-label="Account"
+              className="mb-9 grid grid-cols-2 rounded-full bg-secondary p-1"
             >
-              <IconArrowLeft className="size-3.5" />
-              Website
-            </Link>
-          </div>
+              {TABS.map((t) => (
+                <Link
+                  key={t.id}
+                  href={`${t.href}${query}`}
+                  aria-current={t.id === tab ? "page" : undefined}
+                  className={cn(
+                    "rounded-full py-2.5 text-center text-sm font-semibold transition-colors",
+                    t.id === tab
+                      ? "bg-foreground text-background"
+                      : "text-foreground/65 hover:text-foreground",
+                  )}
+                >
+                  {t.label}
+                </Link>
+              ))}
+            </nav>
+          )}
+          {switchPrompt && (
+            <p className="mb-8 text-sm text-foreground/70">
+              {switchPrompt.text}{" "}
+              <Link
+                href={switchPrompt.href}
+                className="font-semibold text-foreground underline decoration-brand decoration-2 underline-offset-4"
+              >
+                {switchPrompt.label}
+              </Link>
+            </p>
+          )}
+          {children}
         </div>
 
-        <div className="mx-auto my-auto w-full max-w-md py-10">{children}</div>
-
-        <div className="mx-auto w-full max-w-md text-center text-xs text-muted-foreground">
-          <p className="inline-flex items-center gap-1.5">
-            <IconShieldCheck className="size-3.5 text-emerald-600" />
-            Encrypted in transit · We never sell your data
-          </p>
-          <p className="mt-1">© {new Date().getFullYear()} ChaiForm</p>
-        </div>
-      </div>
+        <p className="auth-legal text-center text-xs text-muted-foreground">
+          © {new Date().getFullYear()} ChaiForm ·{" "}
+          <Link href="/terms" className="hover:text-foreground">
+            Terms
+          </Link>{" "}
+          ·{" "}
+          <Link href="/privacy" className="hover:text-foreground">
+            Privacy
+          </Link>
+        </p>
+      </main>
     </div>
   );
 }

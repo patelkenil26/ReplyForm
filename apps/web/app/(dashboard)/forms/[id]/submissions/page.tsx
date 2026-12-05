@@ -80,7 +80,7 @@ export default function SingleFormSubmissionsPage({ params }: { params: Promise<
   return (
     <div className="flex flex-col gap-5 sm:gap-6 p-3.5 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full animate-in fade-in duration-300">
       {/* 1. Header Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-6">
         <div className="flex items-center gap-3">
           <Button
             variant="ghost"
@@ -97,7 +97,7 @@ export default function SingleFormSubmissionsPage({ params }: { params: Promise<
 
           <div>
             <div className="flex items-center gap-2 mb-0.5">
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground truncate max-w-[280px] sm:max-w-md">
+              <h1 className="text-2xl sm:text-3xl font-semibold text-foreground truncate max-w-[280px] sm:max-w-md">
                 {form?.title || "Form"}
               </h1>
               {form?.isPublished ? (

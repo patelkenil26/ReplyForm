@@ -26,7 +26,7 @@ import { useUser } from "~/hooks/api/auth";
 import { getSafeErrorMessage } from "~/lib/error";
 import { toast } from "sonner";
 import { cn } from "~/lib/utils";
-import { CardSheet, Marker, PageHero } from "~/components/marketing/primitives";
+import { CONTAINER, Marker, PageHero } from "~/components/marketing/primitives";
 import { MarketingTemplateCard } from "~/components/marketing/template-card";
 import { CtaSection } from "~/components/landing/cta-section";
 import type { PublicTemplateItem } from "./template-card";
@@ -139,39 +139,38 @@ export function TemplatesView() {
         eyebrow="Templates"
         title={
           <>
-            Start from a <Marker>ready-made</Marker> form.
+            Don’t start <Marker>from blank.</Marker>
           </>
         }
-        lead="Test-drive any template live, or clone it to your workspace with one click."
+        lead="Preview any template, then copy it into your workspace and make it yours."
       >
-        {/* Search */}
-        <div className="relative mx-auto w-full max-w-md">
+        <div className="relative w-full md:w-80">
           <IconSearch className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <input
             type="text"
-            placeholder="Search templates by title or keyword"
+            placeholder="Search templates"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             aria-label="Search templates"
-            className="h-12 w-full rounded-full bg-white pl-11 pr-11 text-sm text-foreground shadow-sm outline-none ring-1 ring-black/5 placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-foreground"
+            className="h-12 w-full rounded-full border border-foreground/20 bg-white pl-11 pr-11 text-sm outline-none focus-visible:border-foreground focus-visible:ring-4 focus-visible:ring-brand/50"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
-              className="absolute right-3 top-1/2 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground"
-              title="Clear search"
+              aria-label="Clear search"
+              className="absolute right-3 top-1/2 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full hover:bg-secondary"
             >
               <IconX className="size-4" />
             </button>
           )}
         </div>
+      </PageHero>
 
-        {/* Categories */}
-        <div className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-2">
+      <section className={cn(CONTAINER, "py-12 md:py-16")}>
+        <div className="flex gap-2 overflow-x-auto pb-2">
           {TEMPLATE_CATEGORIES.map((cat) => {
             const selected = selectedCategory === cat.id;
-            const count = folderCounts[cat.id];
             return (
               <button
                 key={cat.id}
@@ -179,117 +178,81 @@ export function TemplatesView() {
                 onClick={() => setSelectedCategory(cat.id)}
                 aria-pressed={selected}
                 className={cn(
-                  "inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-colors",
+                  "inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
                   selected
-                    ? "bg-foreground text-background"
-                    : "bg-white/80 text-foreground hover:bg-white",
+                    ? "border-foreground bg-foreground text-background"
+                    : "border-border hover:border-foreground",
                 )}
               >
                 <cat.icon className="size-4" />
-                <span>{cat.label}</span>
-                {count !== undefined && (
-                  <span
-                    className={cn(
-                      "rounded-full px-1.5 text-xs tabular-nums",
-                      selected ? "bg-white/20 text-background" : "bg-secondary text-foreground/70",
-                    )}
-                  >
-                    {count}
-                  </span>
-                )}
+                {cat.label}
+                <span className="tabular-nums opacity-55">{folderCounts[cat.id] ?? 0}</span>
               </button>
             );
           })}
         </div>
-      </PageHero>
 
-      {/* Grid */}
-      <section className="mx-auto max-w-6xl px-4 pb-8 pt-12 sm:px-6 lg:px-8">
-        <div className="mb-5 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-          <p className="text-sm text-foreground/70">
-            {isLoading ? (
-              "Loading templates…"
-            ) : (
-              <>
-                Showing <strong className="text-foreground">{sortedTemplates.length}</strong> of{" "}
-                <strong className="text-foreground">{allForms.length}</strong> templates
-              </>
-            )}
+        <div className="my-8 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-foreground/65" aria-live="polite">
+            {isLoading ? "Loading templates…" : `${sortedTemplates.length} templates`}
           </p>
-
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-foreground/70">Sort by</span>
-            <Select
-              value={sortBy}
-              onValueChange={(val: "popular" | "questions" | "newest") => setSortBy(val)}
+          <Select
+            value={sortBy}
+            onValueChange={(val: "popular" | "questions" | "newest") => setSortBy(val)}
+          >
+            <SelectTrigger
+              aria-label="Sort templates"
+              className="h-10 w-[170px] rounded-full bg-white text-sm font-medium shadow-none"
             >
-              <SelectTrigger className="h-10 w-[160px] rounded-full border-0 bg-card text-sm font-medium shadow-none">
-                <SelectValue placeholder="Sort templates" />
-              </SelectTrigger>
-              <SelectContent align="end" data-palette="golden" className="rounded-2xl">
-                <SelectItem value="popular" className="cursor-pointer">
-                  Most popular
-                </SelectItem>
-                <SelectItem value="questions" className="cursor-pointer">
-                  Question count
-                </SelectItem>
-                <SelectItem value="newest" className="cursor-pointer">
-                  Newest first
-                </SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent align="end" data-palette="golden" className="rounded-2xl">
+              <SelectItem value="popular">Most popular</SelectItem>
+              <SelectItem value="questions">Question count</SelectItem>
+              <SelectItem value="newest">Newest first</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
 
-        <CardSheet>
-          {isLoading ? (
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="space-y-4 rounded-3xl bg-card p-3">
-                  <Skeleton className="aspect-[16/9] w-full rounded-2xl" />
-                  <Skeleton className="h-5 w-3/4" />
-                  <Skeleton className="h-10 w-full" />
-                  <div className="flex gap-2">
-                    <Skeleton className="h-10 flex-1 rounded-full" />
-                    <Skeleton className="h-10 flex-1 rounded-full" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : sortedTemplates.length > 0 ? (
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {sortedTemplates.map((tpl) => (
-                <MarketingTemplateCard
-                  key={tpl.id}
-                  template={tpl}
-                  onPreview={handleOpenPreview}
-                  onUseTemplate={handleUseTemplate}
-                  isCloning={cloningId === tpl.id}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="flex flex-col items-center rounded-3xl bg-card px-6 py-16 text-center">
-              <span className="flex size-12 items-center justify-center rounded-xl bg-foreground text-brand">
-                <IconCompass className="size-6" />
-              </span>
-              <h3 className="mt-4 text-lg font-semibold">No matching templates</h3>
-              <p className="mt-1 max-w-sm text-sm text-foreground/70">
-                Try resetting your search or selecting a different category.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedCategory("ALL");
-                  setSearchQuery("");
-                }}
-                className="mt-5 inline-flex h-10 cursor-pointer items-center rounded-full bg-foreground px-5 text-sm font-semibold text-background hover:opacity-90"
-              >
-                Reset filters
-              </button>
-            </div>
-          )}
-        </CardSheet>
+        {isLoading ? (
+          <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="space-y-4">
+                <Skeleton className="aspect-[4/3] w-full rounded-3xl" />
+                <Skeleton className="h-5 w-3/4" />
+                <Skeleton className="h-4 w-full" />
+              </div>
+            ))}
+          </div>
+        ) : sortedTemplates.length > 0 ? (
+          <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {sortedTemplates.map((tpl, i) => (
+              <MarketingTemplateCard
+                key={tpl.id}
+                index={i}
+                template={tpl}
+                onPreview={handleOpenPreview}
+                onUseTemplate={handleUseTemplate}
+                isCloning={cloningId === tpl.id}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="border-y border-border py-20 text-center">
+            <h2 className="text-2xl font-semibold">No matching templates</h2>
+            <p className="mt-2 text-foreground/65">Try another word or category.</p>
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedCategory("ALL");
+                setSearchQuery("");
+              }}
+              className="mt-6 h-11 cursor-pointer rounded-full bg-brand px-6 text-sm font-semibold"
+            >
+              Reset filters
+            </button>
+          </div>
+        )}
       </section>
 
       <CtaSection />
