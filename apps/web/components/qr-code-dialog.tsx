@@ -348,7 +348,7 @@ export function QrCodeDialog({
       >
         <div className="max-w-md mx-auto flex flex-col items-center">
           <Badge className="bg-black text-white mb-6 px-4 py-1.5 text-sm uppercase tracking-widest font-mono">
-            ChaiForm Event Desk
+            Replyform Event Desk
           </Badge>
           <h1 className="text-3xl font-extrabold tracking-tight mb-2 text-neutral-900">{title}</h1>
           <p className="text-base text-neutral-600 mb-8">
@@ -372,7 +372,7 @@ export function QrCodeDialog({
         </div>
 
         <div className="mt-8 pt-6 border-t border-neutral-200 w-full text-xs text-neutral-500 font-mono">
-          Powered by ChaiForm • Instant & Secure Forms
+          Powered by Replyform • Instant & Secure Forms
         </div>
       </div>
     </>

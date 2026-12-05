@@ -14,32 +14,32 @@ export function ComparisonSection() {
     {
       feature: "Completion UX",
       traditional: "20+ static inputs stacked vertically with high drop-off",
-      chaiform: "1-question-at-a-time fluid conversational flow",
+      replyform: "1-question-at-a-time fluid conversational flow",
     },
     {
       feature: "Keyboard & Speed",
       traditional: "Requires constant mouse clicking and manual tabbing",
-      chaiform: "Full keyboard speed (1-9 choices, Enter to continue)",
+      replyform: "Full keyboard speed (1-9 choices, Enter to continue)",
     },
     {
       feature: "Mobile Usability",
       traditional: "Clunky pinch-to-zoom on iOS/Android keyboards",
-      chaiform: "Auto-scrolling viewport with zero screen shifting",
+      replyform: "Auto-scrolling viewport with zero screen shifting",
     },
     {
       feature: "Distribution & QR",
       traditional: "Plain URLs only; third-party QR code tools needed",
-      chaiform: "Print-ready QR studio with branded color presets built-in",
+      replyform: "Print-ready QR studio with branded color presets built-in",
     },
     {
       feature: "Pricing Transparency",
       traditional: "Core features locked behind $29-$99+/mo per-seat walls",
-      chaiform: "Generous starter tier, transparent pricing, zero lock-in",
+      replyform: "Generous starter tier, transparent pricing, zero lock-in",
     },
     {
       feature: "Live Response Feed",
       traditional: "Manual spreadsheet refreshes or disconnected plugins",
-      chaiform: "Real-time responses with instant CSV and JSON export",
+      replyform: "Real-time responses with instant CSV and JSON export",
     },
   ];
 
@@ -56,8 +56,8 @@ export function ComparisonSection() {
             <span className="text-foreground">static web forms.</span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
-            Legacy forms create cognitive friction and respondent fatigue. ChaiForm turns forms into
-            effortless, high-converting conversations.
+            Legacy forms create cognitive friction and respondent fatigue. Replyform turns forms
+            into effortless, high-converting conversations.
           </p>
         </div>
 
@@ -119,7 +119,7 @@ export function ComparisonSection() {
             </div>
           </div>
 
-          {/* Card B: The ChaiForm Conversational Flow */}
+          {/* Card B: The Replyform Conversational Flow */}
           <div className="rounded-2xl border-2 border-lime-600/40 dark:border-brand/50 bg-gradient-to-b from-primary/[0.08] via-card to-card p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-2xl shadow-primary/10">
             {/* Top Chamfered Light Sheen */}
 
@@ -128,7 +128,7 @@ export function ComparisonSection() {
                 <div className="flex items-center gap-2">
                   <span className="size-2.5 rounded-full bg-lime-600 dark:bg-brand animate-pulse" />
                   <span className="font-mono text-xs font-bold text-lime-800 dark:text-brand uppercase tracking-wider">
-                    ChaiForm 2.0 Conversational Flow
+                    Replyform 2.0 Conversational Flow
                   </span>
                 </div>
                 <IconMoodSmile className="size-5 text-lime-700 dark:text-brand" />
@@ -193,7 +193,7 @@ export function ComparisonSection() {
             <div className="grid grid-cols-12 bg-muted/50 p-4 border-b border-border/60 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
               <div className="col-span-4">Capability</div>
               <div className="col-span-4 text-rose-500">Traditional Forms</div>
-              <div className="col-span-4 text-lime-800 dark:text-brand">ChaiForm 2.0</div>
+              <div className="col-span-4 text-lime-800 dark:text-brand">Replyform 2.0</div>
             </div>
 
             <div className="divide-y divide-border/60">
@@ -211,7 +211,7 @@ export function ComparisonSection() {
 
                   <div className="col-span-4 text-foreground font-semibold flex items-start gap-2">
                     <IconCheck className="size-4 text-emerald-500 shrink-0 mt-0.5 stroke-[3]" />
-                    <span>{row.chaiform}</span>
+                    <span>{row.replyform}</span>
                   </div>
                 </div>
               ))}

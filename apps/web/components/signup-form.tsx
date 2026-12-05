@@ -103,7 +103,7 @@ function SignupFormInner({ className, redirectUrl = "/dashboard", ...props }: Pr
           <span className="h-px flex-1 bg-border" />
         </div>
 
-        {/* Email + password: embedded ChaiAuth sign-up, themed with ChaiForm's colours */}
+        {/* Email + password: embedded ChaiAuth sign-up, themed with Replyform's colours */}
         <div className={CHAIAUTH_THEME_CLASS}>
           <ChaiAuthSignUpForm
             title={null}

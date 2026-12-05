@@ -48,7 +48,7 @@ const TEMPLATES: TemplateDefinition[] = [
         isRequired: true,
       },
       {
-        label: "Would you recommend ChaiForm to a colleague or friend?",
+        label: "Would you recommend Replyform to a colleague or friend?",
         type: "YES_NO",
         description: "Your honest recommendation means the world to us",
         isRequired: true,
@@ -214,7 +214,7 @@ const TEMPLATES: TemplateDefinition[] = [
         isRequired: true,
       },
       {
-        label: "Where did you first hear about ChaiForm?",
+        label: "Where did you first hear about Replyform?",
         type: "SELECT",
         options: [
           "Google Search",

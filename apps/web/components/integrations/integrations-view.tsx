@@ -34,7 +34,7 @@ const EMBEDS = [
     id: "popup",
     label: "Popup",
     text: "Any button of yours opens the form in a modal.",
-    code: `<button data-chaiform-popup="${FORM_URL}">
+    code: `<button data-replyform-popup="${FORM_URL}">
   Open form
 </button>
 <script src="${SCRIPT_URL}" async></script>`,
@@ -45,7 +45,7 @@ const EMBEDS = [
     text: "A button in the corner of every page that opens the form.",
     code: `<script
   src="${SCRIPT_URL}"
-  data-chaiform-float="${FORM_URL}"
+  data-replyform-float="${FORM_URL}"
   async
 ></script>`,
   },

@@ -52,21 +52,21 @@ export function EmbedCodeTab({ url, title }: EmbedCodeTabProps) {
   const SCRIPT_TAG = '<script src="https://chaiform.kenilpatel.in/embed.js" async></script>';
   const generatedCode =
     embedMode === "responsive"
-      ? `<!-- ChaiForm Embed (Fluid & Responsive with Auto-Resize) -->\n<iframe\n  src="${embedUrl}"\n  width="100%"\n  height="${height}"\n  style="border: none; width: 100%; min-height: 480px; overflow: hidden;"\n  allow="camera; microphone; clipboard-write"\n></iframe>\n<script src="https://chaiform.kenilpatel.in/embed.js" async></script>`
+      ? `<!-- Replyform Embed (Fluid & Responsive with Auto-Resize) -->\n<iframe\n  src="${embedUrl}"\n  width="100%"\n  height="${height}"\n  style="border: none; width: 100%; min-height: 480px; overflow: hidden;"\n  allow="camera; microphone; clipboard-write"\n></iframe>\n<script src="https://chaiform.kenilpatel.in/embed.js" async></script>`
       : embedMode === "popup"
-        ? `<!-- ChaiForm Popup: any button or link with this attribute opens the form -->
-<button data-chaiform-popup="${embedUrl}">Open form</button>
+        ? `<!-- Replyform Popup: any button or link with this attribute opens the form -->
+<button data-replyform-popup="${embedUrl}">Open form</button>
 ${SCRIPT_TAG}`
         : embedMode === "floating"
-          ? `<!-- ChaiForm Floating Button (bottom-right corner of every page) -->
+          ? `<!-- Replyform Floating Button (bottom-right corner of every page) -->
 <script
   src="https://chaiform.kenilpatel.in/embed.js"
-  data-chaiform-float="${embedUrl}"
+  data-replyform-float="${embedUrl}"
   data-text="Give feedback"
   data-position="right"
   async
 ></script>`
-          : `<!-- ChaiForm Standard Iframe -->\n<iframe\n  src="${embedUrl}"\n  width="100%"\n  height="${height}"\n  frameborder="0"\n  style="border: none; width: 100%; min-height: 500px;"\n  allow="camera; microphone; clipboard-write"\n></iframe>`;
+          : `<!-- Replyform Standard Iframe -->\n<iframe\n  src="${embedUrl}"\n  width="100%"\n  height="${height}"\n  frameborder="0"\n  style="border: none; width: 100%; min-height: 500px;"\n  allow="camera; microphone; clipboard-write"\n></iframe>`;
 
   const handleCopyCode = async () => {
     try {
@@ -91,7 +91,7 @@ ${SCRIPT_TAG}`
             Live Auto-Sync Enabled:{" "}
           </span>
           Paste this snippet once into your website. Whenever you edit questions or settings in
-          ChaiForm, your live website updates automatically without touching its code again!
+          Replyform, your live website updates automatically without touching its code again!
         </div>
       </div>
 

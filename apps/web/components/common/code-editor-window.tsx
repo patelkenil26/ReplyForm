@@ -150,7 +150,7 @@ export function CodeEditorWindow({
         </div>
 
         {/* Code Body with Line Numbers Gutter */}
-        <div className="py-4 font-mono text-xs leading-6 overflow-x-auto selection:bg-lime-500/30 selection:text-white">
+        <div className="py-4 font-mono text-xs leading-6 overflow-x-auto selection:bg-amber-400/30 selection:text-white">
           {lines.map((lineContent, index) => (
             <div
               key={index}

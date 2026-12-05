@@ -141,7 +141,7 @@ export function LiveDemoSection() {
                   <IconSparkles className="size-7" />
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
-                  Welcome to ChaiForm Demo
+                  Welcome to Replyform Demo
                 </h3>
                 <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                   Notice how respondent attention stays 100% focused on one question at a time.

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "ChaiForm • Simple Form Builder | by Kenil Patel";
+export const alt = "Replyform • Simple Form Builder | by Kenil Patel";
 export const size = {
   width: 1200,
   height: 630,
@@ -41,7 +41,7 @@ export default function OpenGraphImage() {
           color: "#fef08a",
         }}
       >
-        <span>ChaiForm • Forms people enjoy filling in</span>
+        <span>Replyform • Forms people enjoy filling in</span>
       </div>
 
       {/* Center Main Title & Hero Tagline */}

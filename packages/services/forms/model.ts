@@ -162,7 +162,7 @@ export const updateFormSettingsInput = z.object({
   hideBranding: z
     .boolean()
     .optional()
-    .describe("Hide the Powered by ChaiForm badge on the public form"),
+    .describe("Hide the Powered by Replyform badge on the public form"),
 
   // Visual Theme & Appearance
   themePreset: z.string().max(50).optional().describe("Visual theme preset ID"),

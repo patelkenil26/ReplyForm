@@ -281,7 +281,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-bold text-sm text-foreground truncate">
-                          {user?.fullName || "ChaiForm Creator"}
+                          {user?.fullName || "Replyform Creator"}
                         </span>
                         <Badge
                           variant="secondary"
@@ -292,7 +292,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                       </div>
 
                       <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-0.5">
-                        <span className="truncate">{user?.email || "creator@chaiform.com"}</span>
+                        <span className="truncate">{user?.email || "creator@example.com"}</span>
                         <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
                           <IconShieldCheck className="size-3 text-emerald-700 dark:text-emerald-400" />
                           <span>Verified</span>
@@ -456,7 +456,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                       <div>
                         <div className="flex items-center gap-1.5">
                           <span className="text-xs font-bold text-foreground block">
-                            ChaiForm Pro
+                            Replyform Pro
                           </span>
                           <span className="text-[9px] tabular-nums font-bold px-1.5 py-0.2 rounded bg-muted text-muted-foreground uppercase border border-border/60">
                             Coming Soon
@@ -513,7 +513,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                 <div>
                   <h3 className="text-sm font-bold text-foreground">Theme & Interface Display</h3>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    Select your preferred visual mode for the ChaiForm workspace.
+                    Select your preferred visual mode for the Replyform workspace.
                   </p>
                 </div>
 
@@ -685,7 +685,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
         {/* Modal Footer */}
         <div className="p-3 sm:px-6 sm:py-3 border-t border-border/50 bg-muted/20 flex items-center justify-between shrink-0 text-xs">
           <span className="text-[11px] text-muted-foreground hidden sm:inline">
-            ChaiForm Cloud • Community Free Workspace
+            Replyform Cloud • Community Free Workspace
           </span>
           <Button
             type="button"

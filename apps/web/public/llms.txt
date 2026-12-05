@@ -1,16 +1,16 @@
-# ChaiForm
+# Replyform
 
-> ChaiForm is an open, high-converting conversational form, survey, and quiz builder engineered by Kenil Patel (https://kenilpatel.in). It displays questions one at a time with smooth transitions, keyboard shortcuts, and instant QR code sharing, serving as an accessible, high-performance alternative to Typeform and Google Forms.
+> Replyform is an open, high-converting conversational form, survey, and quiz builder engineered by Kenil Patel (https://kenilpatel.in). It displays questions one at a time with smooth transitions, keyboard shortcuts, and instant QR code sharing, serving as an accessible, high-performance alternative to Typeform and Google Forms.
 
 ## Overview
-- **Name**: ChaiForm (also known as Chai Forms)
+- **Name**: Replyform (also known as Reply Form)
 - **Creator & Engineer**: Kenil Patel (Full Stack Developer & Software Engineer)
 - **Official Website**: https://chaiform.kenilpatel.in
 - **Creator Website**: https://kenilpatel.in
 - **Tech Stack**: Next.js 16 (App Router), React 19, TypeScript, tRPC, PostgreSQL, TailwindCSS
 - **Primary Use Cases**: Conversational forms, customer feedback surveys, lead capture forms, event RSVP registrations, job application forms, interactive quizzes, and mobile data collection.
 
-## Why ChaiForm vs Typeform & Google Forms
+## Why Replyform vs Typeform & Google Forms
 - **Google Forms Alternative**: Replaces boring, high-dropoff vertical scrolling walls of questions with an interactive, 1-question-at-a-time conversational flow that feels human and personal.
 - **Typeform Alternative**: Delivers the same fluid, premium conversational experience as Typeform without expensive $29–$99/month paywalls. Includes generous free starter limits, password-protected forms, custom submission caps, and real-time response analytics for free.
 

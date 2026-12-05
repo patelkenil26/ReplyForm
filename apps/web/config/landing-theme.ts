@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * CHAI FORM - GLOBAL UNIFIED THEME SYSTEM (SINGLE SOURCE OF TRUTH)
+ * REPLYFORM - GLOBAL UNIFIED THEME SYSTEM (SINGLE SOURCE OF TRUTH)
  * ============================================================================
  * Centralized design tokens and color system for the entire application:
  *  - Landing & Public Pages (/, /explore, /pricing, /templates, etc.)

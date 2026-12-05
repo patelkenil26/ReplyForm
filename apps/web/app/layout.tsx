@@ -22,7 +22,7 @@ export default function RootLayout({
         <link
           rel="search"
           type="application/opensearchdescription+xml"
-          title="ChaiForm"
+          title="Replyform"
           href="/opensearch.xml"
         />
         <link rel="author" href="https://kenilpatel.in" />

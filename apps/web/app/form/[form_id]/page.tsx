@@ -451,7 +451,7 @@ export default function PublicFormPage({
               target="_blank"
               className="font-medium underline-offset-2 hover:underline"
             >
-              ChaiForm
+              Replyform
             </Link>
             <span aria-hidden="true">&middot;</span>
             <button

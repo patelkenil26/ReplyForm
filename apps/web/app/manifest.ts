@@ -7,8 +7,8 @@ import { SITE_CONFIG } from "~/seo";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "https://chaiform.kenilpatel.in",
-    name: "ChaiForm • Conversational Form Builder",
-    short_name: "ChaiForm",
+    name: "Replyform • Conversational Form Builder",
+    short_name: "Replyform",
     description: SITE_CONFIG.description,
     start_url: "/",
     scope: "/",
@@ -21,19 +21,19 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["business", "productivity", "utilities"],
     icons: [
       {
-        src: "/logo/chaiform-icon-light-192.png",
+        src: "/logo/replyform-icon-light-192.png",
         sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/logo/chaiform-icon-light-512.png",
+        src: "/logo/replyform-icon-light-512.png",
         sizes: "512x512",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/logo/chaiform-app-icon-512.png",
+        src: "/logo/replyform-app-icon-512.png",
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",

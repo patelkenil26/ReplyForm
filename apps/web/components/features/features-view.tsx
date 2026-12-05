@@ -75,7 +75,7 @@ const CHAPTERS = [
         "Open with a title, a short note, the time it takes and your own button text.",
       ],
       ["Thank-you screen", "Write the closing message, add a button or redirect people onwards."],
-      ["Your branding", "Change the submit button text and hide the ChaiForm badge."],
+      ["Your branding", "Change the submit button text and hide the Replyform badge."],
     ],
   },
   {

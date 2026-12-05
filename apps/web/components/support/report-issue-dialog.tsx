@@ -37,7 +37,7 @@ const CATEGORIES: { value: Category; label: string; icon: typeof IconBug; hint: 
 const MAX_LENGTH = 2000;
 
 /**
- * Lets anyone send a message straight to the ChaiForm team. The message arrives in a private
+ * Lets anyone send a message straight to the Replyform team. The message arrives in a private
  * Discord channel together with the page they were on, so no screenshots or follow-up are needed.
  * Mount this once per page; open it with `openReportIssue()`.
  */
@@ -121,7 +121,7 @@ export function ReportIssueDialog() {
             <DialogHeader>
               <DialogTitle>Report an issue</DialogTitle>
               <DialogDescription>
-                Tell us what happened. Your message goes straight to the ChaiForm team.
+                Tell us what happened. Your message goes straight to the Replyform team.
               </DialogDescription>
             </DialogHeader>
 

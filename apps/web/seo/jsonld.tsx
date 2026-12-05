@@ -104,10 +104,10 @@ export function SoftwareAppJsonLd() {
     "@type": "WebApplication",
     name: SITE_CONFIG.name,
     alternateName: [
-      "Chai Forms",
-      "ChaiForm Builder",
-      "ChaiForm by Kenil Patel",
-      "Typeform Alternative ChaiForm",
+      "Reply Form",
+      "Replyform Builder",
+      "Replyform by Kenil Patel",
+      "Typeform Alternative Replyform",
     ],
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "Form & Survey Builder",
@@ -182,27 +182,27 @@ export function SoftwareAppJsonLd() {
 export function LandingFaqJsonLd() {
   const faqs = [
     {
-      q: "What is ChaiForm?",
-      a: "ChaiForm is a drag-and-drop form and survey builder created by Kenil Patel. You build a form, share it by link, QR code or embed, and review every response in one dashboard. It is a free-to-start alternative to Typeform and Google Forms.",
+      q: "What is Replyform?",
+      a: "Replyform is a drag-and-drop form and survey builder created by Kenil Patel. You build a form, share it by link, QR code or embed, and review every response in one dashboard. It is a free-to-start alternative to Typeform and Google Forms.",
     },
     {
-      q: "Who created ChaiForm?",
-      a: "ChaiForm was created and engineered by full-stack developer Kenil Patel (https://kenilpatel.in). It was built to solve the frustration of expensive form paywalls and clunky user interfaces by offering a modern, accessible conversational form experience.",
+      q: "Who created Replyform?",
+      a: "Replyform was created and engineered by full-stack developer Kenil Patel (https://kenilpatel.in). It was built to solve the frustration of expensive form paywalls and clunky user interfaces by offering a modern, accessible conversational form experience.",
     },
     {
-      q: "Is ChaiForm a free alternative to Typeform?",
-      a: "Yes. ChaiForm offers a 100% free Starter tier with unlimited forms, 14 field types, instant QR codes, and 250 monthly submissions with zero credit card required, making it an ideal modern alternative to Typeform's restrictive $29+/month paywalls and Google Forms' static design.",
+      q: "Is Replyform a free alternative to Typeform?",
+      a: "Yes. Replyform offers a 100% free Starter tier with unlimited forms, 14 field types, instant QR codes, and 250 monthly submissions with zero credit card required, making it an ideal modern alternative to Typeform's restrictive $29+/month paywalls and Google Forms' static design.",
     },
     {
-      q: "How does ChaiForm compare to Google Forms and Typeform?",
-      a: "Google Forms is functional but offers limited design control. Typeform has a polished experience but puts many features behind paid plans. ChaiForm focuses on a clean builder, custom themes, QR codes and simple response exports, and is free to start.",
+      q: "How does Replyform compare to Google Forms and Typeform?",
+      a: "Google Forms is functional but offers limited design control. Typeform has a polished experience but puts many features behind paid plans. Replyform focuses on a clean builder, custom themes, QR codes and simple response exports, and is free to start.",
     },
     {
       q: "Do respondents need to create an account or sign in?",
       a: "No! Anyone with your form link can view and submit responses instantly on mobile or desktop without any login, signup, or friction.",
     },
     {
-      q: "Can I embed ChaiForm on my own website or blog?",
+      q: "Can I embed Replyform on my own website or blog?",
       a: "Yes! Every form generates a 1-line responsive iframe snippet that works seamlessly across Webflow, WordPress, Framer, Next.js, Shopify, or plain HTML websites.",
     },
     {
@@ -243,7 +243,7 @@ export function WebSiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE_CONFIG.name,
-    alternateName: ["ChaiForm Builder", "ChaiForm Kenil Patel"],
+    alternateName: ["Replyform Builder", "Replyform Kenil Patel"],
     url: SITE_CONFIG.url,
   };
 
@@ -275,7 +275,7 @@ export function PricingProductJsonLd() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: "ChaiForm Form Builder",
+    name: "Replyform Form Builder",
     description:
       "Drag-and-drop form and survey builder with themes, QR codes and a response dashboard.",
     brand: {
@@ -322,7 +322,7 @@ export function TemplatesCollectionJsonLd() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "ChaiForm Form Templates",
+    name: "Replyform Form Templates",
     description:
       "Curated collection of form templates for customer feedback, event RSVPs, job applications, and quizzes.",
     url: `${SITE_CONFIG.url}/templates`,

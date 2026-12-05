@@ -159,7 +159,7 @@ export default function SettingsPage() {
       {/* Header */}
       <PageHeader
         title="Settings"
-        description="Manage your account, plan and how ChaiForm looks."
+        description="Manage your account, plan and how Replyform looks."
       />
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-[240px_1fr] items-start">
@@ -217,10 +217,10 @@ export default function SettingsPage() {
                   </Avatar>
                   <div className="min-w-0">
                     <p className="truncate text-base font-bold text-foreground">
-                      {user?.fullName || "ChaiForm Creator"}
+                      {user?.fullName || "Replyform Creator"}
                     </p>
                     <p className="truncate text-sm text-muted-foreground">
-                      {user?.email || "creator@chaiform.com"}
+                      {user?.email || "creator@example.com"}
                     </p>
                     <span className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
                       <IconShieldCheck className="size-3.5" />
@@ -309,7 +309,7 @@ export default function SettingsPage() {
                       <IconSparkles className="size-5" />
                     </div>
                     <div>
-                      <h2 className="text-base font-bold">ChaiForm Pro</h2>
+                      <h2 className="text-base font-bold">Replyform Pro</h2>
                       <p className="text-sm opacity-70">For creators with lots of responses</p>
                     </div>
                   </div>
@@ -322,7 +322,7 @@ export default function SettingsPage() {
                   {[
                     "5,000 responses every month (20x more)",
                     "Unlimited published forms",
-                    "Your own domain, no ChaiForm branding",
+                    "Your own domain, no Replyform branding",
                     "Instant webhooks and team members",
                   ].map((perk) => (
                     <li key={perk} className="flex items-start gap-2">
@@ -349,7 +349,7 @@ export default function SettingsPage() {
           {activeSection === "appearance" && (
             <SettingsCard
               title="Appearance"
-              description="Choose how ChaiForm looks on this device. It applies everywhere right away."
+              description="Choose how Replyform looks on this device. It applies everywhere right away."
             >
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3" role="radiogroup">
                 {themeOptions.map((opt) => {

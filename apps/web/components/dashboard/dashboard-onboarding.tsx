@@ -46,7 +46,7 @@ export function DashboardOnboarding({ onCreate }: DashboardOnboardingProps) {
             Create your first form in under a minute
           </h2>
           <p className="mt-1.5 text-sm text-brand-ink/70">
-            ChaiForm shows one question at a time, so people actually finish. Here is how it works.
+            Replyform shows one question at a time, so people actually finish. Here is how it works.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">

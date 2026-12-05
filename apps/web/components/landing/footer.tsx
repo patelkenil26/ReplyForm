@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChaiFormLogo } from "~/components/brand/chaiform-logo";
+import { ReplyformLogo } from "~/components/brand/replyform-logo";
 
 const COLUMNS = [
   {
@@ -40,8 +40,8 @@ export function LandingFooter() {
         <div className="grid grid-cols-2 gap-10 md:grid-cols-5">
           <div className="col-span-2">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <ChaiFormLogo size={32} />
-              <span className="text-lg font-semibold">ChaiForm</span>
+              <ReplyformLogo size={32} />
+              <span className="text-lg font-semibold">Replyform</span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
               Build a form, share it by link, QR code or embed, and read every response in one
@@ -81,7 +81,7 @@ export function LandingFooter() {
         </div>
 
         <div className="mt-16 flex flex-col justify-between gap-3 border-t border-white/12 py-6 text-xs text-white/50 sm:flex-row">
-          <p>© {new Date().getFullYear()} ChaiForm</p>
+          <p>© {new Date().getFullYear()} Replyform</p>
           <a href="mailto:support@chaiform.kenilpatel.in" className="hover:text-white">
             support@chaiform.kenilpatel.in
           </a>
@@ -91,7 +91,7 @@ export function LandingFooter() {
           aria-hidden
           className="-mb-[0.22em] select-none text-center text-[19vw] font-bold leading-none tracking-tighter text-gold-shade xl:text-[14rem]"
         >
-          ChaiForm
+          Replyform
         </p>
       </div>
     </footer>

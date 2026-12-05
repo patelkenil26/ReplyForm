@@ -1,4 +1,4 @@
-# ☕ ChaiForm
+# ☕ Replyform
 
 A Typeform-style form builder: create forms, share or embed them, collect responses and analyse them.
 Built as a type-safe Turborepo monorepo with Next.js, Express, tRPC, Drizzle and PostgreSQL.
@@ -48,7 +48,7 @@ Built as a type-safe Turborepo monorepo with Next.js, Express, tRPC, Drizzle and
 - Custom slugs (`/form/my-event`) and downloadable QR codes
 - Password protection, expiry date and response limit
 - Inline, auto-resize, popup and floating-button embeds
-- Toggle to hide the "Powered by ChaiForm" badge
+- Toggle to hide the "Powered by Replyform" badge
 
 **Responses and analytics**
 
@@ -155,7 +155,7 @@ Caddy (80/443, TLS)
 
 ```bash
 git clone https://github.com/patelkenil26/ChaiForm.git
-cd ChaiForm
+cd Replyform
 pnpm install
 ```
 
@@ -382,7 +382,7 @@ The share dialog in the app generates these snippets for you.
 **Popup**
 
 ```html
-<button data-chaiform-popup="https://chaiform.kenilpatel.in/form/YOUR_FORM">Open form</button>
+<button data-replyform-popup="https://chaiform.kenilpatel.in/form/YOUR_FORM">Open form</button>
 <script src="https://chaiform.kenilpatel.in/embed.js"></script>
 ```
 
@@ -391,11 +391,11 @@ The share dialog in the app generates these snippets for you.
 ```html
 <script
   src="https://chaiform.kenilpatel.in/embed.js"
-  data-chaiform-float="https://chaiform.kenilpatel.in/form/YOUR_FORM"
+  data-replyform-float="https://chaiform.kenilpatel.in/form/YOUR_FORM"
 ></script>
 ```
 
-**JavaScript API:** `ChaiForm.open(url)` and `ChaiForm.close()`.
+**JavaScript API:** `Replyform.open(url)` and `Replyform.close()`.
 
 ---
 

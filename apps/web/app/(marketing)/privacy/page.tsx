@@ -25,7 +25,7 @@ export default function PrivacyPage() {
             title: "Introduction",
             body: (
               <p>
-                At ChaiForm (&quot;we&quot;, &quot;our&quot;, &quot;us&quot;), we are committed to
+                At Replyform (&quot;we&quot;, &quot;our&quot;, &quot;us&quot;), we are committed to
                 respecting and protecting the privacy of both our account holders
                 (&quot;Creators&quot;) and the individuals responding to forms created using our
                 service (&quot;Respondents&quot;).
@@ -45,10 +45,11 @@ export default function PrivacyPage() {
                   archive.
                 </p>
                 <p>
-                  <strong>For Form Respondents:</strong> When you submit a form powered by ChaiForm,
-                  we collect only the answers you provide in the form fields, along with technical
-                  submission metadata (timestamp, completion time) necessary to ensure security and
-                  prevent spam. We do not sell your personal data or answers to third parties.
+                  <strong>For Form Respondents:</strong> When you submit a form powered by
+                  Replyform, we collect only the answers you provide in the form fields, along with
+                  technical submission metadata (timestamp, completion time) necessary to ensure
+                  security and prevent spam. We do not sell your personal data or answers to third
+                  parties.
                 </p>
               </>
             ),

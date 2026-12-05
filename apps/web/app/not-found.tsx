@@ -10,7 +10,7 @@ import {
   IconLayoutDashboard,
 } from "@tabler/icons-react";
 import { Button } from "~/components/ui/button";
-import { ChaiFormLogo } from "~/components/brand/chaiform-logo";
+import { ReplyformLogo } from "~/components/brand/replyform-logo";
 
 export default function NotFound() {
   const router = useRouter();
@@ -23,11 +23,11 @@ export default function NotFound() {
       <div className="flex max-w-md flex-col items-center gap-6">
         {/* App Logo */}
         <Link href="/" className="flex items-center gap-2 group">
-          <ChaiFormLogo
+          <ReplyformLogo
             size={36}
             className="transition-transform duration-200 group-hover:scale-105"
           />
-          <span className="text-lg font-bold tracking-tight text-foreground">ChaiForm</span>
+          <span className="text-lg font-bold tracking-tight text-foreground">Replyform</span>
         </Link>
 
         {/* 404 */}
@@ -86,7 +86,7 @@ export default function NotFound() {
             className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
           >
             <IconHome className="size-3.5" />
-            <span>ChaiForm Home</span>
+            <span>Replyform Home</span>
           </Link>
         </div>
       </div>

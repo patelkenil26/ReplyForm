@@ -1,13 +1,13 @@
 /**
- * ChaiForm Embed SDK
+ * Replyform Embed SDK
  * https://chaiform.kenilpatel.in
  *
- * 1. Inline embeds   : keeps a ChaiForm <iframe> exactly as tall as its content (no scrollbars).
- * 2. Popup           : any element with  data-chaiform-popup="<form url>"  opens the form in a modal.
- * 3. Floating button : <script src=".../embed.js" data-chaiform-float="<form url>"> adds a
+ * 1. Inline embeds   : keeps a Replyform <iframe> exactly as tall as its content (no scrollbars).
+ * 2. Popup           : any element with  data-replyform-popup="<form url>"  opens the form in a modal.
+ * 3. Floating button : <script src=".../embed.js" data-replyform-float="<form url>"> adds a
  *                      button in the corner of the page that opens the form in a modal.
  *
- * JavaScript API:  ChaiForm.open(formUrl)  /  ChaiForm.close()
+ * JavaScript API:  Replyform.open(formUrl)  /  Replyform.close()
  */
 (function () {
   if (typeof window === "undefined") return;
@@ -17,7 +17,7 @@
   var ownScript = document.currentScript;
 
   /* ---------- 1. Auto-resize inline iframes ---------- */
-  function handleChaiFormMessage(event) {
+  function handleResizeMessage(event) {
     if (!event || !event.data || event.data.type !== "chaiform:resize") return;
 
     var newHeight = event.data.height;
@@ -27,7 +27,7 @@
     for (var i = 0; i < iframes.length; i++) {
       var iframe = iframes[i];
       // The popup has a fixed size and scrolls on its own.
-      if (iframe.hasAttribute("data-chaiform-popup-frame")) continue;
+      if (iframe.hasAttribute("data-replyform-popup-frame")) continue;
       try {
         if (iframe.contentWindow === event.source) {
           iframe.style.height = newHeight + 8 + "px";
@@ -38,18 +38,18 @@
       }
     }
   }
-  window.addEventListener("message", handleChaiFormMessage, false);
+  window.addEventListener("message", handleResizeMessage, false);
 
   /* ---------- Shared styles ---------- */
   var styleEl = document.createElement("style");
   styleEl.textContent =
-    ".chaiform-overlay{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55);}" +
-    ".chaiform-overlay.chaiform-open{display:flex;}" +
-    ".chaiform-modal{position:relative;width:100%;max-width:640px;height:min(760px,92vh);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.35);}" +
-    ".chaiform-modal iframe{width:100%;height:100%;border:0;display:block;}" +
-    ".chaiform-close{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:20px;line-height:34px;text-align:center;cursor:pointer;}" +
-    ".chaiform-float{position:fixed;bottom:20px;z-index:2147482000;border:0;border-radius:999px;padding:12px 20px;font:600 14px/1 system-ui,-apple-system,Segoe UI,sans-serif;background:#111;color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);}" +
-    ".chaiform-float.chaiform-right{right:20px;}.chaiform-float.chaiform-left{left:20px;}";
+    ".replyform-overlay{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55);}" +
+    ".replyform-overlay.replyform-open{display:flex;}" +
+    ".replyform-modal{position:relative;width:100%;max-width:640px;height:min(760px,92vh);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.35);}" +
+    ".replyform-modal iframe{width:100%;height:100%;border:0;display:block;}" +
+    ".replyform-close{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:20px;line-height:34px;text-align:center;cursor:pointer;}" +
+    ".replyform-float{position:fixed;bottom:20px;z-index:2147482000;border:0;border-radius:999px;padding:12px 20px;font:600 14px/1 system-ui,-apple-system,Segoe UI,sans-serif;background:#111;color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);}" +
+    ".replyform-float.replyform-right{right:20px;}.replyform-float.replyform-left{left:20px;}";
   document.head.appendChild(styleEl);
 
   /* ---------- 2. Popup ---------- */
@@ -59,23 +59,23 @@
   function ensureOverlay() {
     if (overlay) return;
     overlay = document.createElement("div");
-    overlay.className = "chaiform-overlay";
+    overlay.className = "replyform-overlay";
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
 
     var modal = document.createElement("div");
-    modal.className = "chaiform-modal";
+    modal.className = "replyform-modal";
 
     var closeBtn = document.createElement("button");
     closeBtn.type = "button";
-    closeBtn.className = "chaiform-close";
+    closeBtn.className = "replyform-close";
     closeBtn.setAttribute("aria-label", "Close form");
     closeBtn.innerHTML = "&times;";
     closeBtn.addEventListener("click", closePopup);
 
     frame = document.createElement("iframe");
-    frame.setAttribute("data-chaiform-popup-frame", "true");
-    frame.setAttribute("title", "ChaiForm");
+    frame.setAttribute("data-replyform-popup-frame", "true");
+    frame.setAttribute("title", "Replyform");
     frame.setAttribute("allow", "clipboard-write");
 
     modal.appendChild(closeBtn);
@@ -101,13 +101,13 @@
     if (!url) return;
     ensureOverlay();
     frame.src = withEmbedParam(url);
-    overlay.classList.add("chaiform-open");
+    overlay.classList.add("replyform-open");
     document.documentElement.style.overflow = "hidden";
   }
 
   function closePopup() {
     if (!overlay) return;
-    overlay.classList.remove("chaiform-open");
+    overlay.classList.remove("replyform-open");
     document.documentElement.style.overflow = "";
     if (frame) frame.src = "about:blank";
   }
@@ -120,9 +120,12 @@
   document.addEventListener("click", function (e) {
     var el = e.target;
     while (el && el !== document) {
-      if (el.getAttribute && el.getAttribute("data-chaiform-popup")) {
+      var url =
+        el.getAttribute &&
+        (el.getAttribute("data-replyform-popup") || el.getAttribute("data-chaiform-popup"));
+      if (url) {
         e.preventDefault();
-        openPopup(el.getAttribute("data-chaiform-popup"));
+        openPopup(url);
         return;
       }
       el = el.parentNode;
@@ -133,7 +136,8 @@
   function addFloatingButton(url, text, position, color, textColor) {
     var btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "chaiform-float " + (position === "left" ? "chaiform-left" : "chaiform-right");
+    btn.className =
+      "replyform-float " + (position === "left" ? "replyform-left" : "replyform-right");
     btn.textContent = text || "Feedback";
     if (color) btn.style.background = color;
     if (textColor) btn.style.color = textColor;
@@ -145,7 +149,9 @@
 
   function initFloating() {
     if (!ownScript) return;
-    var url = ownScript.getAttribute("data-chaiform-float");
+    var url =
+      ownScript.getAttribute("data-replyform-float") ||
+      ownScript.getAttribute("data-chaiform-float");
     if (!url) return;
     addFloatingButton(
       url,
@@ -162,5 +168,7 @@
     initFloating();
   }
 
-  window.ChaiForm = { open: openPopup, close: closePopup };
+  window.Replyform = { open: openPopup, close: closePopup };
+  // Old names stay working for sites that embedded forms before the rename.
+  window.ChaiForm = window.Replyform;
 })();

@@ -1,11 +1,11 @@
 /**
- * Centralized SEO & Brand Configuration for ChaiForm
+ * Centralized SEO & Brand Configuration for Replyform
  * Designed & Engineered by Kenil Patel (https://kenilpatel.in)
  */
 
 export const SITE_CONFIG = {
-  name: "ChaiForm",
-  legalName: "ChaiForm • by Kenil Patel",
+  name: "Replyform",
+  legalName: "Replyform • by Kenil Patel",
   domain: "chaiform.kenilpatel.in",
   url: "https://chaiform.kenilpatel.in",
   tagline: "Forms that feel like conversations, not interrogations",
@@ -25,7 +25,7 @@ export const SITE_CONFIG = {
 
   // Brand Imagery & Assets
   images: {
-    logo: "https://chaiform.kenilpatel.in/logo/chaiform-icon-light-512.png",
+    logo: "https://chaiform.kenilpatel.in/logo/replyform-icon-light-512.png",
     ogDefault: "https://chaiform.kenilpatel.in/opengraph-image",
     ogWidth: 1200,
     ogHeight: 630,
@@ -34,19 +34,19 @@ export const SITE_CONFIG = {
   // Comprehensive Search Ranking Keywords
   keywords: [
     // Primary Brand Keywords
-    "ChaiForm",
-    "chaiform",
-    "chai form",
+    "Replyform",
+    "replyform",
+    "reply form",
     "chaiform.kenilpatel.in",
-    "ChaiForm v2.0",
-    "ChaiForm builder",
+    "Replyform v2.0",
+    "Replyform builder",
 
     // Creator & Portfolio Association Keywords (for ranking on Kenil Patel queries)
     "Kenil Patel",
     "kenil patel",
     "kenilpatel",
     "kenilpatel.in",
-    "Kenil Patel ChaiForm",
+    "Kenil Patel Replyform",
     "Kenil Patel projects",
     "Kenil Patel full stack engineer",
     "Kenil Patel developer",
@@ -71,12 +71,12 @@ export const SITE_CONFIG = {
     "interactive quiz maker",
 
     // Generative Engine & AI Mode Query Intents
-    "what is chaiform",
-    "who created chaiform",
-    "chaiform vs typeform",
-    "chaiform vs google forms",
+    "what is replyform",
+    "who created replyform",
+    "replyform vs typeform",
+    "replyform vs google forms",
     "forms by kenil patel",
-    "chaiform free tier",
+    "replyform free tier",
     "best typeform alternative 2026",
 
     // Feature-Specific Keywords

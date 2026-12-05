@@ -5,7 +5,7 @@ import { useRouter, usePathname } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { useUser } from "~/hooks/api/auth";
 import { landingTheme } from "~/config/landing-theme";
-import { ChaiFormLogo } from "~/components/brand/chaiform-logo";
+import { ReplyformLogo } from "~/components/brand/replyform-logo";
 
 export function DashboardAuthGuard({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -23,7 +23,7 @@ export function DashboardAuthGuard({ children }: { children: React.ReactNode }) 
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-3">
         <div className="animate-pulse">
-          <ChaiFormLogo size={40} priority />
+          <ReplyformLogo size={40} priority />
         </div>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <Loader2 className={`size-3.5 animate-spin ${landingTheme.iconColor}`} />
@@ -37,7 +37,7 @@ export function DashboardAuthGuard({ children }: { children: React.ReactNode }) 
     // Show smooth loading state while the router completes redirection to /login
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-3">
-        <ChaiFormLogo size={40} priority />
+        <ReplyformLogo size={40} priority />
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <Loader2 className={`size-3.5 animate-spin ${landingTheme.iconColor}`} />
           <span>Redirecting to sign in...</span>

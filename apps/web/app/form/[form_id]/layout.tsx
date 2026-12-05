@@ -9,7 +9,7 @@ export async function generateMetadata({
   const { form_id } = await params;
   return getPublicFormMetadata(
     "Interactive Form",
-    "Complete this conversational form on ChaiForm. Fluid 1-question-at-a-time experience.",
+    "Complete this conversational form on Replyform. Fluid 1-question-at-a-time experience.",
     form_id,
   );
 }

@@ -12,6 +12,6 @@ To everyone building open, accessible web tools and conversational experiences.
 /* SITE */
 Standards: HTML5, CSS3, ESNext, TypeScript, Schema.org, Next.js 16 App Router
 Architecture: Full Stack Monorepo, React 19, tRPC, PostgreSQL, TailwindCSS
-Software: ChaiForm (https://chaiform.kenilpatel.in)
+Software: Replyform (https://chaiform.kenilpatel.in)
 Language: English
 Doctype: HTML5

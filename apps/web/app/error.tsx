@@ -103,7 +103,7 @@ export default function GlobalError({
             className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
           >
             <IconHome className="size-3.5" />
-            <span>Return to ChaiForm Home</span>
+            <span>Return to Replyform Home</span>
           </Link>
         </div>
       </div>

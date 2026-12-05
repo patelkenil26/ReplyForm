@@ -90,7 +90,7 @@ export async function sendDiscordAlert(alert: DiscordAlert): Promise<void> {
 
     const level = alert.level ?? "info";
     const body = {
-      username: "ChaiForm Alerts",
+      username: "Replyform Alerts",
       allowed_mentions: { parse: [] as string[] },
       embeds: [
         {
@@ -105,7 +105,7 @@ export async function sendDiscordAlert(alert: DiscordAlert): Promise<void> {
               value: clean(f.value, 1000),
               inline: f.inline ?? false,
             })),
-          footer: { text: `ChaiForm - ${process.env.NODE_ENV ?? "development"}` },
+          footer: { text: `Replyform - ${process.env.NODE_ENV ?? "development"}` },
           timestamp: new Date().toISOString(),
         },
       ],

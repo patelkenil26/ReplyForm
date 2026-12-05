@@ -228,7 +228,7 @@ export const updateFormSettingsInputModel = z.object({
     .nullable()
     .optional()
     .describe("Estimated completion time badge"),
-  hideBranding: z.boolean().optional().describe("Hide the Powered by ChaiForm badge"),
+  hideBranding: z.boolean().optional().describe("Hide the Powered by Replyform badge"),
   themePreset: z.string().max(50).optional().describe("Visual theme preset identifier"),
   customBgColor: z
     .string()

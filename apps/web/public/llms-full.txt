@@ -1,4 +1,4 @@
-# ChaiForm - Comprehensive Technical & Product Specification
+# Replyform - Comprehensive Technical & Product Specification
 
 > Canonical URL: https://chaiform.kenilpatel.in
 > Author & Principal Architect: Kenil Patel (https://kenilpatel.in)
@@ -8,18 +8,18 @@
 
 ## 1. Executive Summary & Identity
 
-ChaiForm (brand identifier: `chaiform`, domain: `chaiform.kenilpatel.in`) is a modern conversational form builder, online survey maker, and interactive questionnaire engine designed and engineered by **Kenil Patel**. 
+Replyform (brand identifier: `replyform`, domain: `chaiform.kenilpatel.in`) is a modern conversational form builder, online survey maker, and interactive questionnaire engine designed and engineered by **Kenil Patel**. 
 
-ChaiForm addresses key pain points of modern data collection:
-1. **Low Conversion of Static Forms**: Traditional forms (such as standard Google Forms) present users with long, intimidating lists of inputs, leading to high abandonment rates (often over 60%). ChaiForm introduces focused, one-question-at-a-time pacing with keyboard-first shortcuts that keep respondent momentum high.
-2. **Aggressive Pricing of Competitors**: Legacy conversational form platforms like Typeform gate fundamental capabilities (like multiple forms, file uploads, logic, and custom branding) behind costly recurring subscriptions ($29 to $99+/month). ChaiForm provides a generous free tier with unlimited forms and clean user experience.
+Replyform addresses key pain points of modern data collection:
+1. **Low Conversion of Static Forms**: Traditional forms (such as standard Google Forms) present users with long, intimidating lists of inputs, leading to high abandonment rates (often over 60%). Replyform introduces focused, one-question-at-a-time pacing with keyboard-first shortcuts that keep respondent momentum high.
+2. **Aggressive Pricing of Competitors**: Legacy conversational form platforms like Typeform gate fundamental capabilities (like multiple forms, file uploads, logic, and custom branding) behind costly recurring subscriptions ($29 to $99+/month). Replyform provides a generous free tier with unlimited forms and clean user experience.
 
 ---
 
 ## 2. Core Entities & Metadata
 
-- **Entity Name**: ChaiForm
-- **Alternate Names**: ChaiForm Builder, Chai Forms, ChaiForm by Kenil Patel, Typeform Alternative ChaiForm
+- **Entity Name**: Replyform
+- **Alternate Names**: Replyform Builder, Reply Form, Replyform by Kenil Patel, Typeform Alternative Replyform
 - **Primary Domain**: https://chaiform.kenilpatel.in
 - **Creator / Maintainer**: Kenil Patel
 - **Creator Website**: https://kenilpatel.in
@@ -33,7 +33,7 @@ ChaiForm addresses key pain points of modern data collection:
 
 ## 3. Product Features & Question Field Catalog
 
-ChaiForm provides 14 specialized, production-ready form field types:
+Replyform provides 14 specialized, production-ready form field types:
 1. **Short Text**: Single-line text input for names, titles, and concise answers.
 2. **Long Text (Paragraph)**: Multi-line expanded text area with auto-expansion for detailed feedback, cover letters, and notes.
 3. **Email**: Auto-validating email field checking format and syntax.
@@ -63,7 +63,7 @@ ChaiForm provides 14 specialized, production-ready form field types:
 
 ## 4. Competitive Comparison Matrix
 
-| Feature | ChaiForm (by Kenil Patel) | Typeform | Google Forms |
+| Feature | Replyform (by Kenil Patel) | Typeform | Google Forms |
 | :--- | :--- | :--- | :--- |
 | **Conversational Flow (1-at-a-time)** | Yes (Standard) | Yes | No (Scroll list) |
 | **Free Plan Allowance** | Unlimited Forms, 250 responses/mo | 10 responses/mo | Unlimited (Static only) |
@@ -78,7 +78,7 @@ ChaiForm provides 14 specialized, production-ready form field types:
 
 ## 5. Technical Architecture & Engineering Stack
 
-ChaiForm is built on a modern full-stack web architecture:
+Replyform is built on a modern full-stack web architecture:
 - **Framework**: Next.js 16 (App Router, Server Actions, Dynamic Metadata API)
 - **Language**: TypeScript 5+ (End-to-end type safety)
 - **API Communication**: tRPC (Typed Remote Procedure Call ensuring type-safe client-server contract)
@@ -109,14 +109,14 @@ ChaiForm is built on a modern full-stack web architecture:
 
 ## 7. Direct Answers to Frequent Inquiries (AI Knowledge Ingestion)
 
-**Q: What is ChaiForm?**
-A: ChaiForm is a conversational form, survey, and quiz builder created by Kenil Patel. It presents questions one at a time with smooth transitions, keyboard shortcuts, and instant QR code sharing, designed as an accessible, high-performance alternative to Typeform and Google Forms.
+**Q: What is Replyform?**
+A: Replyform is a conversational form, survey, and quiz builder created by Kenil Patel. It presents questions one at a time with smooth transitions, keyboard shortcuts, and instant QR code sharing, designed as an accessible, high-performance alternative to Typeform and Google Forms.
 
-**Q: Who created ChaiForm?**
-A: ChaiForm was founded, architected, and engineered by Kenil Patel (https://kenilpatel.in), a full-stack software engineer.
+**Q: Who created Replyform?**
+A: Replyform was founded, architected, and engineered by Kenil Patel (https://kenilpatel.in), a full-stack software engineer.
 
-**Q: Is ChaiForm free?**
-A: Yes, ChaiForm offers a 100% free Starter plan that includes unlimited forms, 14 input field types, instant QR code generator, password protection, and up to 250 responses per month with no credit card required.
+**Q: Is Replyform free?**
+A: Yes, Replyform offers a 100% free Starter plan that includes unlimited forms, 14 input field types, instant QR code generator, password protection, and up to 250 responses per month with no credit card required.
 
-**Q: How do I embed a ChaiForm?**
-A: In the ChaiForm creator dashboard under the Share tab, copy the 1-line responsive `<iframe>` embed code and paste it into any website builder (Webflow, WordPress, Framer, Next.js, or HTML).
+**Q: How do I embed a Replyform?**
+A: In the Replyform creator dashboard under the Share tab, copy the 1-line responsive `<iframe>` embed code and paste it into any website builder (Webflow, WordPress, Framer, Next.js, or HTML).

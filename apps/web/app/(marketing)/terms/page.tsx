@@ -25,7 +25,7 @@ export default function TermsPage() {
             title: "Acceptance of Terms",
             body: (
               <p>
-                By accessing or using ChaiForm (&quot;the Service&quot;), you agree to be bound by
+                By accessing or using Replyform (&quot;the Service&quot;), you agree to be bound by
                 these Terms of Service. If you do not agree to these terms, you may not access or
                 use the Service.
               </p>
@@ -47,7 +47,7 @@ export default function TermsPage() {
             title: "Acceptable Use Policy",
             body: (
               <p>
-                You agree not to use ChaiForm to collect sensitive personal information without
+                You agree not to use Replyform to collect sensitive personal information without
                 authorization, engage in phishing or deceptive practices, distribute malware, or
                 violate any applicable local or international laws. We reserve the right to suspend
                 or terminate accounts that violate this policy.
@@ -59,7 +59,7 @@ export default function TermsPage() {
             title: "Free & Paid Subscriptions",
             body: (
               <p>
-                ChaiForm offers both a free tier and paid tiers. Free accounts are subject to
+                Replyform offers both a free tier and paid tiers. Free accounts are subject to
                 monthly response and active form limits as displayed on our Pricing page. Paid plans
                 are billed according to your selected billing interval (monthly or annual). You may
                 cancel your subscription at any time.
@@ -72,7 +72,7 @@ export default function TermsPage() {
             body: (
               <p>
                 The Service is provided on an &quot;AS IS&quot; and &quot;AS AVAILABLE&quot; basis.
-                ChaiForm makes no warranties that the service will meet your specific requirements
+                Replyform makes no warranties that the service will meet your specific requirements
                 or be uninterrupted, secure, or error-free.
               </p>
             ),

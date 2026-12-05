@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ChaiFormLogo } from "~/components/brand/chaiform-logo";
+import { ReplyformLogo } from "~/components/brand/replyform-logo";
 import {
   IconDashboard,
   IconSettings,
@@ -96,9 +96,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   }}
                   className="flex items-center gap-2.5"
                 >
-                  <ChaiFormLogo size={28} />
+                  <ReplyformLogo size={28} />
                   <div className="flex flex-col gap-0.5 leading-none">
-                    <span className="text-base font-semibold tracking-tight">ChaiForm</span>
+                    <span className="text-base font-semibold tracking-tight">Replyform</span>
                     <span className="text-xs text-muted-foreground">Studio</span>
                   </div>
                 </Link>

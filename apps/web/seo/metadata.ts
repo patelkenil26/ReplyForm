@@ -51,7 +51,7 @@ export function createSeoMetadata({
           url: image,
           width: SITE_CONFIG.images.ogWidth,
           height: SITE_CONFIG.images.ogHeight,
-          alt: `${title} - ChaiForm by Kenil Patel`,
+          alt: `${title} - Replyform by Kenil Patel`,
         },
       ],
     },
@@ -101,8 +101,8 @@ export function createSeoMetadata({
 export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: "Form Builder | ChaiForm by Kenil Patel",
-    template: "%s | ChaiForm",
+    default: "Form Builder | Replyform by Kenil Patel",
+    template: "%s | Replyform",
   },
   description: SITE_CONFIG.description,
   keywords: [...SITE_CONFIG.keywords],
@@ -124,12 +124,12 @@ export const rootMetadata: Metadata = {
 
 /** Homepage (Landing Page) Metadata */
 export const homeMetadata: Metadata = createSeoMetadata({
-  title: "Form Builder | ChaiForm by Kenil Patel",
+  title: "Form Builder | Replyform by Kenil Patel",
   description:
     "Build forms, surveys and quizzes with drag and drop. 14 input field types, instant QR codes, and live analytics. Try free.",
   path: "",
   keywords: [
-    "chaiform kenil patel",
+    "replyform kenil patel",
     "form builder free",
     "typeform alternative open source",
     "google forms alternative modern",
@@ -138,7 +138,7 @@ export const homeMetadata: Metadata = createSeoMetadata({
 
 /** Templates Gallery Page Metadata */
 export const templatesMetadata: Metadata = createSeoMetadata({
-  title: "Free Form & Survey Templates | ChaiForm",
+  title: "Free Form & Survey Templates | Replyform",
   description:
     "Free form templates for customer feedback, event RSVPs, job applications, and quizzes. Preview and clone to your account in 1 click.",
   path: "/templates",
@@ -153,12 +153,12 @@ export const templatesMetadata: Metadata = createSeoMetadata({
 
 /** Pricing Page Metadata */
 export const pricingMetadata: Metadata = createSeoMetadata({
-  title: "ChaiForm Pricing: Free Starter & Pro Plans | ChaiForm",
+  title: "Replyform Pricing: Free Starter & Pro Plans | Replyform",
   description:
     "Transparent pricing for creators, marketers, and fast-growing teams. Start free with 250 responses, or unlock unlimited forms and 10,000 responses with Pro.",
   path: "/pricing",
   keywords: [
-    "chaiform pricing",
+    "replyform pricing",
     "typeform alternative cheap",
     "free form builder",
     "pro form builder plan",
@@ -167,9 +167,9 @@ export const pricingMetadata: Metadata = createSeoMetadata({
 
 /** Features Page Metadata */
 export const featuresMetadata: Metadata = createSeoMetadata({
-  title: "ChaiForm Features: 14 Input Types, QR Studio & Logic | ChaiForm",
+  title: "Replyform Features: 14 Input Types, QR Studio & Logic | Replyform",
   description:
-    "Explore the complete ChaiForm feature suite: 14 field types, keyboard-first navigation, print-ready QR codes, and password gating.",
+    "Explore the complete Replyform feature suite: 14 field types, keyboard-first navigation, print-ready QR codes, and password gating.",
   path: "/features",
   keywords: [
     "conversational form features",
@@ -181,7 +181,7 @@ export const featuresMetadata: Metadata = createSeoMetadata({
 
 /** Integrations Page Metadata */
 export const integrationsMetadata: Metadata = createSeoMetadata({
-  title: "ChaiForm Integrations: Next.js, Webflow & Real-Time Webhooks | ChaiForm",
+  title: "Replyform Integrations: Next.js, Webflow & Real-Time Webhooks | Replyform",
   description:
     "Embed conversational forms anywhere with 1-line snippets for Next.js, React, Webflow, and HTML. Real-time webhooks and instant Google Sheets export.",
   path: "/integrations",
@@ -195,33 +195,33 @@ export const integrationsMetadata: Metadata = createSeoMetadata({
 
 /** Sign In Page Metadata (NoIndex to avoid duplicate query noise) */
 export const loginMetadata: Metadata = createSeoMetadata({
-  title: "Sign In | ChaiForm",
+  title: "Sign In | Replyform",
   description:
-    "Sign in to your ChaiForm account to create, publish, and manage conversational forms.",
+    "Sign in to your Replyform account to create, publish, and manage conversational forms.",
   path: "/login",
   noIndex: true,
 });
 
 /** Sign Up Page Metadata */
 export const signupMetadata: Metadata = createSeoMetadata({
-  title: "Sign Up Free: Build Conversational Forms | ChaiForm",
+  title: "Sign Up Free: Build Conversational Forms | Replyform",
   description:
-    "Create your free ChaiForm account in minutes. Build forms with no credit card required.",
+    "Create your free Replyform account in minutes. Build forms with no credit card required.",
   path: "/signup",
 });
 
 /** Terms of Service Page Metadata */
 export const termsMetadata: Metadata = createSeoMetadata({
-  title: "Terms of Service | ChaiForm",
-  description: "Read the Terms of Service governing your use of ChaiForm's form builder.",
+  title: "Terms of Service | Replyform",
+  description: "Read the Terms of Service governing your use of Replyform's form builder.",
   path: "/terms",
 });
 
 /** Privacy Policy Page Metadata */
 export const privacyMetadata: Metadata = createSeoMetadata({
-  title: "Privacy Policy | ChaiForm",
+  title: "Privacy Policy | Replyform",
   description:
-    "Read ChaiForm's Privacy Policy regarding data protection, response storage, and privacy rights.",
+    "Read Replyform's Privacy Policy regarding data protection, response storage, and privacy rights.",
   path: "/privacy",
 });
 
@@ -231,10 +231,10 @@ export function getPublicFormMetadata(
   formDescription?: string | null,
   slugOrId?: string,
 ): Metadata {
-  const displayTitle = formTitle ? `${formTitle} • ChaiForm` : "Online Form • ChaiForm";
+  const displayTitle = formTitle ? `${formTitle} • Replyform` : "Online Form • Replyform";
   const displayDesc =
     formDescription ||
-    "Complete this conversational form on ChaiForm. Quick, responsive, and mobile-friendly.";
+    "Complete this conversational form on Replyform. Quick, responsive, and mobile-friendly.";
   const path = slugOrId ? `/form/${slugOrId}` : "";
 
   return createSeoMetadata({

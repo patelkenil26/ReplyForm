@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { cn } from "~/lib/utils";
 
-export interface ChaiFormLogoProps {
+export interface ReplyformLogoProps {
   /**
    * Width & height in pixels (defaults to 36px)
    */
@@ -19,13 +19,13 @@ export interface ChaiFormLogoProps {
 }
 
 /**
- * Universal ChaiForm Brand Logo Component
+ * Universal Replyform Brand Logo Component
  * Automatically serves:
- *   - Dark mode logo (`/logo/chaiform-icon-dark.svg`) when html.dark is active
- *   - Light mode logo (`/logo/chaiform-icon-light.svg`) when light mode is active
+ *   - Dark mode logo (`/logo/replyform-icon-dark.svg`) when html.dark is active
+ *   - Light mode logo (`/logo/replyform-icon-light.svg`) when light mode is active
  * Without layout shift or hydration mismatch.
  */
-export function ChaiFormLogo({ size = 36, className, priority = false }: ChaiFormLogoProps) {
+export function ReplyformLogo({ size = 36, className, priority = false }: ReplyformLogoProps) {
   return (
     <div
       className={cn("relative flex items-center justify-center shrink-0", className)}
@@ -33,8 +33,8 @@ export function ChaiFormLogo({ size = 36, className, priority = false }: ChaiFor
     >
       {/* Dark mode logo */}
       <Image
-        src="/logo/chaiform-icon-dark.svg"
-        alt="ChaiForm Logo"
+        src="/logo/replyform-icon-dark.svg"
+        alt="Replyform Logo"
         width={size}
         height={size}
         className="size-full object-contain hidden dark:block"
@@ -43,8 +43,8 @@ export function ChaiFormLogo({ size = 36, className, priority = false }: ChaiFor
       />
       {/* Light mode logo */}
       <Image
-        src="/logo/chaiform-icon-light.svg"
-        alt="ChaiForm Logo"
+        src="/logo/replyform-icon-light.svg"
+        alt="Replyform Logo"
         width={size}
         height={size}
         className="size-full object-contain block dark:hidden"
