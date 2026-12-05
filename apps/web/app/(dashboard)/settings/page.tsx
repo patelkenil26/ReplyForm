@@ -18,7 +18,7 @@ import {
   IconArrowUpRight,
   IconCopy,
   IconLock,
-  IconWebhook,
+  IconCode,
   type Icon,
 } from "@tabler/icons-react";
 import { toast } from "sonner";
@@ -39,7 +39,7 @@ const SECTIONS: { id: SettingsSection; label: string; hint: string; icon: Icon }
   { id: "profile", label: "Account", hint: "Your name and email", icon: IconUser },
   { id: "plan", label: "Plan & usage", hint: "Responses this month", icon: IconBolt },
   { id: "appearance", label: "Appearance", hint: "Light or dark", icon: IconPalette },
-  { id: "developer", label: "API & webhooks", hint: "Connect other tools", icon: IconWebhook },
+  { id: "developer", label: "API access", hint: "Connect other tools", icon: IconCode },
   { id: "shortcuts", label: "Shortcuts", hint: "Work faster", icon: IconKeyboard },
 ];
 
@@ -166,7 +166,7 @@ export default function SettingsPage() {
         {/* Left navigation */}
         <nav
           aria-label="Settings sections"
-          className="flex gap-1.5 overflow-x-auto pb-1 md:flex-col md:overflow-visible md:pb-0 md:sticky md:top-4"
+          className="flex gap-1.5 overflow-x-auto pb-1 md:flex-col md:overflow-visible md:pb-0 md:sticky md:top-[calc(var(--header-height,0px)+1rem)]"
         >
           {SECTIONS.map((s) => {
             const active = activeSection === s.id;
@@ -323,7 +323,7 @@ export default function SettingsPage() {
                     "5,000 responses every month (20x more)",
                     "Unlimited published forms",
                     "Your own domain, no ReplyForm branding",
-                    "Instant webhooks and team members",
+                    "Webhooks and team members (coming soon)",
                   ].map((perk) => (
                     <li key={perk} className="flex items-start gap-2">
                       <IconCheck className="mt-0.5 size-4 shrink-0 text-brand" />
@@ -398,11 +398,11 @@ export default function SettingsPage() {
             </SettingsCard>
           )}
 
-          {/* API & webhooks */}
+          {/* API access */}
           {activeSection === "developer" && (
             <SettingsCard
-              title="API & webhooks"
-              description="Send new responses to Slack, Discord, Zapier or your own server."
+              title="API access"
+              description="Use your forms and responses from your own code. Webhooks are coming soon."
               action={
                 <span className="rounded-full bg-brand px-3 py-1 text-xs font-semibold text-brand-ink">
                   Pro

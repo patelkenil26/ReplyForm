@@ -91,8 +91,7 @@ export default async function OpenGraphImage() {
             maxWidth: "800px",
           }}
         >
-          1-Question-at-a-time focus, 14 field types, instant QR codes, and real-time response
-          analytics.
+          Drag-and-drop builder, 14 field types, instant QR codes, and real-time response analytics.
         </div>
       </div>
 

@@ -487,7 +487,7 @@ export function SettingsModal({ open, onOpenChange, defaultTab = "account" }: Se
                     </div>
                     <div className="flex items-center gap-1.5">
                       <IconCheck className="size-3 text-emerald-700 dark:text-emerald-400 shrink-0" />
-                      <span>Instant webhooks & exports</span>
+                      <span>Webhooks (coming soon)</span>
                     </div>
                   </div>
 

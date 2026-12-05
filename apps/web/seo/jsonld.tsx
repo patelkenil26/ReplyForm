@@ -307,7 +307,7 @@ export function PricingProductJsonLd() {
         availability: "https://schema.org/InStock",
         url: `${SITE_CONFIG.url}/pricing`,
         description:
-          "Unlimited forms, 10,000 responses per month, webhooks, password protection, and priority support.",
+          "Unlimited forms, 10,000 responses per month, password protection, and priority support.",
       },
     ],
   };

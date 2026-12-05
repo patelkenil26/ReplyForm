@@ -181,14 +181,14 @@ export const featuresMetadata: Metadata = createSeoMetadata({
 
 /** Integrations Page Metadata */
 export const integrationsMetadata: Metadata = createSeoMetadata({
-  title: "ReplyForm Integrations: Next.js, Webflow & Real-Time Webhooks | ReplyForm",
+  title: "ReplyForm Integrations: Next.js, Webflow & HTML Embeds | ReplyForm",
   description:
-    "Embed conversational forms anywhere with 1-line snippets for Next.js, React, Webflow, and HTML. Real-time webhooks and instant Google Sheets export.",
+    "Embed conversational forms anywhere with 1-line snippets for Next.js, React, Webflow, and HTML. Export responses to CSV.",
   path: "/integrations",
   keywords: [
     "nextjs form embed",
     "webflow form embed",
-    "form webhooks",
+    "form embed snippets",
     "form google sheets export",
   ],
 });

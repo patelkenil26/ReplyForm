@@ -226,8 +226,8 @@ export function DashboardRecentForms({
               Create your first conversational form
             </h3>
             <p className="mt-1 max-w-md mx-auto text-xs text-muted-foreground">
-              Build a beautiful one-question-at-a-time experience that respondents enjoy completing.
-              Pick a quick starter or start fresh from scratch.
+              Build a clean form that respondents enjoy completing. Pick a quick starter or start
+              fresh from scratch.
             </p>
             <Button
               onClick={() => onCreateOpen()}

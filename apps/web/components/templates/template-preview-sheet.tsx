@@ -185,7 +185,7 @@ export function TemplatePreviewSheet({
               Questions Walkthrough ({questionsCount})
             </h4>
             <span className="text-[11px] text-muted-foreground">
-              Presented 1-question at a time to respondents
+              Shown to respondents in this order
             </span>
           </div>
 
@@ -202,8 +202,7 @@ export function TemplatePreviewSheet({
             <div className="p-8 text-center rounded-xl border border-dashed border-border/60 bg-muted/10">
               <IconForms className="size-8 mx-auto text-muted-foreground/60 mb-2" />
               <p className="text-xs text-muted-foreground">
-                This template includes standard conversational fields that you can edit after
-                cloning.
+                This template includes standard fields that you can edit after cloning.
               </p>
             </div>
           ) : (
@@ -283,7 +282,7 @@ export function TemplatePreviewSheet({
             <IconCheck className="size-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
             <span>
               100% customizable in ReplyForm visual builder — modify questions, add logic, re-order
-              steps, and connect webhook telemetry.
+              steps, and export the responses.
             </span>
           </div>
         </div>

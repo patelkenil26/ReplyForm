@@ -59,8 +59,6 @@ export const SITE_CONFIG = {
     "open source typeform",
     "form builder",
     "conversational survey builder",
-    "1 question at a time form",
-    "one question at a time form",
     "interactive form builder",
     "fluid form runner",
     "online form builder",

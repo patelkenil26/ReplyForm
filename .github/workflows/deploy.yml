@@ -166,6 +166,10 @@ jobs:
             # 3. Start or update containers in background (Zero Downtime)
             docker compose -f docker-compose.prod.yml up -d --remove-orphans
 
+            # Caddy reads the Caddyfile only at start, and "up -d" leaves it running when
+            # just that file changed. Restart it so domain changes take effect.
+            docker compose -f docker-compose.prod.yml restart caddy
+
             # 4. Run database migrations inside the api container
             echo "Applying database schema migrations..."
             docker compose -f docker-compose.prod.yml exec -T api pnpm --filter=@repo/database db:migrate

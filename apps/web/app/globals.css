@@ -419,6 +419,10 @@ body:has([data-app="studio"]) .bg-brand {
   color: var(--sidebar-foreground);
 }
 
+body:has([data-app="studio"]) :is(a, button).bg-brand:not(:disabled):hover {
+  filter: brightness(0.96);
+}
+
 body:has([data-app="studio"]) [data-slot="card"] {
   border-radius: 1.5rem;
   border-color: var(--border);
@@ -437,13 +441,13 @@ body:has([data-app="studio"]) [data-slot="table-head"] {
 body:has([data-app="studio"]) [data-slot="table-row"]:hover [data-slot="table-cell"] {
   background: color-mix(in srgb, var(--brand) 9%, transparent);
 }
-body:has([data-app="studio"]) [data-slot="input"],
-body:has([data-app="studio"]) [data-slot="textarea"],
-body:has([data-app="studio"]) [data-slot="select-trigger"] {
+body:has([data-app="studio"]) [data-slot="input"]:not(:focus-visible),
+body:has([data-app="studio"]) [data-slot="textarea"]:not(:focus-visible),
+body:has([data-app="studio"]) [data-slot="select-trigger"]:not(:focus-visible) {
   box-shadow: none;
 }
-body:has([data-app="studio"]) [data-slot="input"]:focus-visible,
-body:has([data-app="studio"]) [data-slot="textarea"]:focus-visible {
+body:has([data-app="studio"]) [data-slot="input"]:focus-visible:not([aria-invalid="true"]),
+body:has([data-app="studio"]) [data-slot="textarea"]:focus-visible:not([aria-invalid="true"]) {
   border-color: var(--foreground);
   box-shadow: 0 0 0 3px var(--ring);
 }

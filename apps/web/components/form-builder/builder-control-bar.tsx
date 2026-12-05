@@ -37,7 +37,7 @@ export function BuilderControlBar({
         : { dot: "bg-emerald-500", text: "All changes saved" };
 
   return (
-    <div className="sticky top-2 z-20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3 rounded-2xl border border-border/60 bg-card/95 backdrop-blur-md">
+    <div className="sticky top-[calc(var(--header-height,0px)+0.5rem)] z-20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3 rounded-2xl border border-border/60 bg-card/95 backdrop-blur-md">
       {/* Left: question count & save status */}
       <div className="flex items-center gap-x-3 gap-y-1 flex-wrap">
         <h2 className="text-sm font-bold tracking-tight text-foreground">
