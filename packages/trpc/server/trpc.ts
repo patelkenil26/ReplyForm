@@ -3,7 +3,8 @@ import { OpenApiMeta } from "trpc-to-openapi";
 
 import { createContext, type TRPCCtxUser } from "./context";
 import { getAuthenticationCookie } from "./utils/cookie";
-import { userService } from "./services";
+import { userService, featureService } from "./services";
+import type { FeatureKey } from "@repo/services/features";
 import { isAppError } from "@repo/services/errors";
 import { notifyServerError } from "@repo/services/clients/discord";
 
@@ -115,3 +116,25 @@ export const optionalAuthProcedure = publicProcedure.use(async (options) => {
 
   return options.next({ ctx: { ...ctx, user } });
 });
+
+/** Signed in AND listed as an admin on the server. */
+export const adminProcedure = authenticatedProcedure.use(async ({ ctx, next }) => {
+  if (!(await featureService.isAdmin(ctx.user.id))) {
+    throw new TRPCError({ code: "FORBIDDEN", message: "Admin access only" });
+  }
+  return next();
+});
+
+/** Refuses the call while an admin has this feature switched off. */
+export const requireFeature = (key: FeatureKey) =>
+  tRPCContext.middleware(async ({ next }) => {
+    try {
+      await featureService.assertEnabled(key);
+    } catch (err) {
+      if (isAppError(err)) {
+        throw new TRPCError({ code: "FORBIDDEN", message: err.message, cause: err });
+      }
+      throw err;
+    }
+    return next();
+  });

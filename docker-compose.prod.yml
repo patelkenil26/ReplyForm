@@ -34,6 +34,8 @@ services:
       # Register this redirect URI in the ChaiAuth console: https://api.kenilpatel.in/auth/chaiauth/callback
       CHAIAUTH_CLIENT_ID: "${CHAIAUTH_CLIENT_ID:-20be0259f5e12b59bc9cd97bcccc08e7}"
       CHAIAUTH_CLIENT_SECRET: "${CHAIAUTH_CLIENT_SECRET:-}"
+      # Who can open /admin. Set it in the server-only .env file.
+      ADMIN_EMAILS: "${ADMIN_EMAILS:-}"
       # Discord alerts (free). The real URL lives in the server-only .env file, never in git.
       DISCORD_WEBHOOK_URL: "${DISCORD_WEBHOOK_URL:-}"
     networks:

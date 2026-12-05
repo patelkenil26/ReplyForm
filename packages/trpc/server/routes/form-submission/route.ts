@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { authenticatedProcedure, publicProcedure, router } from "../../trpc";
+import { authenticatedProcedure, publicProcedure, router, requireFeature } from "../../trpc";
 import { generatePath } from "../../utils/path-generator";
 import { formSubmissionService } from "../../services";
 import {
@@ -15,6 +15,7 @@ const getPath = generatePath("/form");
 
 export const formSubmissionProcedures = {
   submitForm: publicProcedure
+    .use(requireFeature("formResponses"))
     .meta({
       openapi: {
         method: "POST",

@@ -1,3 +1,4 @@
+import FeatureService from "../features";
 import { db, eq, sql } from "@repo/database";
 import { logger } from "@repo/logger";
 import { generateSalt, generateHash, safeEqual } from "../utils/crypto";
@@ -50,6 +51,8 @@ const text = (value: unknown, max: number): string | null =>
   typeof value === "string" && value ? value.slice(0, max) : null;
 const num = (value: unknown): number | null =>
   typeof value === "number" && Number.isFinite(value) ? value : null;
+
+const featureService = new FeatureService();
 
 class UserService {
   private async getUserByEmail(email: string) {
@@ -120,6 +123,8 @@ class UserService {
     // check if user is already existing or not
     const existingUserWithEmail = await this.getUserByEmail(email);
     if (existingUserWithEmail) throw new ConflictError(`User with email ${email} already exists`);
+
+    await featureService.assertEnabled("signups");
 
     // calculate salt and hash the password
     const salt = generateSalt(16);
@@ -196,6 +201,8 @@ class UserService {
       const { token } = await this.generateUserToken({ id: existingUser.id });
       return { id: existingUser.id, token, isNewUser: false };
     }
+
+    await featureService.assertEnabled("signups");
 
     const fullName = (profile.fullName?.trim() || email.split("@")[0] || "User").slice(0, 80);
 

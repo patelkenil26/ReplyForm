@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { optionalAuthProcedure, router } from "../../trpc";
+import { optionalAuthProcedure, requireFeature, router } from "../../trpc";
 import { generatePath } from "../../utils/path-generator";
 import { supportService } from "../../services";
 
@@ -10,6 +10,7 @@ const successOutput = z.object({ success: z.literal(true) });
 
 export const supportRouter = router({
   reportIssue: optionalAuthProcedure
+    .use(requireFeature("issueReports"))
     .meta({ openapi: { method: "POST", path: getPath("/reportIssue"), tags: TAGS } })
     .input(
       z.object({

@@ -2,6 +2,10 @@ import { z } from "zod";
 
 const envSchema = z.object({
   JWT_SECRET: z.string().describe("Secret key for JWT Tokens"),
+  ADMIN_EMAILS: z
+    .string()
+    .optional()
+    .describe("Comma separated emails allowed to open the admin panel"),
   EXPOSE_RESET_TOKEN: z
     .string()
     .optional()

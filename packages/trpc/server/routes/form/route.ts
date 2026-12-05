@@ -1,7 +1,13 @@
 import { z } from "zod";
-import { authenticatedProcedure, optionalAuthProcedure, publicProcedure, router } from "../../trpc";
+import {
+  authenticatedProcedure,
+  optionalAuthProcedure,
+  publicProcedure,
+  requireFeature,
+  router,
+} from "../../trpc";
 import { generatePath } from "../../utils/path-generator";
-import { formService } from "../../services";
+import { formService, featureService } from "../../services";
 import {
   createFormInputModel,
   createFormOutputModel,
@@ -29,6 +35,7 @@ const getPath = generatePath("/form");
 
 export const formProcedures = {
   createForm: authenticatedProcedure
+    .use(requireFeature("formCreation"))
     .meta({
       openapi: {
         method: "POST",
@@ -50,7 +57,7 @@ export const formProcedures = {
         responseLimit,
         slug,
         password,
-      } = input;
+      } = await featureService.withoutDisabledSettings(input);
       const { id } = await formService.createForm({
         title,
         description,
@@ -138,7 +145,7 @@ export const formProcedures = {
     .output(updateFormSettingsOutputModel)
     .mutation(async ({ input, ctx }) => {
       return await formService.updateFormSettings({
-        ...input,
+        ...(await featureService.withoutDisabledSettings(input)),
         userId: ctx.user.id,
       });
     }),
@@ -154,10 +161,13 @@ export const formProcedures = {
     .input(listPublicFormsInputModel)
     .output(listPublicFormsOutputModel)
     .query(async ({ input }) => {
+      if (!(await featureService.isEnabled("publicTemplates"))) return [];
       return await formService.listPublicForms(input);
     }),
 
   useTemplate: authenticatedProcedure
+    .use(requireFeature("formCreation"))
+    .use(requireFeature("publicTemplates"))
     .meta({
       openapi: {
         method: "POST",
@@ -177,6 +187,8 @@ export const formProcedures = {
     }),
 
   cloneForm: authenticatedProcedure
+    .use(requireFeature("formCreation"))
+    .use(requireFeature("duplicateForm"))
     .meta({
       openapi: {
         method: "POST",

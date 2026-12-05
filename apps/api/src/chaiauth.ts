@@ -1,3 +1,4 @@
+import { isAppError } from "@repo/services/errors";
 import crypto from "node:crypto";
 import { Router, type Request, type Response } from "express";
 import { SignJWT, jwtVerify, createRemoteJWKSet } from "jose";
@@ -215,6 +216,7 @@ chaiAuthRouter.get("/callback", async (req: Request, res: Response) => {
     });
     return res.redirect(`${frontend()}${safePath(flow.returnTo)}`);
   } catch (err) {
+    if (isAppError(err) && err.code === "FORBIDDEN") return failToLogin(res, "signups_closed");
     logger.error("[ChaiAuth] Callback failed", { error: err });
     return failToLogin(res, "chaiauth_failed");
   }
