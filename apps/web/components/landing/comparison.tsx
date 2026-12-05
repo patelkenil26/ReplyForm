@@ -56,7 +56,7 @@ export function ComparisonSection() {
             <span className="text-foreground">static web forms.</span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
-            Legacy forms create cognitive friction and respondent fatigue. Replyform turns forms
+            Legacy forms create cognitive friction and respondent fatigue. ReplyForm turns forms
             into effortless, high-converting conversations.
           </p>
         </div>
@@ -119,7 +119,7 @@ export function ComparisonSection() {
             </div>
           </div>
 
-          {/* Card B: The Replyform Conversational Flow */}
+          {/* Card B: The ReplyForm Conversational Flow */}
           <div className="rounded-2xl border-2 border-lime-600/40 dark:border-brand/50 bg-gradient-to-b from-primary/[0.08] via-card to-card p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-2xl shadow-primary/10">
             {/* Top Chamfered Light Sheen */}
 
@@ -128,7 +128,7 @@ export function ComparisonSection() {
                 <div className="flex items-center gap-2">
                   <span className="size-2.5 rounded-full bg-lime-600 dark:bg-brand animate-pulse" />
                   <span className="font-mono text-xs font-bold text-lime-800 dark:text-brand uppercase tracking-wider">
-                    Replyform 2.0 Conversational Flow
+                    ReplyForm 2.0 Conversational Flow
                   </span>
                 </div>
                 <IconMoodSmile className="size-5 text-lime-700 dark:text-brand" />
@@ -193,7 +193,7 @@ export function ComparisonSection() {
             <div className="grid grid-cols-12 bg-muted/50 p-4 border-b border-border/60 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
               <div className="col-span-4">Capability</div>
               <div className="col-span-4 text-rose-500">Traditional Forms</div>
-              <div className="col-span-4 text-lime-800 dark:text-brand">Replyform 2.0</div>
+              <div className="col-span-4 text-lime-800 dark:text-brand">ReplyForm 2.0</div>
             </div>
 
             <div className="divide-y divide-border/60">

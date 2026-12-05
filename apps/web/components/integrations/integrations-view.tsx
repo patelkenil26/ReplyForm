@@ -14,8 +14,8 @@ import {
 import { useUser } from "~/hooks/api/auth";
 import { cn } from "~/lib/utils";
 
-const FORM_URL = "https://chaiform.kenilpatel.in/form/YOUR_FORM_ID";
-const SCRIPT_URL = "https://chaiform.kenilpatel.in/embed.js";
+const FORM_URL = "https://replyform.kenilpatel.in/form/YOUR_FORM_ID";
+const SCRIPT_URL = "https://replyform.kenilpatel.in/embed.js";
 
 const EMBEDS = [
   {

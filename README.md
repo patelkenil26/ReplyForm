@@ -1,11 +1,11 @@
-# ☕ Replyform
+# ☕ ReplyForm
 
 A Typeform-style form builder: create forms, share or embed them, collect responses and analyse them.
 Built as a type-safe Turborepo monorepo with Next.js, Express, tRPC, Drizzle and PostgreSQL.
 
 |                   | URL                                    |
 | ----------------- | -------------------------------------- |
-| Web app           | https://chaiform.kenilpatel.in         |
+| Web app           | https://replyform.kenilpatel.in        |
 | API               | https://api.kenilpatel.in              |
 | API docs (Scalar) | https://api.kenilpatel.in/docs         |
 | OpenAPI JSON      | https://api.kenilpatel.in/openapi.json |
@@ -48,7 +48,7 @@ Built as a type-safe Turborepo monorepo with Next.js, Express, tRPC, Drizzle and
 - Custom slugs (`/form/my-event`) and downloadable QR codes
 - Password protection, expiry date and response limit
 - Inline, auto-resize, popup and floating-button embeds
-- Toggle to hide the "Powered by Replyform" badge
+- Toggle to hide the "Powered by ReplyForm" badge
 
 **Responses and analytics**
 
@@ -95,7 +95,7 @@ Browser
    │
    ▼
 Caddy (80/443, TLS)
-   ├── chaiform.kenilpatel.in ──► web  (Next.js, :3000)
+   ├── replyform.kenilpatel.in ──► web  (Next.js, :3000)
    └── api.kenilpatel.in      ──► api  (Express + tRPC, :8000)
                                    │
                                    ▼
@@ -154,8 +154,8 @@ Caddy (80/443, TLS)
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/patelkenil26/ChaiForm.git
-cd Replyform
+git clone https://github.com/patelkenil26/ReplyForm.git
+cd ReplyForm
 pnpm install
 ```
 
@@ -274,7 +274,7 @@ Create an application in the ChaiAuth developer console. Use a separate one for 
 
 | Field                      | Local                                          | Production                                         |
 | -------------------------- | ---------------------------------------------- | -------------------------------------------------- |
-| Homepage / Application URL | `http://localhost:3001`                        | `https://chaiform.kenilpatel.in`                   |
+| Homepage / Application URL | `http://localhost:3001`                        | `https://replyform.kenilpatel.in`                  |
 | Redirect URI               | `http://localhost:8000/auth/chaiauth/callback` | `https://api.kenilpatel.in/auth/chaiauth/callback` |
 
 - The redirect URI must be `<BASE_URL>/auth/chaiauth/callback`, matched exactly.
@@ -375,27 +375,27 @@ The share dialog in the app generates these snippets for you.
 **Inline with automatic height**
 
 ```html
-<iframe src="https://chaiform.kenilpatel.in/form/YOUR_FORM" width="100%" style="border:0"></iframe>
-<script src="https://chaiform.kenilpatel.in/embed.js"></script>
+<iframe src="https://replyform.kenilpatel.in/form/YOUR_FORM" width="100%" style="border:0"></iframe>
+<script src="https://replyform.kenilpatel.in/embed.js"></script>
 ```
 
 **Popup**
 
 ```html
-<button data-replyform-popup="https://chaiform.kenilpatel.in/form/YOUR_FORM">Open form</button>
-<script src="https://chaiform.kenilpatel.in/embed.js"></script>
+<button data-replyform-popup="https://replyform.kenilpatel.in/form/YOUR_FORM">Open form</button>
+<script src="https://replyform.kenilpatel.in/embed.js"></script>
 ```
 
 **Floating button**
 
 ```html
 <script
-  src="https://chaiform.kenilpatel.in/embed.js"
-  data-replyform-float="https://chaiform.kenilpatel.in/form/YOUR_FORM"
+  src="https://replyform.kenilpatel.in/embed.js"
+  data-replyform-float="https://replyform.kenilpatel.in/form/YOUR_FORM"
 ></script>
 ```
 
-**JavaScript API:** `Replyform.open(url)` and `Replyform.close()`.
+**JavaScript API:** `ReplyForm.open(url)` and `ReplyForm.close()`.
 
 ---
 

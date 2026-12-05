@@ -11,7 +11,7 @@ import { usersTable } from "./user";
 
 /**
  * Where and how each user signed in, as reported by ChaiAuth (the `login_context` claim of the ID token).
- * ChaiAuth derives it from the sign-in request itself, so Replyform does not collect any of it.
+ * ChaiAuth derives it from the sign-in request itself, so ReplyForm does not collect any of it.
  */
 export const loginEventsTable = pgTable(
   "login_events",

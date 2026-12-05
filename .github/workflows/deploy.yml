@@ -110,9 +110,9 @@ jobs:
           context: .
           file: ./Dockerfile.api
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/chaiform-api:latest
-          cache-from: type=gha,scope=chaiform-api
-          cache-to: type=gha,mode=max,scope=chaiform-api
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/replyform-api:latest
+          cache-from: type=gha,scope=replyform-api
+          cache-to: type=gha,mode=max,scope=replyform-api
 
       # Step 6: Build and Push Frontend Web Container (Selective Build + GHA Layer Cache)
       - name: Build & Push Web Image
@@ -125,9 +125,9 @@ jobs:
           build-args: |
             NEXT_PUBLIC_API_URL=https://api.kenilpatel.in/trpc
             NEXT_PUBLIC_CHAIAUTH_CLIENT_ID=becbe1c3ae6b76e7862bf190c65593ef
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/chaiform-web:latest
-          cache-from: type=gha,scope=chaiform-web
-          cache-to: type=gha,mode=max,scope=chaiform-web
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/replyform-web:latest
+          cache-from: type=gha,scope=replyform-web
+          cache-to: type=gha,mode=max,scope=replyform-web
 
       # Step 7: Deploy on Oracle Cloud Server via Native OpenSSH
       - name: Deploy to Production Server
@@ -155,7 +155,7 @@ jobs:
 
             # 1. Clone repository if not present, otherwise pull latest configs
             if [ ! -d "/home/ubuntu/ChaiForm" ]; then
-              git clone https://github.com/patelkenil26/ChaiForm.git /home/ubuntu/ChaiForm
+              git clone https://github.com/patelkenil26/ReplyForm.git /home/ubuntu/ChaiForm
             fi
             cd /home/ubuntu/ChaiForm
             git pull || true

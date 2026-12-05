@@ -777,10 +777,10 @@ export function FormSettingsDialog({
               <div className="flex items-center justify-between gap-4 rounded-xl border border-border/70 p-4 bg-card/60">
                 <div className="space-y-0.5">
                   <Label htmlFor="toggle-branding" className="text-sm font-medium cursor-pointer">
-                    Hide &quot;Powered by Replyform&quot;
+                    Hide &quot;Powered by ReplyForm&quot;
                   </Label>
                   <p className="text-xs text-muted-foreground">
-                    Remove the small Replyform credit from the bottom of your form.
+                    Remove the small ReplyForm credit from the bottom of your form.
                   </p>
                 </div>
                 <Switch

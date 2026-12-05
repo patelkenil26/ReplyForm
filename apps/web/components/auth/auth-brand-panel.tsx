@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { IconCheck, IconStarFilled } from "@tabler/icons-react";
-import { ReplyformLogo } from "~/components/brand/replyform-logo";
+import { ReplyFormLogo } from "~/components/brand/replyform-logo";
 
 export interface AuthBrandPanelProps {
   headline?: React.ReactNode;
@@ -21,8 +21,8 @@ export function AuthBrandPanel({
   return (
     <div className="ink-section flex h-full flex-col justify-between gap-8 overflow-y-auto p-10 xl:p-14">
       <Link href="/" className="inline-flex w-fit items-center gap-2.5">
-        <ReplyformLogo size={32} priority />
-        <span className="text-xl font-semibold">Replyform</span>
+        <ReplyFormLogo size={32} priority />
+        <span className="text-xl font-semibold">ReplyForm</span>
       </Link>
 
       <div>

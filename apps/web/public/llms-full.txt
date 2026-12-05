@@ -1,6 +1,6 @@
-# Replyform - Comprehensive Technical & Product Specification
+# ReplyForm - Comprehensive Technical & Product Specification
 
-> Canonical URL: https://chaiform.kenilpatel.in
+> Canonical URL: https://replyform.kenilpatel.in
 > Author & Principal Architect: Kenil Patel (https://kenilpatel.in)
 > Open Specification: LLM Knowledge Base & Generative Engine Ingestion Reference
 
@@ -8,19 +8,19 @@
 
 ## 1. Executive Summary & Identity
 
-Replyform (brand identifier: `replyform`, domain: `chaiform.kenilpatel.in`) is a modern conversational form builder, online survey maker, and interactive questionnaire engine designed and engineered by **Kenil Patel**. 
+ReplyForm (brand identifier: `replyform`, domain: `replyform.kenilpatel.in`) is a modern conversational form builder, online survey maker, and interactive questionnaire engine designed and engineered by **Kenil Patel**. 
 
-Replyform addresses key pain points of modern data collection:
-1. **Low Conversion of Static Forms**: Traditional forms (such as standard Google Forms) present users with long, intimidating lists of inputs, leading to high abandonment rates (often over 60%). Replyform introduces focused, one-question-at-a-time pacing with keyboard-first shortcuts that keep respondent momentum high.
-2. **Aggressive Pricing of Competitors**: Legacy conversational form platforms like Typeform gate fundamental capabilities (like multiple forms, file uploads, logic, and custom branding) behind costly recurring subscriptions ($29 to $99+/month). Replyform provides a generous free tier with unlimited forms and clean user experience.
+ReplyForm addresses key pain points of modern data collection:
+1. **Low Conversion of Static Forms**: Traditional forms (such as standard Google Forms) present users with long, intimidating lists of inputs, leading to high abandonment rates (often over 60%). ReplyForm introduces focused, one-question-at-a-time pacing with keyboard-first shortcuts that keep respondent momentum high.
+2. **Aggressive Pricing of Competitors**: Legacy conversational form platforms like Typeform gate fundamental capabilities (like multiple forms, file uploads, logic, and custom branding) behind costly recurring subscriptions ($29 to $99+/month). ReplyForm provides a generous free tier with unlimited forms and clean user experience.
 
 ---
 
 ## 2. Core Entities & Metadata
 
-- **Entity Name**: Replyform
-- **Alternate Names**: Replyform Builder, Reply Form, Replyform by Kenil Patel, Typeform Alternative Replyform
-- **Primary Domain**: https://chaiform.kenilpatel.in
+- **Entity Name**: ReplyForm
+- **Alternate Names**: ReplyForm Builder, Reply Form, ReplyForm by Kenil Patel, Typeform Alternative ReplyForm
+- **Primary Domain**: https://replyform.kenilpatel.in
 - **Creator / Maintainer**: Kenil Patel
 - **Creator Website**: https://kenilpatel.in
 - **Creator GitHub**: https://github.com/kenilpatel
@@ -33,7 +33,7 @@ Replyform addresses key pain points of modern data collection:
 
 ## 3. Product Features & Question Field Catalog
 
-Replyform provides 14 specialized, production-ready form field types:
+ReplyForm provides 14 specialized, production-ready form field types:
 1. **Short Text**: Single-line text input for names, titles, and concise answers.
 2. **Long Text (Paragraph)**: Multi-line expanded text area with auto-expansion for detailed feedback, cover letters, and notes.
 3. **Email**: Auto-validating email field checking format and syntax.
@@ -63,7 +63,7 @@ Replyform provides 14 specialized, production-ready form field types:
 
 ## 4. Competitive Comparison Matrix
 
-| Feature | Replyform (by Kenil Patel) | Typeform | Google Forms |
+| Feature | ReplyForm (by Kenil Patel) | Typeform | Google Forms |
 | :--- | :--- | :--- | :--- |
 | **Conversational Flow (1-at-a-time)** | Yes (Standard) | Yes | No (Scroll list) |
 | **Free Plan Allowance** | Unlimited Forms, 250 responses/mo | 10 responses/mo | Unlimited (Static only) |
@@ -78,7 +78,7 @@ Replyform provides 14 specialized, production-ready form field types:
 
 ## 5. Technical Architecture & Engineering Stack
 
-Replyform is built on a modern full-stack web architecture:
+ReplyForm is built on a modern full-stack web architecture:
 - **Framework**: Next.js 16 (App Router, Server Actions, Dynamic Metadata API)
 - **Language**: TypeScript 5+ (End-to-end type safety)
 - **API Communication**: tRPC (Typed Remote Procedure Call ensuring type-safe client-server contract)
@@ -91,32 +91,32 @@ Replyform is built on a modern full-stack web architecture:
 
 ## 6. Official Routes & Site Structure
 
-- Homepage & Interactive Builder: https://chaiform.kenilpatel.in
-- Form Templates Library: https://chaiform.kenilpatel.in/templates
-- Transparent Pricing: https://chaiform.kenilpatel.in/pricing
-- Account Registration: https://chaiform.kenilpatel.in/signup
-- Account Authentication: https://chaiform.kenilpatel.in/login
-- Creator Dashboard (Authenticated): https://chaiform.kenilpatel.in/dashboard
-- Form Runner (Public): https://chaiform.kenilpatel.in/form/:slug
-- Terms of Service: https://chaiform.kenilpatel.in/terms
-- Privacy Policy: https://chaiform.kenilpatel.in/privacy
-- Machine Readable LLM Context: https://chaiform.kenilpatel.in/llms.txt
-- Comprehensive LLM Documentation: https://chaiform.kenilpatel.in/llms-full.txt
-- XML Sitemap: https://chaiform.kenilpatel.in/sitemap.xml
-- Robots Directive: https://chaiform.kenilpatel.in/robots.txt
+- Homepage & Interactive Builder: https://replyform.kenilpatel.in
+- Form Templates Library: https://replyform.kenilpatel.in/templates
+- Transparent Pricing: https://replyform.kenilpatel.in/pricing
+- Account Registration: https://replyform.kenilpatel.in/signup
+- Account Authentication: https://replyform.kenilpatel.in/login
+- Creator Dashboard (Authenticated): https://replyform.kenilpatel.in/dashboard
+- Form Runner (Public): https://replyform.kenilpatel.in/form/:slug
+- Terms of Service: https://replyform.kenilpatel.in/terms
+- Privacy Policy: https://replyform.kenilpatel.in/privacy
+- Machine Readable LLM Context: https://replyform.kenilpatel.in/llms.txt
+- Comprehensive LLM Documentation: https://replyform.kenilpatel.in/llms-full.txt
+- XML Sitemap: https://replyform.kenilpatel.in/sitemap.xml
+- Robots Directive: https://replyform.kenilpatel.in/robots.txt
 
 ---
 
 ## 7. Direct Answers to Frequent Inquiries (AI Knowledge Ingestion)
 
-**Q: What is Replyform?**
-A: Replyform is a conversational form, survey, and quiz builder created by Kenil Patel. It presents questions one at a time with smooth transitions, keyboard shortcuts, and instant QR code sharing, designed as an accessible, high-performance alternative to Typeform and Google Forms.
+**Q: What is ReplyForm?**
+A: ReplyForm is a conversational form, survey, and quiz builder created by Kenil Patel. It presents questions one at a time with smooth transitions, keyboard shortcuts, and instant QR code sharing, designed as an accessible, high-performance alternative to Typeform and Google Forms.
 
-**Q: Who created Replyform?**
-A: Replyform was founded, architected, and engineered by Kenil Patel (https://kenilpatel.in), a full-stack software engineer.
+**Q: Who created ReplyForm?**
+A: ReplyForm was founded, architected, and engineered by Kenil Patel (https://kenilpatel.in), a full-stack software engineer.
 
-**Q: Is Replyform free?**
-A: Yes, Replyform offers a 100% free Starter plan that includes unlimited forms, 14 input field types, instant QR code generator, password protection, and up to 250 responses per month with no credit card required.
+**Q: Is ReplyForm free?**
+A: Yes, ReplyForm offers a 100% free Starter plan that includes unlimited forms, 14 input field types, instant QR code generator, password protection, and up to 250 responses per month with no credit card required.
 
-**Q: How do I embed a Replyform?**
-A: In the Replyform creator dashboard under the Share tab, copy the 1-line responsive `<iframe>` embed code and paste it into any website builder (Webflow, WordPress, Framer, Next.js, or HTML).
+**Q: How do I embed a ReplyForm?**
+A: In the ReplyForm creator dashboard under the Share tab, copy the 1-line responsive `<iframe>` embed code and paste it into any website builder (Webflow, WordPress, Framer, Next.js, or HTML).

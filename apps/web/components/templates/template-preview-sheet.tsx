@@ -282,7 +282,7 @@ export function TemplatePreviewSheet({
           <div className="rounded-xl border border-border/50 bg-muted/20 p-3 text-[11px] text-muted-foreground flex items-center gap-2">
             <IconCheck className="size-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
             <span>
-              100% customizable in Replyform visual builder — modify questions, add logic, re-order
+              100% customizable in ReplyForm visual builder — modify questions, add logic, re-order
               steps, and connect webhook telemetry.
             </span>
           </div>

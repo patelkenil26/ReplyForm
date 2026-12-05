@@ -4,12 +4,12 @@ import { cn } from "~/lib/utils";
 
 const FAQS = [
   {
-    q: "What is Replyform?",
-    a: "Replyform is a drag-and-drop form builder. You create a form, share it with a link, QR code or embed, and collect responses in a clean dashboard where you can search, filter and export them.",
+    q: "What is ReplyForm?",
+    a: "ReplyForm is a drag-and-drop form builder. You create a form, share it with a link, QR code or embed, and collect responses in a clean dashboard where you can search, filter and export them.",
   },
   {
     q: "Is it free?",
-    a: "Yes. You can sign up and start building without a credit card. While Replyform is in beta, each workspace can have up to 14 active forms — archive an older form to free up a slot.",
+    a: "Yes. You can sign up and start building without a credit card. While ReplyForm is in beta, each workspace can have up to 14 active forms — archive an older form to free up a slot.",
   },
   {
     q: "Do people need an account to fill in my form?",

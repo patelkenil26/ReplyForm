@@ -1,5 +1,5 @@
 /**
- * Replyform SEO Hub
+ * ReplyForm SEO Hub
  * Centralized SEO, metadata, sitemap, and Schema.org JSON-LD definitions.
  */
 

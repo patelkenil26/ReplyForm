@@ -24,7 +24,7 @@ export default function GlobalError({
     console.error("Unhandled client error captured:", error);
 
     // Tell the team on Discord, once per distinct error per browser session
-    const key = `chaiform:reported:${error.digest ?? error.message}`;
+    const key = `replyform:reported:${error.digest ?? error.message}`;
     try {
       if (sessionStorage.getItem(key)) return;
       sessionStorage.setItem(key, "1");
@@ -103,7 +103,7 @@ export default function GlobalError({
             className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
           >
             <IconHome className="size-3.5" />
-            <span>Return to Replyform Home</span>
+            <span>Return to ReplyForm Home</span>
           </Link>
         </div>
       </div>

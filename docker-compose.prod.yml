@@ -15,7 +15,7 @@ services:
 
   # 2. ⚡ Backend Service (tRPC + Express API)
   api:
-    image: kenil26/chaiform-api:latest
+    image: kenil26/replyform-api:latest
     build:
       context: .
       dockerfile: Dockerfile.api
@@ -29,7 +29,7 @@ services:
       JWT_SECRET: "chaiform_super_secret_production_key"
       PORT: 8000
       BASE_URL: "https://api.kenilpatel.in"
-      FRONTEND_URL: "https://chaiform.kenilpatel.in"
+      FRONTEND_URL: "https://replyform.kenilpatel.in"
       # ChaiAuth login. Real values live in the server-only .env file, never in git.
       # Register this redirect URI in the ChaiAuth console: https://api.kenilpatel.in/auth/chaiauth/callback
       CHAIAUTH_CLIENT_ID: "${CHAIAUTH_CLIENT_ID:-becbe1c3ae6b76e7862bf190c65593ef}"
@@ -41,7 +41,7 @@ services:
 
   # 3. 🌐 Frontend Service (Next.js 16 Web App Standalone)
   web:
-    image: kenil26/chaiform-web:latest
+    image: kenil26/replyform-web:latest
     build:
       context: .
       dockerfile: Dockerfile.web

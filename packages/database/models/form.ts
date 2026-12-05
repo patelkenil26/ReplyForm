@@ -44,7 +44,7 @@ export const formsTable = pgTable("forms", {
   customTextColor: varchar("custom_text_color", { length: 50 }),
   customAccentColor: varchar("custom_accent_color", { length: 50 }),
 
-  // Hide the "Powered by Replyform" badge on the public form
+  // Hide the "Powered by ReplyForm" badge on the public form
   hideBranding: boolean("hide_branding").default(false).notNull(),
 
   isArchived: boolean("is_archived").default(false).notNull(),

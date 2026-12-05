@@ -15,12 +15,12 @@ import { cn } from "~/lib/utils";
 
 const FAQS = [
   {
-    q: "Do respondents need a Replyform account?",
+    q: "Do respondents need a ReplyForm account?",
     a: "No. Anyone with your link can fill in and submit the form on desktop or mobile.",
   },
   {
-    q: "What does Replyform cost today?",
-    a: "Starter is free while Replyform is in beta. Pro Creator and Agency are not on sale yet.",
+    q: "What does ReplyForm cost today?",
+    a: "Starter is free while ReplyForm is in beta. Pro Creator and Agency are not on sale yet.",
   },
   {
     q: "Will I be able to change plans later?",
@@ -71,7 +71,7 @@ const PLANS = [
       "Everything in Pro",
       "100,000 responses a month",
       "Webhooks (planned)",
-      "Remove the Replyform badge",
+      "Remove the ReplyForm badge",
     ],
   },
 ];

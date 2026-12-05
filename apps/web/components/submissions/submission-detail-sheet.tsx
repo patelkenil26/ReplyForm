@@ -96,7 +96,7 @@ export function SubmissionDetailSheet({
 
   const handleCopyAnswersText = () => {
     const textLines = [
-      `Form: ${formTitle || "Replyform"}`,
+      `Form: ${formTitle || "ReplyForm"}`,
       `Submission ID: ${submission.id}`,
       `Date: ${formattedDate}`,
       `Completion: ${answeredCount}/${sortedFields.length} answered (${completionPercent}%)`,

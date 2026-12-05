@@ -34,13 +34,18 @@
 }
 
 # 2. Forms Subdomain (Next.js Frontend with Auto HTTPS)
-chaiform.kenilpatel.in {
+replyform.kenilpatel.in {
     reverse_proxy web:3000 {
         header_up Host {host}
         header_up X-Real-IP {remote}
         header_up X-Forwarded-For {remote}
         header_up X-Forwarded-Proto {scheme}
     }
+}
+
+# Old address: forward everything so links and embeds shared earlier keep working
+chaiform.kenilpatel.in {
+    redir https://replyform.kenilpatel.in{uri} permanent
 }
 
 # 3. API Subdomain (tRPC & OpenAPI Backend with Auto HTTPS)

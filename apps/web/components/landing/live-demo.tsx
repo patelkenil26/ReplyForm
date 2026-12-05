@@ -102,7 +102,7 @@ export function LiveDemoSection() {
             <div className="flex items-center gap-2 px-3 py-1 rounded-md bg-background/80 border border-border/60 text-xs font-mono text-muted-foreground flex-1 max-w-[170px] sm:max-w-80 mx-2 truncate">
               <IconLock className={`size-3 ${landingTheme.iconColor} shrink-0`} />
               <span className="truncate">
-                https://chaiform.kenilpatel.in/form/interactive-preview
+                https://replyform.kenilpatel.in/form/interactive-preview
               </span>
             </div>
 
@@ -141,7 +141,7 @@ export function LiveDemoSection() {
                   <IconSparkles className="size-7" />
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
-                  Welcome to Replyform Demo
+                  Welcome to ReplyForm Demo
                 </h3>
                 <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                   Notice how respondent attention stays 100% focused on one question at a time.

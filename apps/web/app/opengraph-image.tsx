@@ -1,13 +1,17 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Replyform • Simple Form Builder | by Kenil Patel";
+export const alt = "ReplyForm • Simple Form Builder | by Kenil Patel";
 export const size = {
   width: 1200,
   height: 630,
 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const mark = await readFile(join(process.cwd(), "public/logo/replyform-icon-dark.svg"), "base64");
+
   return new ImageResponse(
     <div
       style={{
@@ -41,7 +45,9 @@ export default function OpenGraphImage() {
           color: "#fef08a",
         }}
       >
-        <span>Replyform • Forms people enjoy filling in</span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`data:image/svg+xml;base64,${mark}`} width={36} height={36} alt="" />
+        <span>ReplyForm • Forms people enjoy filling in</span>
       </div>
 
       {/* Center Main Title & Hero Tagline */}
@@ -115,7 +121,7 @@ export default function OpenGraphImage() {
               color: "#f4f4f5",
             }}
           >
-            chaiform.kenilpatel.in
+            replyform.kenilpatel.in
           </div>
           <div style={{ color: "#71717a" }}>•</div>
           <div

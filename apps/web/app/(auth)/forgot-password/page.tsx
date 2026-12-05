@@ -2,11 +2,11 @@ import { AuthShell } from "~/components/auth/auth-shell";
 import { ForgotPasswordForm } from "~/components/forgot-password-form";
 
 export const metadata = {
-  title: "Forgot Password • Replyform",
-  description: "Recover your Replyform account password with an email reset link.",
+  title: "Forgot Password • ReplyForm",
+  description: "Recover your ReplyForm account password with an email reset link.",
   openGraph: {
-    title: "Forgot Password • Replyform",
-    description: "Recover your Replyform account password with an email reset link.",
+    title: "Forgot Password • ReplyForm",
+    description: "Recover your ReplyForm account password with an email reset link.",
   },
 };
 

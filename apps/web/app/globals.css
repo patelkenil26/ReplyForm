@@ -52,7 +52,7 @@
 }
 
 :root {
-  /* Replyform "golden" design tokens (light). Neutral grey surfaces, white cards, near-black ink,
+  /* ReplyForm "golden" design tokens (light). Neutral grey surfaces, white cards, near-black ink,
      warm golden-yellow accent. Marketing and auth pages additionally pin this via [data-palette]. */
   --radius: 0.75rem;
   --background: #fbf9f3;

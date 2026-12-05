@@ -45,7 +45,7 @@ export function useFormBuilder({
   // 1. Restore unsaved drafts from localStorage on page mount / refresh
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(`chaiform_builder_draft_${formId}`);
+      const saved = localStorage.getItem(`replyform_builder_draft_${formId}`);
       if (saved) {
         const parsed = JSON.parse(saved) as ExtendedFieldRow[];
         if (Array.isArray(parsed) && parsed.length > 0) {
@@ -68,7 +68,7 @@ export function useFormBuilder({
     if (remoteFields && hasRestoredChecked) {
       const hasLocalDraft =
         typeof window !== "undefined" &&
-        Boolean(localStorage.getItem(`chaiform_builder_draft_${formId}`));
+        Boolean(localStorage.getItem(`replyform_builder_draft_${formId}`));
       if (!hasLocalDraft && !isRestoredFromDraft) {
         setLocalFields(remoteFields as ExtendedFieldRow[]);
       }
@@ -81,7 +81,7 @@ export function useFormBuilder({
     const hasUnsaved = localFields.some((f) => f.isDraft) || hasReordered || isRestoredFromDraft;
     if (hasUnsaved && localFields.length > 0) {
       try {
-        localStorage.setItem(`chaiform_builder_draft_${formId}`, JSON.stringify(localFields));
+        localStorage.setItem(`replyform_builder_draft_${formId}`, JSON.stringify(localFields));
       } catch (e) {
         console.error("Failed to auto-save draft to localStorage", e);
       }
@@ -163,7 +163,7 @@ export function useFormBuilder({
 
   const handleDiscardDraft = () => {
     try {
-      localStorage.removeItem(`chaiform_builder_draft_${formId}`);
+      localStorage.removeItem(`replyform_builder_draft_${formId}`);
     } catch (e) {
       console.error("Failed to discard draft", e);
     }
@@ -379,7 +379,7 @@ export function useFormBuilder({
         setLocalFields(updated as ExtendedFieldRow[]);
       }
       try {
-        localStorage.removeItem(`chaiform_builder_draft_${formId}`);
+        localStorage.removeItem(`replyform_builder_draft_${formId}`);
       } catch (e) {
         console.error("Failed to clear draft from localStorage", e);
       }

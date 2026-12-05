@@ -1,24 +1,29 @@
 /**
- * Replyform Embed SDK
- * https://chaiform.kenilpatel.in
+ * ReplyForm Embed SDK
+ * https://replyform.kenilpatel.in
  *
- * 1. Inline embeds   : keeps a Replyform <iframe> exactly as tall as its content (no scrollbars).
+ * 1. Inline embeds   : keeps a ReplyForm <iframe> exactly as tall as its content (no scrollbars).
  * 2. Popup           : any element with  data-replyform-popup="<form url>"  opens the form in a modal.
  * 3. Floating button : <script src=".../embed.js" data-replyform-float="<form url>"> adds a
  *                      button in the corner of the page that opens the form in a modal.
  *
- * JavaScript API:  Replyform.open(formUrl)  /  Replyform.close()
+ * JavaScript API:  ReplyForm.open(formUrl)  /  ReplyForm.close()
  */
 (function () {
   if (typeof window === "undefined") return;
-  if (window.__chaiform_embed_initialized) return;
-  window.__chaiform_embed_initialized = true;
+  if (window.__replyform_embed_initialized) return;
+  window.__replyform_embed_initialized = true;
 
   var ownScript = document.currentScript;
 
   /* ---------- 1. Auto-resize inline iframes ---------- */
   function handleResizeMessage(event) {
-    if (!event || !event.data || event.data.type !== "chaiform:resize") return;
+    if (
+      !event ||
+      !event.data ||
+      (event.data.type !== "replyform:resize" && event.data.type !== "chaiform:resize")
+    )
+      return;
 
     var newHeight = event.data.height;
     if (!newHeight || typeof newHeight !== "number") return;
@@ -75,7 +80,7 @@
 
     frame = document.createElement("iframe");
     frame.setAttribute("data-replyform-popup-frame", "true");
-    frame.setAttribute("title", "Replyform");
+    frame.setAttribute("title", "ReplyForm");
     frame.setAttribute("allow", "clipboard-write");
 
     modal.appendChild(closeBtn);
@@ -168,7 +173,7 @@
     initFloating();
   }
 
-  window.Replyform = { open: openPopup, close: closePopup };
+  window.ReplyForm = { open: openPopup, close: closePopup };
   // Old names stay working for sites that embedded forms before the rename.
-  window.ChaiForm = window.Replyform;
+  window.ChaiForm = window.ReplyForm;
 })();

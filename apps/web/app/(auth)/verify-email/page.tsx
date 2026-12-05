@@ -2,11 +2,11 @@ import { AuthShell } from "~/components/auth/auth-shell";
 import { VerifyEmailForm } from "~/components/verify-email-form";
 
 export const metadata = {
-  title: "Verify Email • Replyform",
-  description: "Confirm your email address for your Replyform account.",
+  title: "Verify Email • ReplyForm",
+  description: "Confirm your email address for your ReplyForm account.",
   openGraph: {
-    title: "Verify Email • Replyform",
-    description: "Confirm your email address for your Replyform account.",
+    title: "Verify Email • ReplyForm",
+    description: "Confirm your email address for your ReplyForm account.",
   },
 };
 

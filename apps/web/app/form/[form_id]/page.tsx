@@ -90,7 +90,10 @@ export default function PublicFormPage({
 
     const sendHeight = () => {
       const scrollH = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-      window.parent.postMessage({ type: "chaiform:resize", height: scrollH }, "*");
+      // The second name is for sites still running a cached copy of the old embed.js
+      for (const type of ["replyform:resize", "chaiform:resize"]) {
+        window.parent.postMessage({ type, height: scrollH }, "*");
+      }
     };
 
     sendHeight();
@@ -451,7 +454,7 @@ export default function PublicFormPage({
               target="_blank"
               className="font-medium underline-offset-2 hover:underline"
             >
-              Replyform
+              ReplyForm
             </Link>
             <span aria-hidden="true">&middot;</span>
             <button

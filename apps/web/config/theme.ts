@@ -2,7 +2,7 @@
  * ============================================================================
  * REPLYFORM - GLOBAL THEME ENTRY POINT
  * ============================================================================
- * Central single-source-of-truth export for the Replyform design system.
+ * Central single-source-of-truth export for the ReplyForm design system.
  * Import `theme` or `appTheme` or `landingTheme` directly from `~/config/theme`.
  * ============================================================================
  */

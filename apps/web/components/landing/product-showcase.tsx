@@ -38,7 +38,7 @@ export function ProductShowcaseSection() {
     <section id="demo" className="ink-section scroll-mt-16 py-24 md:py-32">
       <div className={cn(CONTAINER, "grid items-center gap-12 lg:grid-cols-[1fr_1.4fr]")}>
         <div>
-          <SectionHeading eyebrow="Inside Replyform" title="One calm workspace." />
+          <SectionHeading eyebrow="Inside ReplyForm" title="One calm workspace." />
           <div role="tablist" className="mt-10">
             {TABS.map((t) => {
               const active = t.id === tab;

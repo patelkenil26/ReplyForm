@@ -1,4 +1,4 @@
-# Replyform - Features Status & Roadmap
+# ReplyForm - Features Status & Roadmap
 
 ---
 
@@ -123,7 +123,7 @@ Yaha wo saare core aur advanced bonus features hain jo successfully implement ho
 
 ### 2.3 Creator Dashboard
 
-- [x] Custom Replyform layout & sidebar navigation (Dashboard, Forms, Submissions, Templates, Settings) with active-item highlight.
+- [x] Custom ReplyForm layout & sidebar navigation (Dashboard, Forms, Submissions, Templates, Settings) with active-item highlight.
 - [x] Live metrics cards: Forms, Responses, Views, Completion rate.
 - [x] "Your forms" cards with shortcuts (Edit, Responses, Share link, Live form), status filter aur search.
 - [x] New-user onboarding card (3 steps + quick-start templates) jab koi form na ho.
@@ -297,9 +297,9 @@ Yaha wo saare core aur advanced bonus features hain jo successfully implement ho
 
 ---
 
-## 🦄 3. Unique Market Differentiators & Killer Features (Replyform Innovations)
+## 🦄 3. Unique Market Differentiators & Killer Features (ReplyForm Innovations)
 
-Yeh wo 5 unique features hain jo Replyform ko generic Google Forms ya Typeform clone se alag karke ek **Developer-First & Business-Ready Innovation Platform** banate hain:
+Yeh wo 5 unique features hain jo ReplyForm ko generic Google Forms ya Typeform clone se alag karke ek **Developer-First & Business-Ready Innovation Platform** banate hain:
 
 ### 3.1 🎨 Chameleon Theme (Host Website Auto-Match Embed)
 
@@ -308,7 +308,7 @@ Yeh wo 5 unique features hain jo Replyform ko generic Google Forms ya Typeform c
   - Ugly third-party white-box iframe issue eliminate karna — client ki dark/light website me seamlessly blend ho jaye.
 - [x] **1-Click Embed Snippet Generator** (Completed):
   - Share dialog ke Embed tab me 4 modes: Auto-Resize iframe, Pure iframe, **Popup** (button click par modal) aur **Floating button** (corner me feedback button).
-  - `public/embed.js`: `data-replyform-popup`, `data-replyform-float`, aur `Replyform.open(url)` / `Replyform.close()` JS API.
+  - `public/embed.js`: `data-replyform-popup`, `data-replyform-float`, aur `ReplyForm.open(url)` / `ReplyForm.close()` JS API.
 
 ### 3.2 ⚡ Instant WhatsApp & Telegram Lead Alerts (Zero-Zapier Dependency)
 
@@ -336,10 +336,10 @@ Yeh wo 5 unique features hain jo Replyform ko generic Google Forms ya Typeform c
 
 ### 3.5 🛠️ Headless Developer SDK (`@repo/sdk` / React Hook)
 
-- [ ] **`useReplyform` React Hook**:
+- [ ] **`useReplyForm` React Hook**:
   - Next.js / React developers ke liye lightweight headless hook:
-    `const { fields, submit, isLoading } = useReplyform('form_id');`
-  - Developer chahe toh apni custom UI build kare, jabki validation, submissions handling, aur backend Replyform sambhale.
+    `const { fields, submit, isLoading } = useReplyForm('form_id');`
+  - Developer chahe toh apni custom UI build kare, jabki validation, submissions handling, aur backend ReplyForm sambhale.
 - [ ] **Public Form JSON Schema Endpoint**:
   - `/api/forms/[id]/schema` endpoint jo dynamic JSON schema expose kare kisi bhi frontend stack (Vue, Svelte, Mobile App) ke liye.
 
@@ -366,12 +366,12 @@ Yeh wo 5 unique features hain jo Replyform ko generic Google Forms ya Typeform c
 
 Agar kisi customer se paise charge karne hain, to unhe ye high-value features appeal karte hain:
 
-### 4.1 🏷️ Remove "Powered by Replyform" Branding (White-Label) - Implemented (toggle)
+### 4.1 🏷️ Remove "Powered by ReplyForm" Branding (White-Label) - Implemented (toggle)
 
-- **Status**: Form Settings me "Hide Powered by Replyform" toggle (form aur thank-you screen dono par). Abhi sab users ke liye available hai; Pro plan par gate karna baaki (payments aane par).
+- **Status**: Form Settings me "Hide Powered by ReplyForm" toggle (form aur thank-you screen dono par). Abhi sab users ke liye available hai; Pro plan par gate karna baaki (payments aane par).
 
-- **Problem**: Free forms ke bottom par chhota sa "Powered by Replyform" badge rehta hai.
-- **Solution**: Pro users isko toggle off kar sakenge taaki unka form 100% unka apna lage aur agencies apne high-ticket clients ko bina Replyform watermark ke deliver kar sakein.
+- **Problem**: Free forms ke bottom par chhota sa "Powered by ReplyForm" badge rehta hai.
+- **Solution**: Pro users isko toggle off kar sakenge taaki unka form 100% unka apna lage aur agencies apne high-ticket clients ko bina ReplyForm watermark ke deliver kar sakein.
 
 ### 4.2 🔗 Webhooks & Instant Integrations
 
@@ -380,7 +380,7 @@ Agar kisi customer se paise charge karne hain, to unhe ye high-value features ap
 
 ### 4.3 🌐 Custom Domains (CNAME Mapping)
 
-- **Problem**: Default link `chaiform.com/form/xyz` company brand se match nahi karti.
+- **Problem**: Default link `replyform.kenilpatel.in/form/xyz` company brand se match nahi karti.
 - **Solution**: User apna khud ka domain connect kar sake (jaise `forms.mycompany.com/apply` ya `survey.brand.in`), complete with automatic SSL certificates.
 
 ### 4.4 🎨 Form Themes & Custom Accent Color (Per-Form Styling) - Implemented

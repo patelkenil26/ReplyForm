@@ -1,13 +1,13 @@
 /**
- * Centralized SEO & Brand Configuration for Replyform
+ * Centralized SEO & Brand Configuration for ReplyForm
  * Designed & Engineered by Kenil Patel (https://kenilpatel.in)
  */
 
 export const SITE_CONFIG = {
-  name: "Replyform",
-  legalName: "Replyform • by Kenil Patel",
-  domain: "chaiform.kenilpatel.in",
-  url: "https://chaiform.kenilpatel.in",
+  name: "ReplyForm",
+  legalName: "ReplyForm • by Kenil Patel",
+  domain: "replyform.kenilpatel.in",
+  url: "https://replyform.kenilpatel.in",
   tagline: "Forms that feel like conversations, not interrogations",
   description:
     "Build forms, surveys and quizzes with drag and drop. 14 field types, instant QR codes, real-time analytics, and mobile-friendly forms.",
@@ -20,13 +20,13 @@ export const SITE_CONFIG = {
     github: "https://github.com/patelkenil26",
     twitter: "https://x.com/kenilpatel",
     linkedin: "https://linkedin.com/in/kenilpatel",
-    email: "support@chaiform.kenilpatel.in",
+    email: "support@replyform.kenilpatel.in",
   },
 
   // Brand Imagery & Assets
   images: {
-    logo: "https://chaiform.kenilpatel.in/logo/replyform-icon-light-512.png",
-    ogDefault: "https://chaiform.kenilpatel.in/opengraph-image",
+    logo: "https://replyform.kenilpatel.in/logo/replyform-icon-light-512.png",
+    ogDefault: "https://replyform.kenilpatel.in/opengraph-image",
     ogWidth: 1200,
     ogHeight: 630,
   },
@@ -34,19 +34,19 @@ export const SITE_CONFIG = {
   // Comprehensive Search Ranking Keywords
   keywords: [
     // Primary Brand Keywords
-    "Replyform",
+    "ReplyForm",
     "replyform",
     "reply form",
-    "chaiform.kenilpatel.in",
-    "Replyform v2.0",
-    "Replyform builder",
+    "replyform.kenilpatel.in",
+    "ReplyForm v2.0",
+    "ReplyForm builder",
 
     // Creator & Portfolio Association Keywords (for ranking on Kenil Patel queries)
     "Kenil Patel",
     "kenil patel",
     "kenilpatel",
     "kenilpatel.in",
-    "Kenil Patel Replyform",
+    "Kenil Patel ReplyForm",
     "Kenil Patel projects",
     "Kenil Patel full stack engineer",
     "Kenil Patel developer",

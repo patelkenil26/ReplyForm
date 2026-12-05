@@ -6,9 +6,9 @@ import { SITE_CONFIG } from "~/seo";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    id: "https://chaiform.kenilpatel.in",
-    name: "Replyform • Conversational Form Builder",
-    short_name: "Replyform",
+    id: "https://replyform.kenilpatel.in",
+    name: "ReplyForm • Conversational Form Builder",
+    short_name: "ReplyForm",
     description: SITE_CONFIG.description,
     start_url: "/",
     scope: "/",

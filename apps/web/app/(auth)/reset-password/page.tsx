@@ -2,11 +2,11 @@ import { AuthShell } from "~/components/auth/auth-shell";
 import { ResetPasswordForm } from "~/components/reset-password-form";
 
 export const metadata = {
-  title: "Reset Password • Replyform",
-  description: "Set a new secure password for your Replyform account.",
+  title: "Reset Password • ReplyForm",
+  description: "Set a new secure password for your ReplyForm account.",
   openGraph: {
-    title: "Reset Password • Replyform",
-    description: "Set a new secure password for your Replyform account.",
+    title: "Reset Password • ReplyForm",
+    description: "Set a new secure password for your ReplyForm account.",
   },
 };
 

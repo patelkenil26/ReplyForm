@@ -26,7 +26,7 @@ interface FormSuccessScreenProps {
   buttonUrl?: string | null;
   autoRedirectUrl?: string | null;
   theme?: FormThemeConfig;
-  /** Hide the "Powered by Replyform" line */
+  /** Hide the "Powered by ReplyForm" line */
   hideBranding?: boolean;
 }
 
@@ -277,7 +277,7 @@ export function FormSuccessScreen({
               href="/"
               className="font-medium text-foreground hover:underline inline-flex items-center gap-1"
             >
-              Replyform
+              ReplyForm
               <ExternalLinkIcon className="size-2.5 opacity-60" />
             </Link>
           </div>

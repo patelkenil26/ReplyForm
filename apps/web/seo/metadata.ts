@@ -51,7 +51,7 @@ export function createSeoMetadata({
           url: image,
           width: SITE_CONFIG.images.ogWidth,
           height: SITE_CONFIG.images.ogHeight,
-          alt: `${title} - Replyform by Kenil Patel`,
+          alt: `${title} - ReplyForm by Kenil Patel`,
         },
       ],
     },
@@ -101,8 +101,8 @@ export function createSeoMetadata({
 export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: "Form Builder | Replyform by Kenil Patel",
-    template: "%s | Replyform",
+    default: "Form Builder | ReplyForm by Kenil Patel",
+    template: "%s | ReplyForm",
   },
   description: SITE_CONFIG.description,
   keywords: [...SITE_CONFIG.keywords],
@@ -124,7 +124,7 @@ export const rootMetadata: Metadata = {
 
 /** Homepage (Landing Page) Metadata */
 export const homeMetadata: Metadata = createSeoMetadata({
-  title: "Form Builder | Replyform by Kenil Patel",
+  title: "Form Builder | ReplyForm by Kenil Patel",
   description:
     "Build forms, surveys and quizzes with drag and drop. 14 input field types, instant QR codes, and live analytics. Try free.",
   path: "",
@@ -138,7 +138,7 @@ export const homeMetadata: Metadata = createSeoMetadata({
 
 /** Templates Gallery Page Metadata */
 export const templatesMetadata: Metadata = createSeoMetadata({
-  title: "Free Form & Survey Templates | Replyform",
+  title: "Free Form & Survey Templates | ReplyForm",
   description:
     "Free form templates for customer feedback, event RSVPs, job applications, and quizzes. Preview and clone to your account in 1 click.",
   path: "/templates",
@@ -153,7 +153,7 @@ export const templatesMetadata: Metadata = createSeoMetadata({
 
 /** Pricing Page Metadata */
 export const pricingMetadata: Metadata = createSeoMetadata({
-  title: "Replyform Pricing: Free Starter & Pro Plans | Replyform",
+  title: "ReplyForm Pricing: Free Starter & Pro Plans | ReplyForm",
   description:
     "Transparent pricing for creators, marketers, and fast-growing teams. Start free with 250 responses, or unlock unlimited forms and 10,000 responses with Pro.",
   path: "/pricing",
@@ -167,9 +167,9 @@ export const pricingMetadata: Metadata = createSeoMetadata({
 
 /** Features Page Metadata */
 export const featuresMetadata: Metadata = createSeoMetadata({
-  title: "Replyform Features: 14 Input Types, QR Studio & Logic | Replyform",
+  title: "ReplyForm Features: 14 Input Types, QR Studio & Logic | ReplyForm",
   description:
-    "Explore the complete Replyform feature suite: 14 field types, keyboard-first navigation, print-ready QR codes, and password gating.",
+    "Explore the complete ReplyForm feature suite: 14 field types, keyboard-first navigation, print-ready QR codes, and password gating.",
   path: "/features",
   keywords: [
     "conversational form features",
@@ -181,7 +181,7 @@ export const featuresMetadata: Metadata = createSeoMetadata({
 
 /** Integrations Page Metadata */
 export const integrationsMetadata: Metadata = createSeoMetadata({
-  title: "Replyform Integrations: Next.js, Webflow & Real-Time Webhooks | Replyform",
+  title: "ReplyForm Integrations: Next.js, Webflow & Real-Time Webhooks | ReplyForm",
   description:
     "Embed conversational forms anywhere with 1-line snippets for Next.js, React, Webflow, and HTML. Real-time webhooks and instant Google Sheets export.",
   path: "/integrations",
@@ -195,33 +195,33 @@ export const integrationsMetadata: Metadata = createSeoMetadata({
 
 /** Sign In Page Metadata (NoIndex to avoid duplicate query noise) */
 export const loginMetadata: Metadata = createSeoMetadata({
-  title: "Sign In | Replyform",
+  title: "Sign In | ReplyForm",
   description:
-    "Sign in to your Replyform account to create, publish, and manage conversational forms.",
+    "Sign in to your ReplyForm account to create, publish, and manage conversational forms.",
   path: "/login",
   noIndex: true,
 });
 
 /** Sign Up Page Metadata */
 export const signupMetadata: Metadata = createSeoMetadata({
-  title: "Sign Up Free: Build Conversational Forms | Replyform",
+  title: "Sign Up Free: Build Conversational Forms | ReplyForm",
   description:
-    "Create your free Replyform account in minutes. Build forms with no credit card required.",
+    "Create your free ReplyForm account in minutes. Build forms with no credit card required.",
   path: "/signup",
 });
 
 /** Terms of Service Page Metadata */
 export const termsMetadata: Metadata = createSeoMetadata({
-  title: "Terms of Service | Replyform",
-  description: "Read the Terms of Service governing your use of Replyform's form builder.",
+  title: "Terms of Service | ReplyForm",
+  description: "Read the Terms of Service governing your use of ReplyForm's form builder.",
   path: "/terms",
 });
 
 /** Privacy Policy Page Metadata */
 export const privacyMetadata: Metadata = createSeoMetadata({
-  title: "Privacy Policy | Replyform",
+  title: "Privacy Policy | ReplyForm",
   description:
-    "Read Replyform's Privacy Policy regarding data protection, response storage, and privacy rights.",
+    "Read ReplyForm's Privacy Policy regarding data protection, response storage, and privacy rights.",
   path: "/privacy",
 });
 
@@ -231,10 +231,10 @@ export function getPublicFormMetadata(
   formDescription?: string | null,
   slugOrId?: string,
 ): Metadata {
-  const displayTitle = formTitle ? `${formTitle} • Replyform` : "Online Form • Replyform";
+  const displayTitle = formTitle ? `${formTitle} • ReplyForm` : "Online Form • ReplyForm";
   const displayDesc =
     formDescription ||
-    "Complete this conversational form on Replyform. Quick, responsive, and mobile-friendly.";
+    "Complete this conversational form on ReplyForm. Quick, responsive, and mobile-friendly.";
   const path = slugOrId ? `/form/${slugOrId}` : "";
 
   return createSeoMetadata({

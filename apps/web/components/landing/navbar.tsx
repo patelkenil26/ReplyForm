@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { IconMenu2 } from "@tabler/icons-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "~/components/ui/sheet";
-import { ReplyformLogo } from "~/components/brand/replyform-logo";
+import { ReplyFormLogo } from "~/components/brand/replyform-logo";
 import { ButtonLink } from "~/components/marketing/primitives";
 import { useUser } from "~/hooks/api/auth";
 import { cn } from "~/lib/utils";
@@ -27,8 +27,8 @@ export function LandingNavbar() {
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-lg">
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link href="/" className="flex items-center gap-2.5">
-          <ReplyformLogo size={32} priority />
-          <span className="text-lg font-semibold tracking-tight">Replyform</span>
+          <ReplyFormLogo size={32} priority />
+          <span className="text-lg font-semibold tracking-tight">ReplyForm</span>
         </Link>
 
         <nav className="hidden items-center gap-8 text-sm font-medium md:flex">

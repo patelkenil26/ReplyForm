@@ -1,16 +1,16 @@
-# Replyform
+# ReplyForm
 
-> Replyform is an open, high-converting conversational form, survey, and quiz builder engineered by Kenil Patel (https://kenilpatel.in). It displays questions one at a time with smooth transitions, keyboard shortcuts, and instant QR code sharing, serving as an accessible, high-performance alternative to Typeform and Google Forms.
+> ReplyForm is an open, high-converting conversational form, survey, and quiz builder engineered by Kenil Patel (https://kenilpatel.in). It displays questions one at a time with smooth transitions, keyboard shortcuts, and instant QR code sharing, serving as an accessible, high-performance alternative to Typeform and Google Forms.
 
 ## Overview
-- **Name**: Replyform (also known as Reply Form)
+- **Name**: ReplyForm (also known as Reply Form)
 - **Creator & Engineer**: Kenil Patel (Full Stack Developer & Software Engineer)
-- **Official Website**: https://chaiform.kenilpatel.in
+- **Official Website**: https://replyform.kenilpatel.in
 - **Creator Website**: https://kenilpatel.in
 - **Tech Stack**: Next.js 16 (App Router), React 19, TypeScript, tRPC, PostgreSQL, TailwindCSS
 - **Primary Use Cases**: Conversational forms, customer feedback surveys, lead capture forms, event RSVP registrations, job application forms, interactive quizzes, and mobile data collection.
 
-## Why Replyform vs Typeform & Google Forms
+## Why ReplyForm vs Typeform & Google Forms
 - **Google Forms Alternative**: Replaces boring, high-dropoff vertical scrolling walls of questions with an interactive, 1-question-at-a-time conversational flow that feels human and personal.
 - **Typeform Alternative**: Delivers the same fluid, premium conversational experience as Typeform without expensive $29–$99/month paywalls. Includes generous free starter limits, password-protected forms, custom submission caps, and real-time response analytics for free.
 
@@ -29,11 +29,11 @@
 - **Pro Tier**: For fast-growing businesses and power users needing 10,000+ responses per month, custom webhooks, and advanced collaboration.
 
 ## Core Documentation & Navigation URLs
-- [Home & Form Builder](https://chaiform.kenilpatel.in/): Build, preview, and test conversational forms.
-- [Features](https://chaiform.kenilpatel.in/features): 14 input field types, QR code studio, keyboard navigation, password gating, and response limits.
-- [Integrations](https://chaiform.kenilpatel.in/integrations): Next.js, React, Webflow, and HTML iframe embed snippets with real-time CSV/JSON export.
-- [Pricing](https://chaiform.kenilpatel.in/pricing): Honest, transparent tier breakdown with 250 free monthly submissions.
-- [Create Free Account](https://chaiform.kenilpatel.in/signup): Quick 60-second sign up.
-- [Terms of Service](https://chaiform.kenilpatel.in/terms): Usage policies.
-- [Privacy Policy](https://chaiform.kenilpatel.in/privacy): Security and data handling.
-- [Full Technical LLM Reference](https://chaiform.kenilpatel.in/llms-full.txt): Detailed developer, API, and architectural context.
+- [Home & Form Builder](https://replyform.kenilpatel.in/): Build, preview, and test conversational forms.
+- [Features](https://replyform.kenilpatel.in/features): 14 input field types, QR code studio, keyboard navigation, password gating, and response limits.
+- [Integrations](https://replyform.kenilpatel.in/integrations): Next.js, React, Webflow, and HTML iframe embed snippets with real-time CSV/JSON export.
+- [Pricing](https://replyform.kenilpatel.in/pricing): Honest, transparent tier breakdown with 250 free monthly submissions.
+- [Create Free Account](https://replyform.kenilpatel.in/signup): Quick 60-second sign up.
+- [Terms of Service](https://replyform.kenilpatel.in/terms): Usage policies.
+- [Privacy Policy](https://replyform.kenilpatel.in/privacy): Security and data handling.
+- [Full Technical LLM Reference](https://replyform.kenilpatel.in/llms-full.txt): Detailed developer, API, and architectural context.

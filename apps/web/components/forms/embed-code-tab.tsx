@@ -49,24 +49,24 @@ export function EmbedCodeTab({ url, title }: EmbedCodeTabProps) {
   const embedUrl = `${url}?${queryParams.toString()}`;
 
   // Generate clean, production-grade embed snippet with clean multi-line formatting
-  const SCRIPT_TAG = '<script src="https://chaiform.kenilpatel.in/embed.js" async></script>';
+  const SCRIPT_TAG = '<script src="https://replyform.kenilpatel.in/embed.js" async></script>';
   const generatedCode =
     embedMode === "responsive"
-      ? `<!-- Replyform Embed (Fluid & Responsive with Auto-Resize) -->\n<iframe\n  src="${embedUrl}"\n  width="100%"\n  height="${height}"\n  style="border: none; width: 100%; min-height: 480px; overflow: hidden;"\n  allow="camera; microphone; clipboard-write"\n></iframe>\n<script src="https://chaiform.kenilpatel.in/embed.js" async></script>`
+      ? `<!-- ReplyForm Embed (Fluid & Responsive with Auto-Resize) -->\n<iframe\n  src="${embedUrl}"\n  width="100%"\n  height="${height}"\n  style="border: none; width: 100%; min-height: 480px; overflow: hidden;"\n  allow="camera; microphone; clipboard-write"\n></iframe>\n<script src="https://replyform.kenilpatel.in/embed.js" async></script>`
       : embedMode === "popup"
-        ? `<!-- Replyform Popup: any button or link with this attribute opens the form -->
+        ? `<!-- ReplyForm Popup: any button or link with this attribute opens the form -->
 <button data-replyform-popup="${embedUrl}">Open form</button>
 ${SCRIPT_TAG}`
         : embedMode === "floating"
-          ? `<!-- Replyform Floating Button (bottom-right corner of every page) -->
+          ? `<!-- ReplyForm Floating Button (bottom-right corner of every page) -->
 <script
-  src="https://chaiform.kenilpatel.in/embed.js"
+  src="https://replyform.kenilpatel.in/embed.js"
   data-replyform-float="${embedUrl}"
   data-text="Give feedback"
   data-position="right"
   async
 ></script>`
-          : `<!-- Replyform Standard Iframe -->\n<iframe\n  src="${embedUrl}"\n  width="100%"\n  height="${height}"\n  frameborder="0"\n  style="border: none; width: 100%; min-height: 500px;"\n  allow="camera; microphone; clipboard-write"\n></iframe>`;
+          : `<!-- ReplyForm Standard Iframe -->\n<iframe\n  src="${embedUrl}"\n  width="100%"\n  height="${height}"\n  frameborder="0"\n  style="border: none; width: 100%; min-height: 500px;"\n  allow="camera; microphone; clipboard-write"\n></iframe>`;
 
   const handleCopyCode = async () => {
     try {
@@ -91,7 +91,7 @@ ${SCRIPT_TAG}`
             Live Auto-Sync Enabled:{" "}
           </span>
           Paste this snippet once into your website. Whenever you edit questions or settings in
-          Replyform, your live website updates automatically without touching its code again!
+          ReplyForm, your live website updates automatically without touching its code again!
         </div>
       </div>
 

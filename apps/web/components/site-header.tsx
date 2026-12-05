@@ -117,7 +117,7 @@ export function SiteHeader() {
     return (
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbPage className="font-semibold text-foreground">Replyform</BreadcrumbPage>
+          <BreadcrumbPage className="font-semibold text-foreground">ReplyForm</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     );

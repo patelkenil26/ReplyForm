@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { IconArrowLeft } from "@tabler/icons-react";
-import { ReplyformLogo } from "~/components/brand/replyform-logo";
+import { ReplyFormLogo } from "~/components/brand/replyform-logo";
 import { AuthBrandPanel, type AuthBrandPanelProps } from "~/components/auth/auth-brand-panel";
 import { cn } from "~/lib/utils";
 
@@ -45,8 +45,8 @@ export function AuthShell({
         <div aria-hidden className="dot-grid absolute inset-0 -z-10" />
         <div className="flex items-center justify-between gap-3 lg:absolute lg:right-10 lg:top-4">
           <Link href="/" className="inline-flex items-center gap-2 lg:invisible">
-            <ReplyformLogo size={28} priority />
-            <span className="font-semibold">Replyform</span>
+            <ReplyFormLogo size={28} priority />
+            <span className="font-semibold">ReplyForm</span>
           </Link>
           <Link
             href="/"
@@ -95,7 +95,7 @@ export function AuthShell({
         </div>
 
         <p className="auth-legal text-center text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Replyform ·{" "}
+          © {new Date().getFullYear()} ReplyForm ·{" "}
           <Link href="/terms" className="hover:text-foreground">
             Terms
           </Link>{" "}

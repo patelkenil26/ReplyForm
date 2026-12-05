@@ -105,9 +105,9 @@ export function SoftwareAppJsonLd() {
     name: SITE_CONFIG.name,
     alternateName: [
       "Reply Form",
-      "Replyform Builder",
-      "Replyform by Kenil Patel",
-      "Typeform Alternative Replyform",
+      "ReplyForm Builder",
+      "ReplyForm by Kenil Patel",
+      "Typeform Alternative ReplyForm",
     ],
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "Form & Survey Builder",
@@ -182,27 +182,27 @@ export function SoftwareAppJsonLd() {
 export function LandingFaqJsonLd() {
   const faqs = [
     {
-      q: "What is Replyform?",
-      a: "Replyform is a drag-and-drop form and survey builder created by Kenil Patel. You build a form, share it by link, QR code or embed, and review every response in one dashboard. It is a free-to-start alternative to Typeform and Google Forms.",
+      q: "What is ReplyForm?",
+      a: "ReplyForm is a drag-and-drop form and survey builder created by Kenil Patel. You build a form, share it by link, QR code or embed, and review every response in one dashboard. It is a free-to-start alternative to Typeform and Google Forms.",
     },
     {
-      q: "Who created Replyform?",
-      a: "Replyform was created and engineered by full-stack developer Kenil Patel (https://kenilpatel.in). It was built to solve the frustration of expensive form paywalls and clunky user interfaces by offering a modern, accessible conversational form experience.",
+      q: "Who created ReplyForm?",
+      a: "ReplyForm was created and engineered by full-stack developer Kenil Patel (https://kenilpatel.in). It was built to solve the frustration of expensive form paywalls and clunky user interfaces by offering a modern, accessible conversational form experience.",
     },
     {
-      q: "Is Replyform a free alternative to Typeform?",
-      a: "Yes. Replyform offers a 100% free Starter tier with unlimited forms, 14 field types, instant QR codes, and 250 monthly submissions with zero credit card required, making it an ideal modern alternative to Typeform's restrictive $29+/month paywalls and Google Forms' static design.",
+      q: "Is ReplyForm a free alternative to Typeform?",
+      a: "Yes. ReplyForm offers a 100% free Starter tier with unlimited forms, 14 field types, instant QR codes, and 250 monthly submissions with zero credit card required, making it an ideal modern alternative to Typeform's restrictive $29+/month paywalls and Google Forms' static design.",
     },
     {
-      q: "How does Replyform compare to Google Forms and Typeform?",
-      a: "Google Forms is functional but offers limited design control. Typeform has a polished experience but puts many features behind paid plans. Replyform focuses on a clean builder, custom themes, QR codes and simple response exports, and is free to start.",
+      q: "How does ReplyForm compare to Google Forms and Typeform?",
+      a: "Google Forms is functional but offers limited design control. Typeform has a polished experience but puts many features behind paid plans. ReplyForm focuses on a clean builder, custom themes, QR codes and simple response exports, and is free to start.",
     },
     {
       q: "Do respondents need to create an account or sign in?",
       a: "No! Anyone with your form link can view and submit responses instantly on mobile or desktop without any login, signup, or friction.",
     },
     {
-      q: "Can I embed Replyform on my own website or blog?",
+      q: "Can I embed ReplyForm on my own website or blog?",
       a: "Yes! Every form generates a 1-line responsive iframe snippet that works seamlessly across Webflow, WordPress, Framer, Next.js, Shopify, or plain HTML websites.",
     },
     {
@@ -243,7 +243,7 @@ export function WebSiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE_CONFIG.name,
-    alternateName: ["Replyform Builder", "Replyform Kenil Patel"],
+    alternateName: ["ReplyForm Builder", "ReplyForm Kenil Patel"],
     url: SITE_CONFIG.url,
   };
 
@@ -275,7 +275,7 @@ export function PricingProductJsonLd() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: "Replyform Form Builder",
+    name: "ReplyForm Form Builder",
     description:
       "Drag-and-drop form and survey builder with themes, QR codes and a response dashboard.",
     brand: {
@@ -322,7 +322,7 @@ export function TemplatesCollectionJsonLd() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Replyform Form Templates",
+    name: "ReplyForm Form Templates",
     description:
       "Curated collection of form templates for customer feedback, event RSVPs, job applications, and quizzes.",
     url: `${SITE_CONFIG.url}/templates`,

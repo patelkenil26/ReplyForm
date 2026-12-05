@@ -29,6 +29,7 @@ const openApiDocument = generateOpenApiDocument(serverRouter, {
 const allowedOrigins = [
   env.FRONTEND_URL,
   "https://kenilpatel.in",
+  "https://replyform.kenilpatel.in",
   "https://chaiform.kenilpatel.in",
   "http://localhost:3000",
   "http://localhost:3001",

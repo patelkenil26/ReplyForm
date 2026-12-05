@@ -9,7 +9,7 @@ import { CHAIAUTH_THEME_CLASS } from "~/components/auth/chaiauth-theme";
 import { TURNSTILE_SITE_KEY } from "~/lib/chaiauth";
 
 /**
- * Accounts live in ChaiAuth, but the user never sees it: the reset email goes out as Replyform and its
+ * Accounts live in ChaiAuth, but the user never sees it: the reset email goes out as ReplyForm and its
  * link opens our own /reset-password page.
  */
 export function ForgotPasswordForm({ className, ...props }: React.ComponentProps<"div">) {
