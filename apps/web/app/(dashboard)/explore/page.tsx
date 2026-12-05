@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import { PageHeader } from "~/components/common/page-header";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -89,6 +91,14 @@ const TEMPLATE_CATEGORIES: CategoryDefinition[] = [
 ];
 
 export default function DashboardExplorePage() {
+  return (
+    <Feature name="publicTemplates" redirectTo="/dashboard">
+      <TemplatesGallery />
+    </Feature>
+  );
+}
+
+function TemplatesGallery() {
   const router = useRouter();
   const { user } = useUser();
   const { forms } = useListForms();
@@ -199,12 +209,14 @@ export default function DashboardExplorePage() {
         title="Templates"
         description="Preview a ready-made form, then make it yours in one click."
         actions={
-          <Button asChild className={`h-11 gap-1.5 px-6 text-sm ${landingTheme.primaryButton}`}>
-            <Link href="/forms?new=1">
-              <IconPlus className="size-4" />
-              Start from blank
-            </Link>
-          </Button>
+          <Feature name="formCreation">
+            <Button asChild className={`h-11 gap-1.5 px-6 text-sm ${landingTheme.primaryButton}`}>
+              <Link href="/forms?new=1">
+                <IconPlus className="size-4" />
+                Start from blank
+              </Link>
+            </Button>
+          </Feature>
         }
       />
 

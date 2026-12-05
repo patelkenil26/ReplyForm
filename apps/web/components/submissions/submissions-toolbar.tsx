@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import { useEffect, useRef } from "react";
 import {
   IconSearch,
@@ -172,52 +174,58 @@ export function SubmissionsToolbar({
             )}
 
             {/* Export Dropdown (CSV / JSON) */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={filteredCount === 0}
-                  className={`h-8 px-3 text-xs gap-1.5 rounded-full cursor-pointer`}
-                  title="Export filtered submissions to file"
-                >
-                  <IconDownload className="size-3.5" />
-                  <span className="hidden sm:inline">Export</span>
-                  <IconChevronDown className="size-3 text-muted-foreground" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="end"
-                className="w-52 p-1.5 rounded-xl border border-border/70 bg-card"
-              >
-                <DropdownMenuItem
-                  onClick={onExportCsv}
-                  className="text-xs flex items-center gap-2 cursor-pointer py-2 rounded-lg"
-                >
-                  <IconFileSpreadsheet className="size-4 text-emerald-700 dark:text-emerald-400" />
-                  <div className="flex flex-col">
-                    <span className="font-semibold text-foreground">Export as CSV</span>
-                    <span className="text-[10px] text-muted-foreground">
-                      Excel, Google Sheets, Airtable
-                    </span>
-                  </div>
-                </DropdownMenuItem>
-                {onExportJson && (
-                  <DropdownMenuItem
-                    onClick={onExportJson}
-                    className="text-xs flex items-center gap-2 cursor-pointer py-2 rounded-lg"
+            <Feature name={["csvExport", "jsonExport"]}>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={filteredCount === 0}
+                    className={`h-8 px-3 text-xs gap-1.5 rounded-full cursor-pointer`}
+                    title="Export filtered submissions to file"
                   >
-                    <IconFileCode className="size-4 text-foreground" />
-                    <div className="flex flex-col">
-                      <span className="font-semibold text-foreground">Export as JSON</span>
-                      <span className="text-[10px] text-muted-foreground">
-                        Formatted structured payload
-                      </span>
-                    </div>
-                  </DropdownMenuItem>
-                )}
-              </DropdownMenuContent>
-            </DropdownMenu>
+                    <IconDownload className="size-3.5" />
+                    <span className="hidden sm:inline">Export</span>
+                    <IconChevronDown className="size-3 text-muted-foreground" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="end"
+                  className="w-52 p-1.5 rounded-xl border border-border/70 bg-card"
+                >
+                  <Feature name="csvExport">
+                    <DropdownMenuItem
+                      onClick={onExportCsv}
+                      className="text-xs flex items-center gap-2 cursor-pointer py-2 rounded-lg"
+                    >
+                      <IconFileSpreadsheet className="size-4 text-emerald-700 dark:text-emerald-400" />
+                      <div className="flex flex-col">
+                        <span className="font-semibold text-foreground">Export as CSV</span>
+                        <span className="text-[10px] text-muted-foreground">
+                          Excel, Google Sheets, Airtable
+                        </span>
+                      </div>
+                    </DropdownMenuItem>
+                  </Feature>
+                  {onExportJson && (
+                    <Feature name="jsonExport">
+                      <DropdownMenuItem
+                        onClick={onExportJson}
+                        className="text-xs flex items-center gap-2 cursor-pointer py-2 rounded-lg"
+                      >
+                        <IconFileCode className="size-4 text-foreground" />
+                        <div className="flex flex-col">
+                          <span className="font-semibold text-foreground">Export as JSON</span>
+                          <span className="text-[10px] text-muted-foreground">
+                            Formatted structured payload
+                          </span>
+                        </div>
+                      </DropdownMenuItem>
+                    </Feature>
+                  )}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </Feature>
           </div>
         </div>
       </div>

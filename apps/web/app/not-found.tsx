@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -58,16 +60,18 @@ export default function NotFound() {
             </Link>
           </Button>
 
-          <Button
-            asChild
-            variant="outline"
-            className="h-11 w-full gap-2 rounded-full border-0 bg-secondary px-6 font-semibold hover:bg-secondary/70 sm:w-auto"
-          >
-            <Link href="/explore">
-              <IconCompass className="size-4" />
-              <span>Templates</span>
-            </Link>
-          </Button>
+          <Feature name="publicTemplates">
+            <Button
+              asChild
+              variant="outline"
+              className="h-11 w-full gap-2 rounded-full border-0 bg-secondary px-6 font-semibold hover:bg-secondary/70 sm:w-auto"
+            >
+              <Link href="/explore">
+                <IconCompass className="size-4" />
+                <span>Templates</span>
+              </Link>
+            </Button>
+          </Feature>
         </div>
 
         {/* Secondary Back Action */}

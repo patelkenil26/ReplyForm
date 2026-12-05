@@ -1,3 +1,4 @@
+import { Feature } from "~/components/common/feature";
 import { TemplatesView } from "~/components/templates/templates-view";
 
 import { templatesMetadata, BreadcrumbJsonLd, TemplatesCollectionJsonLd } from "~/seo";
@@ -14,7 +15,9 @@ export default function PublicTemplatesPage() {
         ]}
       />
       <TemplatesCollectionJsonLd />
-      <TemplatesView />
+      <Feature name="publicTemplates" redirectTo="/">
+        <TemplatesView />
+      </Feature>
     </>
   );
 }

@@ -1,5 +1,9 @@
 "use client";
 
+import { useFeatures } from "~/hooks/api/features";
+
+import { Feature } from "~/components/common/feature";
+
 import { useEffect, useState } from "react";
 import {
   IconAdjustmentsHorizontal,
@@ -96,7 +100,19 @@ export function FormSettingsDialog({
   onSave,
   isSaving,
 }: FormSettingsDialogProps) {
-  const [activeTab, setActiveTab] = useState<"experience" | "access" | "limits">("experience");
+  const [selectedTab, setActiveTab] = useState<"experience" | "access" | "limits">("experience");
+  const isOn = useFeatures();
+  const tabs = (
+    [
+      ["experience", ["submitButtonText", "welcomeScreen", "thankYouScreen"]],
+      ["access", ["passwordProtection", "customSlug"]],
+      ["limits", ["scheduleExpiry", "responseLimit", "hideBranding"]],
+    ] as const
+  )
+    .filter(([, keys]) => keys.some((key) => isOn(key)))
+    .map(([tab]) => tab);
+  // If the chosen tab has nothing left in it, show the first one that does
+  const activeTab = tabs.includes(selectedTab) ? selectedTab : (tabs[0] ?? selectedTab);
 
   // Experience Settings States
   const [submitButtonText, setSubmitButtonText] = useState("Submit");
@@ -298,28 +314,34 @@ export function FormSettingsDialog({
             onValueChange={(val) => setActiveTab(val as "experience" | "access" | "limits")}
             className="w-full"
           >
-            <TabsList className="w-full grid grid-cols-3 bg-muted/70 p-1 rounded-xl">
-              <TabsTrigger
-                value="experience"
-                className="text-xs font-medium gap-1.5 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-2xs rounded-lg"
-              >
-                <IconSparkles className="size-3.5 text-foreground" />
-                <span>Experience</span>
-              </TabsTrigger>
-              <TabsTrigger
-                value="access"
-                className="text-xs font-medium gap-1.5 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-2xs rounded-lg"
-              >
-                <IconShieldLock className="size-3.5 text-blue-500" />
-                <span>Access & URL</span>
-              </TabsTrigger>
-              <TabsTrigger
-                value="limits"
-                className="text-xs font-medium gap-1.5 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-2xs rounded-lg"
-              >
-                <IconClock className="size-3.5 text-amber-500" />
-                <span>Limits & Expiry</span>
-              </TabsTrigger>
+            <TabsList className="w-full flex [&>*]:flex-1 bg-muted/70 p-1 rounded-xl">
+              {tabs.includes("experience") && (
+                <TabsTrigger
+                  value="experience"
+                  className="text-xs font-medium gap-1.5 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-2xs rounded-lg"
+                >
+                  <IconSparkles className="size-3.5 text-foreground" />
+                  <span>Experience</span>
+                </TabsTrigger>
+              )}
+              {tabs.includes("access") && (
+                <TabsTrigger
+                  value="access"
+                  className="text-xs font-medium gap-1.5 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-2xs rounded-lg"
+                >
+                  <IconShieldLock className="size-3.5 text-blue-500" />
+                  <span>Access & URL</span>
+                </TabsTrigger>
+              )}
+              {tabs.includes("limits") && (
+                <TabsTrigger
+                  value="limits"
+                  className="text-xs font-medium gap-1.5 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-2xs rounded-lg"
+                >
+                  <IconClock className="size-3.5 text-amber-500" />
+                  <span>Limits & Expiry</span>
+                </TabsTrigger>
+              )}
             </TabsList>
 
             {/* TAB 1: EXPERIENCE & SCREENS */}
@@ -328,467 +350,491 @@ export function FormSettingsDialog({
               className="space-y-4 pt-3 mt-0 focus-visible:outline-none"
             >
               {/* Feature 1: Custom Submit Button Text */}
-              <div className="flex flex-col gap-3 rounded-xl border border-border/70 p-4 bg-card/60">
-                <div className="flex items-center gap-2">
-                  <div className="size-7 rounded-lg bg-secondary text-foreground flex items-center justify-center">
-                    <IconSend className="size-4" />
-                  </div>
-                  <div>
-                    <Label htmlFor="submit-btn-text" className="text-sm font-semibold">
-                      Submit Button Label
-                    </Label>
-                    <p className="text-xs text-muted-foreground">
-                      Personalize the main button shown at the end of the form.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="space-y-2 pt-1">
-                  <Input
-                    id="submit-btn-text"
-                    value={submitButtonText}
-                    onChange={(e) => setSubmitButtonText(e.target.value)}
-                    placeholder="e.g. Register Now, Send Application"
-                    maxLength={50}
-                    className="text-sm"
-                  />
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[11px] text-muted-foreground mr-1">Presets:</span>
-                    {SUBMIT_TEXT_PRESETS.map((preset) => (
-                      <Badge
-                        key={preset}
-                        variant="outline"
-                        className={`text-[10px] cursor-pointer hover:border-foreground/40 transition ${
-                          submitButtonText === preset
-                            ? "bg-foreground text-background border-foreground"
-                            : "bg-muted/40 text-muted-foreground"
-                        }`}
-                        onClick={() => setSubmitButtonText(preset)}
-                      >
-                        {preset}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Feature 2: Optional Welcome Screen */}
-              <div className="flex flex-col gap-3 rounded-xl border border-border/70 p-4 bg-card/60">
-                <div className="flex items-center justify-between">
-                  <div className="space-y-0.5">
-                    <div className="flex items-center gap-2">
-                      <div className="size-7 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center">
-                        <IconSparkles className="size-4" />
-                      </div>
-                      <div>
-                        <Label
-                          htmlFor="toggle-welcome"
-                          className="text-sm font-semibold cursor-pointer"
-                        >
-                          Welcome / Start Screen
-                        </Label>
-                        <p className="text-xs text-muted-foreground">
-                          Show an introductory cover before respondents start answering questions.
-                        </p>
-                      </div>
+              <Feature name="submitButtonText">
+                <div className="flex flex-col gap-3 rounded-xl border border-border/70 p-4 bg-card/60">
+                  <div className="flex items-center gap-2">
+                    <div className="size-7 rounded-lg bg-secondary text-foreground flex items-center justify-center">
+                      <IconSend className="size-4" />
+                    </div>
+                    <div>
+                      <Label htmlFor="submit-btn-text" className="text-sm font-semibold">
+                        Submit Button Label
+                      </Label>
+                      <p className="text-xs text-muted-foreground">
+                        Personalize the main button shown at the end of the form.
+                      </p>
                     </div>
                   </div>
-                  <Switch
-                    id="toggle-welcome"
-                    checked={showWelcomeScreen}
-                    onCheckedChange={setShowWelcomeScreen}
-                  />
-                </div>
 
-                {showWelcomeScreen && (
-                  <div className="pt-3 border-t border-border/50 space-y-3 animate-in fade-in duration-200">
+                  <div className="space-y-2 pt-1">
+                    <Input
+                      id="submit-btn-text"
+                      value={submitButtonText}
+                      onChange={(e) => setSubmitButtonText(e.target.value)}
+                      placeholder="e.g. Register Now, Send Application"
+                      maxLength={50}
+                      className="text-sm"
+                    />
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="text-[11px] text-muted-foreground mr-1">Presets:</span>
+                      {SUBMIT_TEXT_PRESETS.map((preset) => (
+                        <Badge
+                          key={preset}
+                          variant="outline"
+                          className={`text-[10px] cursor-pointer hover:border-foreground/40 transition ${
+                            submitButtonText === preset
+                              ? "bg-foreground text-background border-foreground"
+                              : "bg-muted/40 text-muted-foreground"
+                          }`}
+                          onClick={() => setSubmitButtonText(preset)}
+                        >
+                          {preset}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </Feature>
+
+              {/* Feature 2: Optional Welcome Screen */}
+              <Feature name="welcomeScreen">
+                <div className="flex flex-col gap-3 rounded-xl border border-border/70 p-4 bg-card/60">
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-0.5">
+                      <div className="flex items-center gap-2">
+                        <div className="size-7 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center">
+                          <IconSparkles className="size-4" />
+                        </div>
+                        <div>
+                          <Label
+                            htmlFor="toggle-welcome"
+                            className="text-sm font-semibold cursor-pointer"
+                          >
+                            Welcome / Start Screen
+                          </Label>
+                          <p className="text-xs text-muted-foreground">
+                            Show an introductory cover before respondents start answering questions.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <Switch
+                      id="toggle-welcome"
+                      checked={showWelcomeScreen}
+                      onCheckedChange={setShowWelcomeScreen}
+                    />
+                  </div>
+
+                  {showWelcomeScreen && (
+                    <div className="pt-3 border-t border-border/50 space-y-3 animate-in fade-in duration-200">
+                      <div className="space-y-1.5">
+                        <FieldLabel htmlFor="welcome-title">Cover Title (Optional)</FieldLabel>
+                        <Input
+                          id="welcome-title"
+                          value={welcomeTitle}
+                          onChange={(e) => setWelcomeTitle(e.target.value)}
+                          placeholder="Leave blank to use form title"
+                          maxLength={255}
+                          className="text-sm"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <FieldLabel htmlFor="welcome-desc">Cover Description (Optional)</FieldLabel>
+                        <Textarea
+                          id="welcome-desc"
+                          value={welcomeDescription}
+                          onChange={(e) => setWelcomeDescription(e.target.value)}
+                          placeholder="Provide helpful context, instructions, or what respondents should expect..."
+                          rows={2}
+                          className="text-sm resize-none"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="space-y-1.5">
+                          <FieldLabel htmlFor="welcome-btn">Start Button Text</FieldLabel>
+                          <Input
+                            id="welcome-btn"
+                            value={welcomeButtonText}
+                            onChange={(e) => setWelcomeButtonText(e.target.value)}
+                            placeholder="e.g. Start Form, Begin"
+                            maxLength={50}
+                            className="text-sm"
+                          />
+                        </div>
+                        <div className="space-y-1.5">
+                          <FieldLabel htmlFor="welcome-time">Estimated Time Badge</FieldLabel>
+                          <Input
+                            id="welcome-time"
+                            value={estimatedTime}
+                            onChange={(e) => setEstimatedTime(e.target.value)}
+                            placeholder="e.g. Takes 2 mins"
+                            maxLength={50}
+                            className="text-sm"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </Feature>
+
+              {/* Feature 3: Customizable Thank You / Completion Screen */}
+              <Feature name="thankYouScreen">
+                <div className="flex flex-col gap-3 rounded-xl border border-border/70 p-4 bg-card/60">
+                  <div className="flex items-center gap-2">
+                    <div className="size-7 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+                      <IconCheck className="size-4" />
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-semibold">Thank You / Completion Screen</h4>
+                      <p className="text-xs text-muted-foreground">
+                        Customize message, CTA button, and auto-redirect after response submission.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 pt-2">
                     <div className="space-y-1.5">
-                      <FieldLabel htmlFor="welcome-title">Cover Title (Optional)</FieldLabel>
+                      <FieldLabel htmlFor="thankyou-title">Success Title</FieldLabel>
                       <Input
-                        id="welcome-title"
-                        value={welcomeTitle}
-                        onChange={(e) => setWelcomeTitle(e.target.value)}
-                        placeholder="Leave blank to use form title"
+                        id="thankyou-title"
+                        value={thankYouTitle}
+                        onChange={(e) => setThankYouTitle(e.target.value)}
+                        placeholder="e.g. Aapka response mil gaya!"
                         maxLength={255}
                         className="text-sm"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <FieldLabel htmlFor="welcome-desc">Cover Description (Optional)</FieldLabel>
+                      <FieldLabel htmlFor="thankyou-desc">Success Description</FieldLabel>
                       <Textarea
-                        id="welcome-desc"
-                        value={welcomeDescription}
-                        onChange={(e) => setWelcomeDescription(e.target.value)}
-                        placeholder="Provide helpful context, instructions, or what respondents should expect..."
+                        id="thankyou-desc"
+                        value={thankYouDescription}
+                        onChange={(e) => setThankYouDescription(e.target.value)}
+                        placeholder="e.g. Hum 24 ghante me aapse contact karenge ya email bhejenge."
                         rows={2}
                         className="text-sm resize-none"
                       />
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div className="space-y-1.5">
-                        <FieldLabel htmlFor="welcome-btn">Start Button Text</FieldLabel>
-                        <Input
-                          id="welcome-btn"
-                          value={welcomeButtonText}
-                          onChange={(e) => setWelcomeButtonText(e.target.value)}
-                          placeholder="e.g. Start Form, Begin"
-                          maxLength={50}
-                          className="text-sm"
+                    {/* Sub-feature: Action button on Thank You screen */}
+                    <div className="p-3 rounded-lg border border-border/50 bg-background/60 space-y-2.5">
+                      <div className="flex items-center justify-between">
+                        <div className="space-y-0.5">
+                          <Label
+                            htmlFor="toggle-ty-btn"
+                            className="text-xs font-semibold cursor-pointer"
+                          >
+                            Custom Call-to-Action Button
+                          </Label>
+                          <p className="text-[11px] text-muted-foreground">
+                            Direct respondents to your website, WhatsApp, or community group.
+                          </p>
+                        </div>
+                        <Switch
+                          id="toggle-ty-btn"
+                          checked={hasThankYouButton}
+                          onCheckedChange={setHasThankYouButton}
                         />
                       </div>
-                      <div className="space-y-1.5">
-                        <FieldLabel htmlFor="welcome-time">Estimated Time Badge</FieldLabel>
-                        <Input
-                          id="welcome-time"
-                          value={estimatedTime}
-                          onChange={(e) => setEstimatedTime(e.target.value)}
-                          placeholder="e.g. Takes 2 mins"
-                          maxLength={50}
-                          className="text-sm"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
 
-              {/* Feature 3: Customizable Thank You / Completion Screen */}
-              <div className="flex flex-col gap-3 rounded-xl border border-border/70 p-4 bg-card/60">
-                <div className="flex items-center gap-2">
-                  <div className="size-7 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
-                    <IconCheck className="size-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-semibold">Thank You / Completion Screen</h4>
-                    <p className="text-xs text-muted-foreground">
-                      Customize message, CTA button, and auto-redirect after response submission.
-                    </p>
+                      {hasThankYouButton && (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 animate-in fade-in duration-150">
+                          <Input
+                            value={thankYouButtonText}
+                            onChange={(e) => setThankYouButtonText(e.target.value)}
+                            placeholder="Button Label (e.g. Visit Website)"
+                            maxLength={50}
+                            className="text-xs"
+                            required={hasThankYouButton}
+                          />
+                          <Input
+                            type="url"
+                            value={thankYouButtonUrl}
+                            onChange={(e) => setThankYouButtonUrl(e.target.value)}
+                            placeholder="Destination URL (https://...)"
+                            className="text-xs"
+                            required={hasThankYouButton}
+                          />
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Sub-feature: Auto-Redirect URL */}
+                    <div className="p-3 rounded-lg border border-border/50 bg-background/60 space-y-2.5">
+                      <div className="flex items-center justify-between">
+                        <div className="space-y-0.5">
+                          <Label
+                            htmlFor="toggle-redirect"
+                            className="text-xs font-semibold cursor-pointer flex items-center gap-1.5"
+                          >
+                            <IconHourglass className="size-3 text-amber-500" />
+                            Auto-Redirect after Submission
+                          </Label>
+                          <p className="text-[11px] text-muted-foreground">
+                            Automatically navigate respondent to a specific URL after 3 seconds.
+                          </p>
+                        </div>
+                        <Switch
+                          id="toggle-redirect"
+                          checked={hasAutoRedirect}
+                          onCheckedChange={setHasAutoRedirect}
+                        />
+                      </div>
+
+                      {hasAutoRedirect && (
+                        <div className="pt-1 animate-in fade-in duration-150">
+                          <Input
+                            type="url"
+                            value={autoRedirectUrl}
+                            onChange={(e) => setAutoRedirectUrl(e.target.value)}
+                            placeholder="https://yoursite.com/welcome-next"
+                            className="text-xs"
+                            required={hasAutoRedirect}
+                          />
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
-
-                <div className="space-y-3 pt-2">
-                  <div className="space-y-1.5">
-                    <FieldLabel htmlFor="thankyou-title">Success Title</FieldLabel>
-                    <Input
-                      id="thankyou-title"
-                      value={thankYouTitle}
-                      onChange={(e) => setThankYouTitle(e.target.value)}
-                      placeholder="e.g. Aapka response mil gaya!"
-                      maxLength={255}
-                      className="text-sm"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <FieldLabel htmlFor="thankyou-desc">Success Description</FieldLabel>
-                    <Textarea
-                      id="thankyou-desc"
-                      value={thankYouDescription}
-                      onChange={(e) => setThankYouDescription(e.target.value)}
-                      placeholder="e.g. Hum 24 ghante me aapse contact karenge ya email bhejenge."
-                      rows={2}
-                      className="text-sm resize-none"
-                    />
-                  </div>
-
-                  {/* Sub-feature: Action button on Thank You screen */}
-                  <div className="p-3 rounded-lg border border-border/50 bg-background/60 space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <div className="space-y-0.5">
-                        <Label
-                          htmlFor="toggle-ty-btn"
-                          className="text-xs font-semibold cursor-pointer"
-                        >
-                          Custom Call-to-Action Button
-                        </Label>
-                        <p className="text-[11px] text-muted-foreground">
-                          Direct respondents to your website, WhatsApp, or community group.
-                        </p>
-                      </div>
-                      <Switch
-                        id="toggle-ty-btn"
-                        checked={hasThankYouButton}
-                        onCheckedChange={setHasThankYouButton}
-                      />
-                    </div>
-
-                    {hasThankYouButton && (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 animate-in fade-in duration-150">
-                        <Input
-                          value={thankYouButtonText}
-                          onChange={(e) => setThankYouButtonText(e.target.value)}
-                          placeholder="Button Label (e.g. Visit Website)"
-                          maxLength={50}
-                          className="text-xs"
-                          required={hasThankYouButton}
-                        />
-                        <Input
-                          type="url"
-                          value={thankYouButtonUrl}
-                          onChange={(e) => setThankYouButtonUrl(e.target.value)}
-                          placeholder="Destination URL (https://...)"
-                          className="text-xs"
-                          required={hasThankYouButton}
-                        />
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Sub-feature: Auto-Redirect URL */}
-                  <div className="p-3 rounded-lg border border-border/50 bg-background/60 space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <div className="space-y-0.5">
-                        <Label
-                          htmlFor="toggle-redirect"
-                          className="text-xs font-semibold cursor-pointer flex items-center gap-1.5"
-                        >
-                          <IconHourglass className="size-3 text-amber-500" />
-                          Auto-Redirect after Submission
-                        </Label>
-                        <p className="text-[11px] text-muted-foreground">
-                          Automatically navigate respondent to a specific URL after 3 seconds.
-                        </p>
-                      </div>
-                      <Switch
-                        id="toggle-redirect"
-                        checked={hasAutoRedirect}
-                        onCheckedChange={setHasAutoRedirect}
-                      />
-                    </div>
-
-                    {hasAutoRedirect && (
-                      <div className="pt-1 animate-in fade-in duration-150">
-                        <Input
-                          type="url"
-                          value={autoRedirectUrl}
-                          onChange={(e) => setAutoRedirectUrl(e.target.value)}
-                          placeholder="https://yoursite.com/welcome-next"
-                          className="text-xs"
-                          required={hasAutoRedirect}
-                        />
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
+              </Feature>
             </TabsContent>
 
             {/* TAB 2: ACCESS & SECURITY */}
             <TabsContent value="access" className="space-y-4 pt-3 mt-0 focus-visible:outline-none">
               {/* Password Protection Section */}
-              <div className="flex flex-col gap-3 rounded-xl border border-border/70 p-4 bg-card/60">
-                <div className="flex items-center justify-between">
-                  <div className="space-y-0.5">
-                    <div className="flex items-center gap-1.5">
-                      <IconLock className="size-3.5 text-foreground" />
-                      <Label
-                        htmlFor="toggle-password"
-                        className="text-sm font-medium cursor-pointer"
-                      >
-                        Password Protection
-                      </Label>
+              <Feature name="passwordProtection">
+                <div className="flex flex-col gap-3 rounded-xl border border-border/70 p-4 bg-card/60">
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-0.5">
+                      <div className="flex items-center gap-1.5">
+                        <IconLock className="size-3.5 text-foreground" />
+                        <Label
+                          htmlFor="toggle-password"
+                          className="text-sm font-medium cursor-pointer"
+                        >
+                          Password Protection
+                        </Label>
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        Lock form behind an access password
+                      </p>
                     </div>
-                    <p className="text-xs text-muted-foreground">
-                      Lock form behind an access password
-                    </p>
+                    <Switch
+                      id="toggle-password"
+                      checked={hasPassword}
+                      onCheckedChange={setHasPassword}
+                    />
                   </div>
-                  <Switch
-                    id="toggle-password"
-                    checked={hasPassword}
-                    onCheckedChange={setHasPassword}
-                  />
-                </div>
 
-                {hasPassword && (
-                  <div className="pt-2 space-y-1.5">
-                    <FieldLabel htmlFor="form-password">
-                      {form.isPasswordProtected ? "Update Access Password" : "Set Access Password"}
-                    </FieldLabel>
-                    <div className="relative flex items-center">
-                      <Input
-                        id="form-password"
-                        type={showPassword ? "text" : "password"}
-                        placeholder={
-                          form.isPasswordProtected
-                            ? "•••••••• (Leave blank to keep unchanged)"
-                            : "Enter access password"
-                        }
-                        maxLength={50}
-                        value={passwordValue}
-                        onChange={(e) => setPasswordValue(e.target.value)}
-                        className="text-sm pr-16"
-                        required={hasPassword && !form.isPasswordProtected}
-                      />
-                      {passwordValue.length > 0 && (
-                        <CharacterCounter
-                          current={passwordValue.length}
-                          max={50}
-                          className="absolute right-9 top-1/2 -translate-y-1/2 pointer-events-none"
+                  {hasPassword && (
+                    <div className="pt-2 space-y-1.5">
+                      <FieldLabel htmlFor="form-password">
+                        {form.isPasswordProtected
+                          ? "Update Access Password"
+                          : "Set Access Password"}
+                      </FieldLabel>
+                      <div className="relative flex items-center">
+                        <Input
+                          id="form-password"
+                          type={showPassword ? "text" : "password"}
+                          placeholder={
+                            form.isPasswordProtected
+                              ? "•••••••• (Leave blank to keep unchanged)"
+                              : "Enter access password"
+                          }
+                          maxLength={50}
+                          value={passwordValue}
+                          onChange={(e) => setPasswordValue(e.target.value)}
+                          className="text-sm pr-16"
+                          required={hasPassword && !form.isPasswordProtected}
                         />
-                      )}
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        className="absolute right-1 size-7 text-muted-foreground hover:text-foreground cursor-pointer"
-                        onClick={() => setShowPassword(!showPassword)}
-                        tabIndex={-1}
-                      >
-                        {showPassword ? (
-                          <IconEyeOff className="size-4" />
-                        ) : (
-                          <IconEye className="size-4" />
+                        {passwordValue.length > 0 && (
+                          <CharacterCounter
+                            current={passwordValue.length}
+                            max={50}
+                            className="absolute right-9 top-1/2 -translate-y-1/2 pointer-events-none"
+                          />
                         )}
-                        <span className="sr-only">Toggle password visibility</span>
-                      </Button>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          className="absolute right-1 size-7 text-muted-foreground hover:text-foreground cursor-pointer"
+                          onClick={() => setShowPassword(!showPassword)}
+                          tabIndex={-1}
+                        >
+                          {showPassword ? (
+                            <IconEyeOff className="size-4" />
+                          ) : (
+                            <IconEye className="size-4" />
+                          )}
+                          <span className="sr-only">Toggle password visibility</span>
+                        </Button>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground">
+                        Respondents must enter this password to view and submit the form.
+                      </p>
                     </div>
-                    <p className="text-[11px] text-muted-foreground">
-                      Respondents must enter this password to view and submit the form.
-                    </p>
-                  </div>
-                )}
-              </div>
+                  )}
+                </div>
+              </Feature>
 
               {/* Custom Slug / Clean URL Section */}
-              <div className="flex flex-col gap-3 rounded-xl border border-border/70 p-4 bg-card/60">
-                <div className="flex items-center justify-between">
-                  <div className="space-y-0.5">
-                    <div className="flex items-center gap-1.5">
-                      <IconLink className="size-3.5 text-blue-500" />
-                      <Label htmlFor="toggle-slug" className="text-sm font-medium cursor-pointer">
-                        Custom Clean URL
-                      </Label>
+              <Feature name="customSlug">
+                <div className="flex flex-col gap-3 rounded-xl border border-border/70 p-4 bg-card/60">
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-0.5">
+                      <div className="flex items-center gap-1.5">
+                        <IconLink className="size-3.5 text-blue-500" />
+                        <Label htmlFor="toggle-slug" className="text-sm font-medium cursor-pointer">
+                          Custom Clean URL
+                        </Label>
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        Personalize the public link with a short slug
+                      </p>
                     </div>
-                    <p className="text-xs text-muted-foreground">
-                      Personalize the public link with a short slug
-                    </p>
+                    <Switch id="toggle-slug" checked={hasSlug} onCheckedChange={setHasSlug} />
                   </div>
-                  <Switch id="toggle-slug" checked={hasSlug} onCheckedChange={setHasSlug} />
-                </div>
 
-                {hasSlug && (
-                  <div className="pt-2 space-y-1.5">
-                    <FieldLabel htmlFor="custom-slug">Public URL Slug</FieldLabel>
-                    <div className="flex items-center rounded-lg border border-border/70 bg-muted/40 px-3 focus-within:ring-1 focus-within:ring-brand/50">
-                      <span className="text-xs text-muted-foreground font-mono select-none">
-                        /form/
-                      </span>
-                      <input
-                        id="custom-slug"
-                        type="text"
-                        placeholder="my-form-name"
-                        maxLength={60}
-                        value={slugValue}
-                        onChange={(e) => {
-                          const val = e.target.value
-                            .toLowerCase()
-                            .replace(/\s+/g, "-")
-                            .replace(/[^a-z0-9-]/g, "");
-                          setSlugValue(val);
-                        }}
-                        className="w-full bg-transparent px-1.5 py-2 text-xs font-mono outline-hidden text-foreground"
-                        required={hasSlug}
-                      />
-                      <CharacterCounter
-                        current={slugValue.length}
-                        max={60}
-                        className="shrink-0 ml-1"
-                      />
+                  {hasSlug && (
+                    <div className="pt-2 space-y-1.5">
+                      <FieldLabel htmlFor="custom-slug">Public URL Slug</FieldLabel>
+                      <div className="flex items-center rounded-lg border border-border/70 bg-muted/40 px-3 focus-within:ring-1 focus-within:ring-brand/50">
+                        <span className="text-xs text-muted-foreground font-mono select-none">
+                          /form/
+                        </span>
+                        <input
+                          id="custom-slug"
+                          type="text"
+                          placeholder="my-form-name"
+                          maxLength={60}
+                          value={slugValue}
+                          onChange={(e) => {
+                            const val = e.target.value
+                              .toLowerCase()
+                              .replace(/\s+/g, "-")
+                              .replace(/[^a-z0-9-]/g, "");
+                            setSlugValue(val);
+                          }}
+                          className="w-full bg-transparent px-1.5 py-2 text-xs font-mono outline-hidden text-foreground"
+                          required={hasSlug}
+                        />
+                        <CharacterCounter
+                          current={slugValue.length}
+                          max={60}
+                          className="shrink-0 ml-1"
+                        />
+                      </div>
+                      <p className="text-[11px] text-muted-foreground">
+                        Letters, numbers, and hyphens only (min 3 chars).
+                      </p>
                     </div>
-                    <p className="text-[11px] text-muted-foreground">
-                      Letters, numbers, and hyphens only (min 3 chars).
-                    </p>
-                  </div>
-                )}
-              </div>
+                  )}
+                </div>
+              </Feature>
             </TabsContent>
 
             {/* TAB 3: LIMITS & EXPIRATION */}
             <TabsContent value="limits" className="space-y-4 pt-3 mt-0 focus-visible:outline-none">
               {/* Expiry Date Section */}
-              <div className="flex flex-col gap-3 rounded-xl border border-border/70 p-4 bg-card/60">
-                <div className="flex items-center justify-between">
-                  <div className="space-y-0.5">
-                    <div className="flex items-center gap-1.5">
-                      <IconClock className={`size-3.5 ${landingTheme.iconColor}`} />
-                      <Label htmlFor="toggle-expiry" className="text-sm font-medium cursor-pointer">
-                        Schedule Expiration
-                      </Label>
+              <Feature name="scheduleExpiry">
+                <div className="flex flex-col gap-3 rounded-xl border border-border/70 p-4 bg-card/60">
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-0.5">
+                      <div className="flex items-center gap-1.5">
+                        <IconClock className={`size-3.5 ${landingTheme.iconColor}`} />
+                        <Label
+                          htmlFor="toggle-expiry"
+                          className="text-sm font-medium cursor-pointer"
+                        >
+                          Schedule Expiration
+                        </Label>
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        Automatically close form after specific date & time
+                      </p>
                     </div>
-                    <p className="text-xs text-muted-foreground">
-                      Automatically close form after specific date & time
-                    </p>
+                    <Switch id="toggle-expiry" checked={hasExpiry} onCheckedChange={setHasExpiry} />
                   </div>
-                  <Switch id="toggle-expiry" checked={hasExpiry} onCheckedChange={setHasExpiry} />
-                </div>
 
-                {hasExpiry && (
-                  <div className="pt-2">
-                    <FieldLabel htmlFor="expiry-datetime">Close on (Date & Time)</FieldLabel>
-                    <Input
-                      id="expiry-datetime"
-                      type="datetime-local"
-                      value={expiryValue}
-                      onChange={(e) => setExpiryValue(e.target.value)}
-                      className="text-sm"
-                      required={hasExpiry}
-                    />
-                  </div>
-                )}
-              </div>
+                  {hasExpiry && (
+                    <div className="pt-2">
+                      <FieldLabel htmlFor="expiry-datetime">Close on (Date & Time)</FieldLabel>
+                      <Input
+                        id="expiry-datetime"
+                        type="datetime-local"
+                        value={expiryValue}
+                        onChange={(e) => setExpiryValue(e.target.value)}
+                        className="text-sm"
+                        required={hasExpiry}
+                      />
+                    </div>
+                  )}
+                </div>
+              </Feature>
 
               {/* Response Limit Section */}
-              <div className="flex flex-col gap-3 rounded-xl border border-border/70 p-4 bg-card/60">
-                <div className="flex items-center justify-between">
-                  <div className="space-y-0.5">
-                    <div className="flex items-center gap-1.5">
-                      <IconUsers className="size-3.5 text-emerald-500" />
-                      <Label htmlFor="toggle-limit" className="text-sm font-medium cursor-pointer">
-                        Response Cap
-                      </Label>
+              <Feature name="responseLimit">
+                <div className="flex flex-col gap-3 rounded-xl border border-border/70 p-4 bg-card/60">
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-0.5">
+                      <div className="flex items-center gap-1.5">
+                        <IconUsers className="size-3.5 text-emerald-500" />
+                        <Label
+                          htmlFor="toggle-limit"
+                          className="text-sm font-medium cursor-pointer"
+                        >
+                          Response Cap
+                        </Label>
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        Limit maximum number of accepted submissions
+                      </p>
                     </div>
-                    <p className="text-xs text-muted-foreground">
-                      Limit maximum number of accepted submissions
-                    </p>
+                    <Switch id="toggle-limit" checked={hasLimit} onCheckedChange={setHasLimit} />
                   </div>
-                  <Switch id="toggle-limit" checked={hasLimit} onCheckedChange={setHasLimit} />
-                </div>
 
-                {hasLimit && (
-                  <div className="pt-2">
-                    <FieldLabel htmlFor="response-cap">Max Responses</FieldLabel>
-                    <Input
-                      id="response-cap"
-                      type="number"
-                      min="1"
-                      placeholder="e.g. 100"
-                      value={limitValue}
-                      onChange={(e) => setLimitValue(e.target.value)}
-                      className="text-sm"
-                      required={hasLimit}
-                    />
-                  </div>
-                )}
-              </div>
+                  {hasLimit && (
+                    <div className="pt-2">
+                      <FieldLabel htmlFor="response-cap">Max Responses</FieldLabel>
+                      <Input
+                        id="response-cap"
+                        type="number"
+                        min="1"
+                        placeholder="e.g. 100"
+                        value={limitValue}
+                        onChange={(e) => setLimitValue(e.target.value)}
+                        className="text-sm"
+                        required={hasLimit}
+                      />
+                    </div>
+                  )}
+                </div>
+              </Feature>
 
               {/* Branding */}
-              <div className="flex items-center justify-between gap-4 rounded-xl border border-border/70 p-4 bg-card/60">
-                <div className="space-y-0.5">
-                  <Label htmlFor="toggle-branding" className="text-sm font-medium cursor-pointer">
-                    Hide &quot;Powered by ReplyForm&quot;
-                  </Label>
-                  <p className="text-xs text-muted-foreground">
-                    Remove the small ReplyForm credit from the bottom of your form.
-                  </p>
+              <Feature name="hideBranding">
+                <div className="flex items-center justify-between gap-4 rounded-xl border border-border/70 p-4 bg-card/60">
+                  <div className="space-y-0.5">
+                    <Label htmlFor="toggle-branding" className="text-sm font-medium cursor-pointer">
+                      Hide &quot;Powered by ReplyForm&quot;
+                    </Label>
+                    <p className="text-xs text-muted-foreground">
+                      Remove the small ReplyForm credit from the bottom of your form.
+                    </p>
+                  </div>
+                  <Switch
+                    id="toggle-branding"
+                    checked={hideBranding}
+                    onCheckedChange={setHideBranding}
+                  />
                 </div>
-                <Switch
-                  id="toggle-branding"
-                  checked={hideBranding}
-                  onCheckedChange={setHideBranding}
-                />
-              </div>
+              </Feature>
             </TabsContent>
           </Tabs>
 

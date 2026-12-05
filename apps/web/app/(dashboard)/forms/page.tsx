@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import { PageHeader } from "~/components/common/page-header";
 import { Suspense, useMemo, useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -202,13 +204,15 @@ function FormsPageContent() {
           </>
         }
         actions={
-          <Button
-            onClick={handleOpenCreateModal}
-            className={`h-11 cursor-pointer gap-1.5 px-6 text-sm ${landingTheme.primaryButton}`}
-          >
-            <IconPlus className="size-4" />
-            <span>Create form</span>
-          </Button>
+          <Feature name="formCreation">
+            <Button
+              onClick={handleOpenCreateModal}
+              className={`h-11 cursor-pointer gap-1.5 px-6 text-sm ${landingTheme.primaryButton}`}
+            >
+              <IconPlus className="size-4" />
+              <span>Create form</span>
+            </Button>
+          </Feature>
         }
       />
 

@@ -1,5 +1,9 @@
 "use client";
 
+import { useFeatures } from "~/hooks/api/features";
+
+import { Feature } from "~/components/common/feature";
+
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -81,6 +85,7 @@ export function GlobalCommandPalette({
   onOpenChange: setExternalOpen,
   onCreateFormClick,
 }: GlobalCommandPaletteProps) {
+  const isOn = useFeatures();
   const router = useRouter();
   const [internalOpen, setInternalOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -178,7 +183,9 @@ export function GlobalCommandPalette({
       icon: IconInbox,
       keywords: "responses answers results",
     },
-    { label: "Templates", path: "/explore", icon: IconCompass, keywords: "explore gallery" },
+    ...(isOn("publicTemplates")
+      ? [{ label: "Templates", path: "/explore", icon: IconCompass, keywords: "explore gallery" }]
+      : []),
     {
       label: "Settings",
       path: "/settings",
@@ -216,29 +223,35 @@ export function GlobalCommandPalette({
           </CommandEmpty>
 
           {/* Quick action */}
-          <CommandGroup heading="Quick action">
-            <CommandItem
-              value="action create new form"
-              onSelect={handleCreateAction}
-              className={ITEM_CLASS}
-            >
-              <IconTile icon={IconPlus} />
-              <span className="text-sm font-semibold">Create a new form</span>
-              <EnterHint label="Create" />
-            </CommandItem>
-            <CommandItem
-              value="action report an issue problem bug help support feedback"
-              onSelect={() => {
-                handleOpenChange(false);
-                openReportIssue("BUG");
-              }}
-              className={ITEM_CLASS}
-            >
-              <IconTile icon={IconLifebuoy} />
-              <span className="text-sm font-medium">Report an issue or get help</span>
-              <EnterHint label="Open" />
-            </CommandItem>
-          </CommandGroup>
+          <Feature name={["formCreation", "issueReports"]}>
+            <CommandGroup heading="Quick action">
+              <Feature name="formCreation">
+                <CommandItem
+                  value="action create new form"
+                  onSelect={handleCreateAction}
+                  className={ITEM_CLASS}
+                >
+                  <IconTile icon={IconPlus} />
+                  <span className="text-sm font-semibold">Create a new form</span>
+                  <EnterHint label="Create" />
+                </CommandItem>
+              </Feature>
+              <Feature name="issueReports">
+                <CommandItem
+                  value="action report an issue problem bug help support feedback"
+                  onSelect={() => {
+                    handleOpenChange(false);
+                    openReportIssue("BUG");
+                  }}
+                  className={ITEM_CLASS}
+                >
+                  <IconTile icon={IconLifebuoy} />
+                  <span className="text-sm font-medium">Report an issue or get help</span>
+                  <EnterHint label="Open" />
+                </CommandItem>
+              </Feature>
+            </CommandGroup>
+          </Feature>
 
           {/* Your forms */}
           {visibleForms.length > 0 && (
@@ -292,29 +305,31 @@ export function GlobalCommandPalette({
 
           {/* Templates */}
           {visibleTemplates.length > 0 && (
-            <CommandGroup heading="Templates">
-              {visibleTemplates.map((tpl) => (
-                <CommandItem
-                  key={`template-${tpl.id}`}
-                  value={`template ${tpl.title} ${tpl.category ?? ""} ${tpl.description ?? ""}`}
-                  onSelect={() => go(`/explore?q=${encodeURIComponent(tpl.title)}`)}
-                  className={ITEM_CLASS}
-                >
-                  <IconTile icon={IconTemplate} />
-                  <span className="flex min-w-0 flex-col">
-                    <span className="truncate text-sm font-medium text-foreground">
-                      {tpl.title}
-                    </span>
-                    {tpl.description && (
-                      <span className="truncate text-xs text-muted-foreground">
-                        {tpl.description}
+            <Feature name="publicTemplates">
+              <CommandGroup heading="Templates">
+                {visibleTemplates.map((tpl) => (
+                  <CommandItem
+                    key={`template-${tpl.id}`}
+                    value={`template ${tpl.title} ${tpl.category ?? ""} ${tpl.description ?? ""}`}
+                    onSelect={() => go(`/explore?q=${encodeURIComponent(tpl.title)}`)}
+                    className={ITEM_CLASS}
+                  >
+                    <IconTile icon={IconTemplate} />
+                    <span className="flex min-w-0 flex-col">
+                      <span className="truncate text-sm font-medium text-foreground">
+                        {tpl.title}
                       </span>
-                    )}
-                  </span>
-                  <EnterHint label="View" />
-                </CommandItem>
-              ))}
-            </CommandGroup>
+                      {tpl.description && (
+                        <span className="truncate text-xs text-muted-foreground">
+                          {tpl.description}
+                        </span>
+                      )}
+                    </span>
+                    <EnterHint label="View" />
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            </Feature>
           )}
 
           {/* Pages */}

@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import { useState } from "react";
 import { IconCheck, IconCopy } from "@tabler/icons-react";
 import { toast } from "sonner";
@@ -86,9 +88,11 @@ export function IntegrationsView() {
         }
         lead="Share a link, print a code or paste a snippet into your site. Your data leaves as CSV or JSON."
       >
-        <ButtonLink href={user ? "/dashboard" : "/signup"} tone="yellow" arrow>
-          {user ? "Open your dashboard" : "Start free"}
-        </ButtonLink>
+        <Feature name="signups" always={Boolean(user)}>
+          <ButtonLink href={user ? "/dashboard" : "/signup"} tone="yellow" arrow>
+            {user ? "Open your dashboard" : "Start free"}
+          </ButtonLink>
+        </Feature>
       </PageHero>
 
       <section className="ink-section py-24 md:py-28">

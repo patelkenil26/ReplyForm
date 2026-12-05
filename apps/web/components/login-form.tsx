@@ -20,6 +20,7 @@ const CHAIAUTH_ERRORS: Record<string, string> = {
   chaiauth_denied: "ChaiAuth sign-in was cancelled or denied.",
   chaiauth_expired: "Your sign-in attempt expired. Please try again.",
   chaiauth_no_email: "ChaiAuth did not share an email address with us.",
+  signups_closed: "New sign-ups are closed right now. Only existing accounts can sign in.",
 };
 
 type Step = "credentials" | "code" | "mfa";

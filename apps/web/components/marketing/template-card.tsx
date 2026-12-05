@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import { IconLoader2 } from "@tabler/icons-react";
 import { cn } from "~/lib/utils";
 import { getCategoryMeta } from "~/components/templates/template-preview-sheet";
@@ -57,15 +59,17 @@ export function MarketingTemplateCard({
       </p>
 
       <div className="mt-auto flex items-center gap-5 pt-5">
-        <button
-          type="button"
-          onClick={() => onUseTemplate(template.id)}
-          disabled={isCloning}
-          className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-background disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {isCloning && <IconLoader2 className="size-4 animate-spin" />}
-          {isCloning ? "Copying…" : "Use template"}
-        </button>
+        <Feature name="formCreation">
+          <button
+            type="button"
+            onClick={() => onUseTemplate(template.id)}
+            disabled={isCloning}
+            className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-background disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {isCloning && <IconLoader2 className="size-4 animate-spin" />}
+            {isCloning ? "Copying…" : "Use template"}
+          </button>
+        </Feature>
         <button
           type="button"
           onClick={() => onPreview(template)}

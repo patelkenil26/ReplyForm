@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import { useEffect } from "react";
 import { useForm, Controller, type SubmitHandler } from "react-hook-form";
 import { IconWorld, IconLink, IconLoader2, IconClipboardPlus } from "@tabler/icons-react";
@@ -45,7 +47,15 @@ interface CreateFormDialogProps {
   defaultTitle?: string;
 }
 
-export function CreateFormDialog({
+export function CreateFormDialog(props: React.ComponentProps<typeof CreateFormFields>) {
+  return (
+    <Feature name="formCreation">
+      <CreateFormFields {...props} />
+    </Feature>
+  );
+}
+
+function CreateFormFields({
   open,
   onOpenChange,
   onSubmit,

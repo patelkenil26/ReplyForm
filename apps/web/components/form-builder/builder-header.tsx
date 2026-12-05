@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import Link from "next/link";
 import {
   IconArrowLeft,
@@ -198,10 +200,12 @@ export function BuilderHeader({
                 <IconCopy className="size-4 text-muted-foreground" />
                 <span>Copy form link</span>
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={onOpenQr} className="cursor-pointer gap-2 text-sm">
-                <IconCode className="size-4 text-muted-foreground" />
-                <span>Embed code &amp; QR</span>
-              </DropdownMenuItem>
+              <Feature name={["embedCode", "qrCode"]}>
+                <DropdownMenuItem onClick={onOpenQr} className="cursor-pointer gap-2 text-sm">
+                  <IconCode className="size-4 text-muted-foreground" />
+                  <span>Embed code &amp; QR</span>
+                </DropdownMenuItem>
+              </Feature>
               <DropdownMenuItem asChild className="cursor-pointer gap-2 text-sm">
                 <Link href={publicPath} target="_blank">
                   <IconExternalLink className="size-4 text-muted-foreground" />
@@ -294,27 +298,42 @@ export function BuilderHeader({
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={onOpenTheme}
-            className="h-8 text-xs gap-1.5 rounded-full cursor-pointer"
-            title="Colors, background and button style"
-          >
-            <IconPalette className="size-3.5" />
-            <span>Design</span>
-          </Button>
+          <Feature name="formDesign">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={onOpenTheme}
+              className="h-8 text-xs gap-1.5 rounded-full cursor-pointer"
+              title="Colors, background and button style"
+            >
+              <IconPalette className="size-3.5" />
+              <span>Design</span>
+            </Button>
+          </Feature>
 
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={onOpenLimits}
-            className="h-8 text-xs gap-1.5 rounded-full cursor-pointer"
-            title="Custom link, password, response limit and closing date"
+          <Feature
+            name={[
+              "submitButtonText",
+              "welcomeScreen",
+              "thankYouScreen",
+              "passwordProtection",
+              "customSlug",
+              "scheduleExpiry",
+              "responseLimit",
+              "hideBranding",
+            ]}
           >
-            <IconAdjustmentsHorizontal className="size-3.5" />
-            <span>Settings</span>
-          </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={onOpenLimits}
+              className="h-8 text-xs gap-1.5 rounded-full cursor-pointer"
+              title="Custom link, password, response limit and closing date"
+            >
+              <IconAdjustmentsHorizontal className="size-3.5" />
+              <span>Settings</span>
+            </Button>
+          </Feature>
 
           <Select
             value={form?.visibility ?? "UNLISTED"}

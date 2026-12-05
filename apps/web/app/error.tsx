@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import { useEffect } from "react";
 import Link from "next/link";
 import { IconAlertTriangle, IconRefresh, IconHome, IconLayoutDashboard } from "@tabler/icons-react";
@@ -78,12 +80,14 @@ export default function GlobalError({
             <span>Try Again</span>
           </Button>
 
-          <Button asChild variant="outline" className="w-full sm:w-auto gap-2">
-            <Link href="/dashboard">
-              <IconLayoutDashboard className="size-4" />
-              <span>Go to Dashboard</span>
-            </Link>
-          </Button>
+          <Feature name="issueReports">
+            <Button asChild variant="outline" className="w-full sm:w-auto gap-2">
+              <Link href="/dashboard">
+                <IconLayoutDashboard className="size-4" />
+                <span>Go to Dashboard</span>
+              </Link>
+            </Button>
+          </Feature>
         </div>
 
         <p className="text-xs text-muted-foreground">

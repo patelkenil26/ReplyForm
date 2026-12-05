@@ -1,5 +1,9 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
+import { useFeatures } from "~/hooks/api/features";
+
 import { useMemo, useState } from "react";
 import {
   ResponsiveContainer,
@@ -134,6 +138,8 @@ export function FormAnalyticsView({
   }, [fields, submissions]);
 
   // 3. Export to CSV
+  const isOn = useFeatures();
+
   const handleExportCsv = () => {
     if (!submissions || submissions.length === 0) {
       toast.error("No submissions available to export");
@@ -245,31 +251,37 @@ export function FormAnalyticsView({
         </div>
 
         {/* Export Buttons */}
-        <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleExportCsv}
-            disabled={!submissions || submissions.length === 0}
-            className="h-9 gap-1.5 text-xs rounded-xl disabled:opacity-40 disabled:cursor-not-allowed"
-            title="Download formatted CSV spreadsheet"
-          >
-            <IconFileSpreadsheet className="size-4 text-emerald-500" />
-            <span>Export CSV</span>
-          </Button>
+        {(isOn("csvExport") || isOn("jsonExport")) && (
+          <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
+            <Feature name="csvExport">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleExportCsv}
+                disabled={!submissions || submissions.length === 0}
+                className="h-9 gap-1.5 text-xs rounded-xl disabled:opacity-40 disabled:cursor-not-allowed"
+                title="Download formatted CSV spreadsheet"
+              >
+                <IconFileSpreadsheet className="size-4 text-emerald-500" />
+                <span>Export CSV</span>
+              </Button>
+            </Feature>
 
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleExportJson}
-            disabled={!submissions || submissions.length === 0}
-            className="h-9 gap-1.5 text-xs rounded-xl disabled:opacity-40 disabled:cursor-not-allowed"
-            title="Download full JSON dataset"
-          >
-            <IconFileCode className="size-4 text-blue-500" />
-            <span>Export JSON</span>
-          </Button>
-        </div>
+            <Feature name="jsonExport">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleExportJson}
+                disabled={!submissions || submissions.length === 0}
+                className="h-9 gap-1.5 text-xs rounded-xl disabled:opacity-40 disabled:cursor-not-allowed"
+                title="Download full JSON dataset"
+              >
+                <IconFileCode className="size-4 text-blue-500" />
+                <span>Export JSON</span>
+              </Button>
+            </Feature>
+          </div>
+        )}
       </div>
 
       {/* 4 Form-Level Stat Cards */}

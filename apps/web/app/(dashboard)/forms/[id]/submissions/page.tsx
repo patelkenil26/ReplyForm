@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import { use, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -197,15 +199,17 @@ export default function SingleFormSubmissionsPage({ params }: { params: Promise<
             </span>
           </TabsTrigger>
 
-          <TabsTrigger
-            value="analytics"
-            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border border-transparent data-[state=active]:!bg-card data-[state=active]:!text-foreground data-[state=active]:!shadow-xs text-muted-foreground hover:text-foreground"
-          >
-            <IconChartBar
-              className={`size-3.5 text-muted-foreground ${landingTheme.tabActiveIcon} transition-colors`}
-            />
-            <span>Charts</span>
-          </TabsTrigger>
+          <Feature name="analytics">
+            <TabsTrigger
+              value="analytics"
+              className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border border-transparent data-[state=active]:!bg-card data-[state=active]:!text-foreground data-[state=active]:!shadow-xs text-muted-foreground hover:text-foreground"
+            >
+              <IconChartBar
+                className={`size-3.5 text-muted-foreground ${landingTheme.tabActiveIcon} transition-colors`}
+              />
+              <span>Charts</span>
+            </TabsTrigger>
+          </Feature>
         </TabsList>
 
         <TabsContent value="analytics" className="pt-2">

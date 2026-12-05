@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import { ButtonLink, CONTAINER } from "~/components/marketing/primitives";
 import { useUser } from "~/hooks/api/auth";
 import { cn } from "~/lib/utils";
@@ -17,12 +19,16 @@ export function CtaSection() {
           Sign up, drag in your questions and share the link.
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <ButtonLink href={user ? "/dashboard" : "/signup"} tone="yellow" arrow>
-            {user ? "Open your dashboard" : "Create your free account"}
-          </ButtonLink>
-          <ButtonLink href="/templates" tone="outline">
-            Browse templates
-          </ButtonLink>
+          <Feature name="signups" always={Boolean(user)}>
+            <ButtonLink href={user ? "/dashboard" : "/signup"} tone="yellow" arrow>
+              {user ? "Open your dashboard" : "Create your free account"}
+            </ButtonLink>
+          </Feature>
+          <Feature name="publicTemplates">
+            <ButtonLink href="/templates" tone="outline">
+              Browse templates
+            </ButtonLink>
+          </Feature>
         </div>
       </div>
     </section>

@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import { IconCheck } from "@tabler/icons-react";
 import { ButtonLink, CONTAINER, Marker } from "~/components/marketing/primitives";
 import { useUser } from "~/hooks/api/auth";
@@ -29,12 +31,16 @@ export function HeroSection() {
             and watch the answers arrive.
           </p>
           <div className="animate-rise mt-9 flex flex-wrap gap-3">
-            <ButtonLink href={user ? "/dashboard" : "/signup"} tone="yellow" arrow>
-              {user ? "Open your dashboard" : "Create a free form"}
-            </ButtonLink>
-            <ButtonLink href="/templates" tone="outline">
-              Browse templates
-            </ButtonLink>
+            <Feature name="signups" always={Boolean(user)}>
+              <ButtonLink href={user ? "/dashboard" : "/signup"} tone="yellow" arrow>
+                {user ? "Open your dashboard" : "Create a free form"}
+              </ButtonLink>
+            </Feature>
+            <Feature name="publicTemplates">
+              <ButtonLink href="/templates" tone="outline">
+                Browse templates
+              </ButtonLink>
+            </Feature>
           </div>
           <ul className="animate-rise mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-foreground/65">
             {PROMISES.map((p) => (

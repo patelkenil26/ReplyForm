@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import Link from "next/link";
 import {
   IconPencil,
@@ -81,16 +83,20 @@ export function FormsTable({
       </div>
       {onCreate && (
         <div className="flex flex-wrap justify-center gap-2">
-          <Button
-            onClick={onCreate}
-            className={`h-9 gap-1.5 px-4 text-sm ${landingTheme.primaryButton}`}
-          >
-            <IconPlus className="size-4" />
-            Create your first form
-          </Button>
-          <Button asChild variant="outline" className="h-9 rounded-full px-4 text-sm">
-            <Link href="/explore">Browse templates</Link>
-          </Button>
+          <Feature name="formCreation">
+            <Button
+              onClick={onCreate}
+              className={`h-9 gap-1.5 px-4 text-sm ${landingTheme.primaryButton}`}
+            >
+              <IconPlus className="size-4" />
+              Create your first form
+            </Button>
+          </Feature>
+          <Feature name="publicTemplates">
+            <Button asChild variant="outline" className="h-9 rounded-full px-4 text-sm">
+              <Link href="/explore">Browse templates</Link>
+            </Button>
+          </Feature>
         </div>
       )}
     </div>

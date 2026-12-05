@@ -1,5 +1,9 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
+import { useFeatures } from "~/hooks/api/features";
+
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -22,6 +26,8 @@ export function LandingNavbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const signedIn = Boolean(user) && !isLoading;
+  const isOn = useFeatures();
+  const links = LINKS.filter((l) => l.href !== "/templates" || isOn("publicTemplates"));
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-lg">
@@ -32,7 +38,7 @@ export function LandingNavbar() {
         </Link>
 
         <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
-          {LINKS.map((l) => {
+          {links.map((l) => {
             const active = pathname === l.href;
             return (
               <Link
@@ -58,13 +64,15 @@ export function LandingNavbar() {
               Sign in
             </Link>
           )}
-          <ButtonLink
-            href={signedIn ? "/dashboard" : "/signup"}
-            tone="yellow"
-            className="hidden h-10 px-5 sm:inline-flex"
-          >
-            {signedIn ? "Dashboard" : "Start free"}
-          </ButtonLink>
+          <Feature name="signups" always={signedIn}>
+            <ButtonLink
+              href={signedIn ? "/dashboard" : "/signup"}
+              tone="yellow"
+              className="hidden h-10 px-5 sm:inline-flex"
+            >
+              {signedIn ? "Dashboard" : "Start free"}
+            </ButtonLink>
+          </Feature>
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
@@ -78,7 +86,7 @@ export function LandingNavbar() {
                 <SheetTitle>Menu</SheetTitle>
               </SheetHeader>
               <nav className="flex flex-col" onClick={() => setOpen(false)}>
-                {LINKS.map((l) => (
+                {links.map((l) => (
                   <Link
                     key={l.href}
                     href={l.href}
@@ -87,13 +95,15 @@ export function LandingNavbar() {
                     {l.label}
                   </Link>
                 ))}
-                <ButtonLink
-                  href={signedIn ? "/dashboard" : "/signup"}
-                  tone="yellow"
-                  className="mt-8"
-                >
-                  {signedIn ? "Open dashboard" : "Start free"}
-                </ButtonLink>
+                <Feature name="signups" always={signedIn}>
+                  <ButtonLink
+                    href={signedIn ? "/dashboard" : "/signup"}
+                    tone="yellow"
+                    className="mt-8"
+                  >
+                    {signedIn ? "Open dashboard" : "Start free"}
+                  </ButtonLink>
+                </Feature>
                 {!signedIn && (
                   <ButtonLink href="/login" tone="outline" className="mt-3">
                     Sign in

@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -104,6 +106,15 @@ export function SiteHeader() {
       );
     }
 
+    if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+      return (
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbPage className="font-semibold text-foreground">Admin</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      );
+    }
     if (pathname === "/settings" || pathname.startsWith("/settings/")) {
       return (
         <BreadcrumbList>
@@ -143,15 +154,17 @@ export function SiteHeader() {
           <CommandSearchTrigger onClick={() => setSearchOpen(true)} />
 
           {/* Help: sends a message to the team on Discord */}
-          <button
-            type="button"
-            onClick={() => openReportIssue("BUG")}
-            aria-label="Report an issue or get help"
-            title="Report an issue or get help"
-            className="hidden size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border/70 bg-card text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground sm:inline-flex"
-          >
-            <IconLifebuoy className="size-4" />
-          </button>
+          <Feature name="issueReports">
+            <button
+              type="button"
+              onClick={() => openReportIssue("BUG")}
+              aria-label="Report an issue or get help"
+              title="Report an issue or get help"
+              className="hidden size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border/70 bg-card text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground sm:inline-flex"
+            >
+              <IconLifebuoy className="size-4" />
+            </button>
+          </Feature>
 
           {/* Dark / Light Mode Switcher */}
           <ThemeToggle className="size-8" />

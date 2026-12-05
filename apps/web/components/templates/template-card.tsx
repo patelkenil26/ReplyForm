@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import { IconEye, IconLoader2, IconClock, IconHelpCircle, IconPlus } from "@tabler/icons-react";
 import { Button } from "~/components/ui/button";
 import { Card } from "~/components/ui/card";
@@ -85,24 +87,26 @@ export function TemplateCard({ template, onPreview, onUseTemplate, isCloning }: 
           Preview
         </Button>
 
-        <Button
-          onClick={() => onUseTemplate(template.id)}
-          disabled={isCloning}
-          className={`h-9 flex-1 gap-1.5 text-sm ${landingTheme.primaryButton}`}
-          title="Copy this template into your forms"
-        >
-          {isCloning ? (
-            <>
-              <IconLoader2 className="size-4 animate-spin" />
-              Adding...
-            </>
-          ) : (
-            <>
-              <IconPlus className="size-4" />
-              Use template
-            </>
-          )}
-        </Button>
+        <Feature name="formCreation">
+          <Button
+            onClick={() => onUseTemplate(template.id)}
+            disabled={isCloning}
+            className={`h-9 flex-1 gap-1.5 text-sm ${landingTheme.primaryButton}`}
+            title="Copy this template into your forms"
+          >
+            {isCloning ? (
+              <>
+                <IconLoader2 className="size-4 animate-spin" />
+                Adding...
+              </>
+            ) : (
+              <>
+                <IconPlus className="size-4" />
+                Use template
+              </>
+            )}
+          </Button>
+        </Feature>
       </div>
     </Card>
   );

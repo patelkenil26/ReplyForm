@@ -1,3 +1,4 @@
+import { Feature } from "~/components/common/feature";
 import Link from "next/link";
 import { IconArrowLeft } from "@tabler/icons-react";
 import { ReplyFormLogo } from "~/components/brand/replyform-logo";
@@ -58,28 +59,30 @@ export function AuthShell({
         </div>
 
         <div className="auth-body animate-rise mx-auto my-auto w-full max-w-sm py-10 lg:py-6">
-          {tab && (
-            <nav
-              aria-label="Account"
-              className="mb-9 grid grid-cols-2 rounded-full bg-secondary p-1"
-            >
-              {TABS.map((t) => (
-                <Link
-                  key={t.id}
-                  href={`${t.href}${query}`}
-                  aria-current={t.id === tab ? "page" : undefined}
-                  className={cn(
-                    "rounded-full py-2.5 text-center text-sm font-semibold transition-colors",
-                    t.id === tab
-                      ? "bg-foreground text-background"
-                      : "text-foreground/65 hover:text-foreground",
-                  )}
-                >
-                  {t.label}
-                </Link>
-              ))}
-            </nav>
-          )}
+          <Feature name="signups">
+            {tab && (
+              <nav
+                aria-label="Account"
+                className="mb-9 grid grid-cols-2 rounded-full bg-secondary p-1"
+              >
+                {TABS.map((t) => (
+                  <Link
+                    key={t.id}
+                    href={`${t.href}${query}`}
+                    aria-current={t.id === tab ? "page" : undefined}
+                    className={cn(
+                      "rounded-full py-2.5 text-center text-sm font-semibold transition-colors",
+                      t.id === tab
+                        ? "bg-foreground text-background"
+                        : "text-foreground/65 hover:text-foreground",
+                    )}
+                  >
+                    {t.label}
+                  </Link>
+                ))}
+              </nav>
+            )}
+          </Feature>
           {switchPrompt && (
             <p className="mb-8 text-sm text-foreground/70">
               {switchPrompt.text}{" "}

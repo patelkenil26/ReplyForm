@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import { useState } from "react";
 import { IconCheck } from "@tabler/icons-react";
 import { ButtonLink, CONTAINER, SectionHeading } from "~/components/marketing/primitives";
@@ -98,9 +100,11 @@ export function UseCasesSection() {
                 </li>
               ))}
             </ul>
-            <ButtonLink href="/templates" arrow className="mt-9">
-              Find a template
-            </ButtonLink>
+            <Feature name="publicTemplates">
+              <ButtonLink href="/templates" arrow className="mt-9">
+                Find a template
+              </ButtonLink>
+            </Feature>
           </div>
 
           {/* A fanned stack of sample questions */}

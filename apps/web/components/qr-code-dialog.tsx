@@ -1,5 +1,9 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
+import { useFeatures } from "~/hooks/api/features";
+
 import { useEffect, useState, useRef } from "react";
 import QRCode from "qrcode";
 import {
@@ -52,6 +56,9 @@ export function QrCodeDialog({
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedImage, setCopiedImage] = useState(false);
   const printContainerRef = useRef<HTMLDivElement>(null);
+  const isOn = useFeatures();
+  const wanted = defaultTab === "qr" ? "qrCode" : "embedCode";
+  const tab = isOn(wanted) ? defaultTab : defaultTab === "qr" ? "embed" : "qr";
 
   const fileBaseName = (slug || title || "form")
     .toLowerCase()
@@ -176,167 +183,175 @@ export function QrCodeDialog({
             </div>
           </DialogHeader>
 
-          <Tabs defaultValue={defaultTab} className="w-full mt-2">
-            <TabsList className="grid w-full grid-cols-2 mb-2">
-              <TabsTrigger value="embed" className="flex items-center gap-2 text-xs">
-                <CodeIcon className="size-3.5" />
-                <span>Website Embed</span>
-              </TabsTrigger>
-              <TabsTrigger value="qr" className="flex items-center gap-2 text-xs">
-                <QrCodeIcon className="size-3.5" />
-                <span>QR Code & Flyer</span>
-              </TabsTrigger>
+          <Tabs key={tab} defaultValue={tab} className="w-full mt-2">
+            <TabsList className="flex w-full [&>*]:flex-1 mb-2">
+              <Feature name="embedCode">
+                <TabsTrigger value="embed" className="flex items-center gap-2 text-xs">
+                  <CodeIcon className="size-3.5" />
+                  <span>Website Embed</span>
+                </TabsTrigger>
+              </Feature>
+              <Feature name="qrCode">
+                <TabsTrigger value="qr" className="flex items-center gap-2 text-xs">
+                  <QrCodeIcon className="size-3.5" />
+                  <span>QR Code & Flyer</span>
+                </TabsTrigger>
+              </Feature>
             </TabsList>
 
             {/* Tab 1: Live Syncing Website Embed Code Generator */}
-            <TabsContent value="embed" className="mt-0 focus-visible:outline-hidden">
-              <EmbedCodeTab url={url} title={title} slug={slug} />
-            </TabsContent>
+            <Feature name="embedCode">
+              <TabsContent value="embed" className="mt-0 focus-visible:outline-hidden">
+                <EmbedCodeTab url={url} title={title} slug={slug} />
+              </TabsContent>
+            </Feature>
 
             {/* Tab 2: High-Resolution QR Code & Print Flyer */}
-            <TabsContent value="qr" className="mt-0 focus-visible:outline-hidden">
-              <div className="grid grid-cols-1 sm:grid-cols-5 gap-5 pt-1 text-left">
-                {/* Left: QR Code Card & Color Theme (2 cols on sm) */}
-                <div className="sm:col-span-2 flex flex-col items-center justify-center bg-muted/40 rounded-xl p-4 border border-border/60">
-                  <div className="p-3 bg-white rounded-xl shadow-xs border border-neutral-200 flex flex-col items-center">
-                    {dataUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={dataUrl}
-                        alt={`QR code for ${title}`}
-                        className="size-36 sm:size-40 object-contain rounded"
-                      />
-                    ) : (
-                      <div className="size-36 sm:size-40 flex items-center justify-center">
-                        <div className="animate-spin rounded-full h-7 w-7 border-b-2 border-primary" />
-                      </div>
-                    )}
-                    <span className="text-[10px] font-semibold tracking-wider text-neutral-500 uppercase mt-2">
-                      Scan with camera
-                    </span>
-                  </div>
-
-                  {/* Theme Color Presets */}
-                  <div className="mt-3 flex flex-col items-center gap-1.5 w-full">
-                    <span className="text-[11px] font-medium text-muted-foreground flex items-center gap-1">
-                      <PaletteIcon className="size-3" /> Color Palette
-                    </span>
-                    <div className="flex items-center gap-2">
-                      {COLOR_PRESETS.map((color) => {
-                        const isSelected = selectedColor === color.hex;
-                        return (
-                          <button
-                            key={color.hex}
-                            type="button"
-                            title={color.name}
-                            onClick={() => setSelectedColor(color.hex)}
-                            className={`size-6 rounded-full transition-all flex items-center justify-center cursor-pointer border ${
-                              isSelected
-                                ? "ring-2 ring-primary ring-offset-2 ring-offset-background scale-110 border-transparent"
-                                : "border-black/20 hover:scale-105 opacity-80 hover:opacity-100"
-                            }`}
-                            style={{ backgroundColor: color.hex }}
-                          >
-                            {isSelected && (
-                              <CheckIcon className="size-3 text-white drop-shadow-xs" />
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right: Info, URL, & Actions (3 cols on sm) */}
-                <div className="sm:col-span-3 flex flex-col justify-between gap-4 min-w-0">
-                  <div className="min-w-0">
-                    <Badge
-                      variant="outline"
-                      className="text-[10px] font-mono text-muted-foreground mb-1.5"
-                    >
-                      Shareable Link
-                    </Badge>
-                    <h3 className="text-base font-semibold leading-snug line-clamp-1">{title}</h3>
-                    <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
-                      Anyone with this QR code can instantly open and submit this form from any
-                      mobile browser.
-                    </p>
-
-                    {/* Target URL Pill */}
-                    <div className="mt-3 flex items-center gap-1.5 p-1.5 pl-2.5 rounded-lg border bg-muted/40 text-xs font-mono text-muted-foreground min-w-0">
-                      <span className="truncate flex-1 select-all min-w-0" title={url}>
-                        {url}
+            <Feature name="qrCode">
+              <TabsContent value="qr" className="mt-0 focus-visible:outline-hidden">
+                <div className="grid grid-cols-1 sm:grid-cols-5 gap-5 pt-1 text-left">
+                  {/* Left: QR Code Card & Color Theme (2 cols on sm) */}
+                  <div className="sm:col-span-2 flex flex-col items-center justify-center bg-muted/40 rounded-xl p-4 border border-border/60">
+                    <div className="p-3 bg-white rounded-xl shadow-xs border border-neutral-200 flex flex-col items-center">
+                      {dataUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={dataUrl}
+                          alt={`QR code for ${title}`}
+                          className="size-36 sm:size-40 object-contain rounded"
+                        />
+                      ) : (
+                        <div className="size-36 sm:size-40 flex items-center justify-center">
+                          <div className="animate-spin rounded-full h-7 w-7 border-b-2 border-primary" />
+                        </div>
+                      )}
+                      <span className="text-[10px] font-semibold tracking-wider text-neutral-500 uppercase mt-2">
+                        Scan with camera
                       </span>
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        className="h-7 px-2.5 text-xs shrink-0 gap-1 font-sans cursor-pointer"
-                        onClick={handleCopyLink}
-                      >
-                        {copiedLink ? (
-                          <CheckIcon className="size-3 text-emerald-500" />
-                        ) : (
-                          <CopyIcon className="size-3" />
-                        )}
-                        <span>{copiedLink ? "Copied" : "Copy"}</span>
-                      </Button>
+                    </div>
+
+                    {/* Theme Color Presets */}
+                    <div className="mt-3 flex flex-col items-center gap-1.5 w-full">
+                      <span className="text-[11px] font-medium text-muted-foreground flex items-center gap-1">
+                        <PaletteIcon className="size-3" /> Color Palette
+                      </span>
+                      <div className="flex items-center gap-2">
+                        {COLOR_PRESETS.map((color) => {
+                          const isSelected = selectedColor === color.hex;
+                          return (
+                            <button
+                              key={color.hex}
+                              type="button"
+                              title={color.name}
+                              onClick={() => setSelectedColor(color.hex)}
+                              className={`size-6 rounded-full transition-all flex items-center justify-center cursor-pointer border ${
+                                isSelected
+                                  ? "ring-2 ring-primary ring-offset-2 ring-offset-background scale-110 border-transparent"
+                                  : "border-black/20 hover:scale-105 opacity-80 hover:opacity-100"
+                              }`}
+                              style={{ backgroundColor: color.hex }}
+                            >
+                              {isSelected && (
+                                <CheckIcon className="size-3 text-white drop-shadow-xs" />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
 
-                  {/* Action Buttons Grid */}
-                  <div className="flex flex-col gap-2 pt-2 border-t">
-                    <div className="grid grid-cols-2 gap-2">
-                      <Button
+                  {/* Right: Info, URL, & Actions (3 cols on sm) */}
+                  <div className="sm:col-span-3 flex flex-col justify-between gap-4 min-w-0">
+                    <div className="min-w-0">
+                      <Badge
                         variant="outline"
-                        size="sm"
-                        onClick={handleDownloadPng}
-                        disabled={!dataUrl}
-                        className="h-8.5 gap-1.5 text-xs font-medium cursor-pointer"
+                        className="text-[10px] font-mono text-muted-foreground mb-1.5"
                       >
-                        <DownloadIcon className="size-3.5" />
-                        <span>PNG (1024px)</span>
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={handleDownloadSvg}
-                        disabled={!svgString}
-                        className="h-8.5 gap-1.5 text-xs font-medium cursor-pointer"
-                      >
-                        <FileCodeIcon className="size-3.5" />
-                        <span>Vector (SVG)</span>
-                      </Button>
+                        Shareable Link
+                      </Badge>
+                      <h3 className="text-base font-semibold leading-snug line-clamp-1">{title}</h3>
+                      <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
+                        Anyone with this QR code can instantly open and submit this form from any
+                        mobile browser.
+                      </p>
+
+                      {/* Target URL Pill */}
+                      <div className="mt-3 flex items-center gap-1.5 p-1.5 pl-2.5 rounded-lg border bg-muted/40 text-xs font-mono text-muted-foreground min-w-0">
+                        <span className="truncate flex-1 select-all min-w-0" title={url}>
+                          {url}
+                        </span>
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          className="h-7 px-2.5 text-xs shrink-0 gap-1 font-sans cursor-pointer"
+                          onClick={handleCopyLink}
+                        >
+                          {copiedLink ? (
+                            <CheckIcon className="size-3 text-emerald-500" />
+                          ) : (
+                            <CopyIcon className="size-3" />
+                          )}
+                          <span>{copiedLink ? "Copied" : "Copy"}</span>
+                        </Button>
+                      </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={handleCopyImage}
-                        disabled={!dataUrl}
-                        className="h-8.5 gap-1.5 text-xs font-medium cursor-pointer"
-                      >
-                        {copiedImage ? (
-                          <CheckIcon className="size-3.5 text-emerald-500" />
-                        ) : (
-                          <CopyIcon className="size-3.5" />
-                        )}
-                        <span>{copiedImage ? "Copied!" : "Copy Image"}</span>
-                      </Button>
-                      <Button
-                        size="sm"
-                        onClick={handlePrintFlyer}
-                        disabled={!dataUrl}
-                        className={`h-8.5 gap-1.5 text-xs font-medium shadow-xs cursor-pointer ${landingTheme.primaryButton}`}
-                      >
-                        <PrinterIcon className="size-3.5" />
-                        <span>Print Flyer</span>
-                      </Button>
+                    {/* Action Buttons Grid */}
+                    <div className="flex flex-col gap-2 pt-2 border-t">
+                      <div className="grid grid-cols-2 gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={handleDownloadPng}
+                          disabled={!dataUrl}
+                          className="h-8.5 gap-1.5 text-xs font-medium cursor-pointer"
+                        >
+                          <DownloadIcon className="size-3.5" />
+                          <span>PNG (1024px)</span>
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={handleDownloadSvg}
+                          disabled={!svgString}
+                          className="h-8.5 gap-1.5 text-xs font-medium cursor-pointer"
+                        >
+                          <FileCodeIcon className="size-3.5" />
+                          <span>Vector (SVG)</span>
+                        </Button>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={handleCopyImage}
+                          disabled={!dataUrl}
+                          className="h-8.5 gap-1.5 text-xs font-medium cursor-pointer"
+                        >
+                          {copiedImage ? (
+                            <CheckIcon className="size-3.5 text-emerald-500" />
+                          ) : (
+                            <CopyIcon className="size-3.5" />
+                          )}
+                          <span>{copiedImage ? "Copied!" : "Copy Image"}</span>
+                        </Button>
+                        <Button
+                          size="sm"
+                          onClick={handlePrintFlyer}
+                          disabled={!dataUrl}
+                          className={`h-8.5 gap-1.5 text-xs font-medium shadow-xs cursor-pointer ${landingTheme.primaryButton}`}
+                        >
+                          <PrinterIcon className="size-3.5" />
+                          <span>Print Flyer</span>
+                        </Button>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </TabsContent>
+              </TabsContent>
+            </Feature>
           </Tabs>
         </DialogContent>
       </Dialog>

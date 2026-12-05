@@ -1,3 +1,4 @@
+import { Feature } from "~/components/common/feature";
 import { AuthShell } from "~/components/auth/auth-shell";
 import { SignupForm } from "~/components/signup-form";
 import { signupMetadata, BreadcrumbJsonLd } from "~/seo";
@@ -20,9 +21,11 @@ export default async function SignupPage({
           { name: "Sign Up", path: "/signup" },
         ]}
       />
-      <AuthShell tab="signup" redirectUrl={redirectUrl}>
-        <SignupForm redirectUrl={redirectUrl} />
-      </AuthShell>
+      <Feature name="signups" redirectTo="/login">
+        <AuthShell tab="signup" redirectUrl={redirectUrl}>
+          <SignupForm redirectUrl={redirectUrl} />
+        </AuthShell>
+      </Feature>
     </>
   );
 }

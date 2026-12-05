@@ -1,5 +1,9 @@
 "use client";
 
+import { useFeatures } from "~/hooks/api/features";
+
+import { Feature } from "~/components/common/feature";
+
 import { use, useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
@@ -29,6 +33,7 @@ export default function PublicFormPage({
   params: Promise<{ form_id: string }>;
   searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
+  const isOn = useFeatures();
   const { form_id: formId } = use(params);
   const resolvedSearch = searchParams ? use(searchParams) : undefined;
   const isEmbed = resolvedSearch?.embed === "true" || resolvedSearch?.embed === "1";
@@ -239,9 +244,11 @@ export default function PublicFormPage({
             <Button asChild size="sm" variant="outline" className={landingTheme.buttonOutlineHover}>
               <Link href="/">Back to Home</Link>
             </Button>
-            <Button asChild size="sm" className={landingTheme.primaryButton}>
-              <Link href="/explore">Templates</Link>
-            </Button>
+            <Feature name="publicTemplates">
+              <Button asChild size="sm" className={landingTheme.primaryButton}>
+                <Link href="/explore">Templates</Link>
+              </Button>
+            </Feature>
           </div>
         </div>
       </div>
@@ -249,7 +256,12 @@ export default function PublicFormPage({
   }
 
   const isFormClosed =
-    !form.isOpen || !form.isPublished || form.isExpired || form.isLimitReached || form.isArchived;
+    !isOn("formResponses") ||
+    !form.isOpen ||
+    !form.isPublished ||
+    form.isExpired ||
+    form.isLimitReached ||
+    form.isArchived;
 
   if (isFormClosed) {
     return (
@@ -456,14 +468,16 @@ export default function PublicFormPage({
             >
               ReplyForm
             </Link>
-            <span aria-hidden="true">&middot;</span>
-            <button
-              type="button"
-              onClick={() => openReportIssue("BUG")}
-              className="cursor-pointer underline-offset-2 hover:underline"
-            >
-              Report a problem
-            </button>
+            <Feature name="issueReports">
+              <span aria-hidden="true">&middot;</span>
+              <button
+                type="button"
+                onClick={() => openReportIssue("BUG")}
+                className="cursor-pointer underline-offset-2 hover:underline"
+              >
+                Report a problem
+              </button>
+            </Feature>
             <ReportIssueDialog />
           </div>
         )}

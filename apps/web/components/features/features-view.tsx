@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import {
   IconAlignLeft,
   IconCalendar,
@@ -114,9 +116,11 @@ export function FeaturesView() {
         }
         lead="Everything from the first question to the final export, without a wall of settings."
       >
-        <ButtonLink href={user ? "/dashboard" : "/signup"} tone="yellow" arrow>
-          {user ? "Open your dashboard" : "Start building free"}
-        </ButtonLink>
+        <Feature name="signups" always={Boolean(user)}>
+          <ButtonLink href={user ? "/dashboard" : "/signup"} tone="yellow" arrow>
+            {user ? "Open your dashboard" : "Start building free"}
+          </ButtonLink>
+        </Feature>
       </PageHero>
 
       <section className="py-24 md:py-32">

@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import Link from "next/link";
 import {
   IconDots,
@@ -57,24 +59,33 @@ export function FormActionsDropdown({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48 bg-card border-border/80 shadow-lg">
-        <DropdownMenuItem onClick={() => onClone(formId)} className="cursor-pointer gap-2 text-xs">
-          <IconCopy className="size-3.5 text-muted-foreground" />
-          <span>Duplicate Form</span>
-        </DropdownMenuItem>
+        <Feature name="formCreation">
+          <Feature name="duplicateForm">
+            <DropdownMenuItem
+              onClick={() => onClone(formId)}
+              className="cursor-pointer gap-2 text-xs"
+            >
+              <IconCopy className="size-3.5 text-muted-foreground" />
+              <span>Duplicate Form</span>
+            </DropdownMenuItem>
+          </Feature>
+        </Feature>
 
-        <DropdownMenuItem
-          onClick={() => {
-            onOpenQr({
-              title: formTitle,
-              url: `${typeof window !== "undefined" ? window.location.origin : ""}/form/${target}`,
-              slug,
-            });
-          }}
-          className="cursor-pointer gap-2 text-xs"
-        >
-          <IconQrcode className="size-3.5 text-muted-foreground" />
-          <span>Embed &amp; QR Code</span>
-        </DropdownMenuItem>
+        <Feature name={["embedCode", "qrCode"]}>
+          <DropdownMenuItem
+            onClick={() => {
+              onOpenQr({
+                title: formTitle,
+                url: `${typeof window !== "undefined" ? window.location.origin : ""}/form/${target}`,
+                slug,
+              });
+            }}
+            className="cursor-pointer gap-2 text-xs"
+          >
+            <IconQrcode className="size-3.5 text-muted-foreground" />
+            <span>Embed &amp; QR Code</span>
+          </DropdownMenuItem>
+        </Feature>
 
         <DropdownMenuItem asChild className="cursor-pointer gap-2 text-xs">
           <Link href={`/form/${target}`} target="_blank">

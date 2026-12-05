@@ -1,5 +1,7 @@
 "use client";
 
+import { useFeatures } from "~/hooks/api/features";
+
 import Link from "next/link";
 import { ReplyFormLogo } from "~/components/brand/replyform-logo";
 
@@ -34,6 +36,10 @@ const COLUMNS = [
 ] as const;
 
 export function LandingFooter() {
+  const isOn = useFeatures();
+  const isShown = (href: string) =>
+    (href !== "/templates" || isOn("publicTemplates")) && (href !== "/signup" || isOn("signups"));
+
   return (
     <footer className="ink-section overflow-hidden">
       <div className="mx-auto max-w-6xl px-5 pt-20 sm:px-8">
@@ -53,28 +59,30 @@ export function LandingFooter() {
             <div key={col.title}>
               <h2 className="mb-4 text-sm font-semibold text-brand">{col.title}</h2>
               <ul className="space-y-3 text-sm">
-                {col.links.map((l) => {
-                  const cls = "text-white/65 transition-colors hover:text-white";
-                  return (
-                    <li key={l.label}>
-                      {"external" in l || "mail" in l ? (
-                        <a
-                          href={l.href}
-                          {...("external" in l
-                            ? { target: "_blank", rel: "noopener noreferrer" }
-                            : {})}
-                          className={cls}
-                        >
-                          {l.label}
-                        </a>
-                      ) : (
-                        <Link href={l.href} className={cls}>
-                          {l.label}
-                        </Link>
-                      )}
-                    </li>
-                  );
-                })}
+                {col.links
+                  .filter((l) => isShown(l.href))
+                  .map((l) => {
+                    const cls = "text-white/65 transition-colors hover:text-white";
+                    return (
+                      <li key={l.label}>
+                        {"external" in l || "mail" in l ? (
+                          <a
+                            href={l.href}
+                            {...("external" in l
+                              ? { target: "_blank", rel: "noopener noreferrer" }
+                              : {})}
+                            className={cls}
+                          >
+                            {l.label}
+                          </a>
+                        ) : (
+                          <Link href={l.href} className={cls}>
+                            {l.label}
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
               </ul>
             </div>
           ))}

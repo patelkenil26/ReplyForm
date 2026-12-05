@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import { useMemo } from "react";
 import Link from "next/link";
 import {
@@ -316,24 +318,26 @@ export function TemplatePreviewSheet({
               Close
             </Button>
 
-            <Button
-              size="sm"
-              onClick={() => onUseTemplate(template.id)}
-              disabled={isCloning}
-              className={`text-xs h-9 gap-1.5 font-semibold px-4 ${landingTheme.primaryButton}`}
-            >
-              {isCloning ? (
-                <>
-                  <IconLoader2 className="size-3.5 animate-spin" />
-                  <span>Cloning to Workspace...</span>
-                </>
-              ) : (
-                <>
-                  <IconCopy className="size-3.5" />
-                  <span>Use This Template</span>
-                </>
-              )}
-            </Button>
+            <Feature name="formCreation">
+              <Button
+                size="sm"
+                onClick={() => onUseTemplate(template.id)}
+                disabled={isCloning}
+                className={`text-xs h-9 gap-1.5 font-semibold px-4 ${landingTheme.primaryButton}`}
+              >
+                {isCloning ? (
+                  <>
+                    <IconLoader2 className="size-3.5 animate-spin" />
+                    <span>Cloning to Workspace...</span>
+                  </>
+                ) : (
+                  <>
+                    <IconCopy className="size-3.5" />
+                    <span>Use This Template</span>
+                  </>
+                )}
+              </Button>
+            </Feature>
           </div>
         </div>
       </SheetContent>

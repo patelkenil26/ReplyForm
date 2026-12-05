@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import {
@@ -229,38 +231,44 @@ export function DashboardRecentForms({
               Build a clean form that respondents enjoy completing. Pick a quick starter or start
               fresh from scratch.
             </p>
-            <Button
-              onClick={() => onCreateOpen()}
-              size="sm"
-              className={`mt-4 gap-2 ${landingTheme.primaryButton}`}
-            >
-              <IconPlus className="size-4" />
-              <span>Start Blank Form</span>
-            </Button>
+            <Feature name="formCreation">
+              <Button
+                onClick={() => onCreateOpen()}
+                size="sm"
+                className={`mt-4 gap-2 ${landingTheme.primaryButton}`}
+              >
+                <IconPlus className="size-4" />
+                <span>Start Blank Form</span>
+              </Button>
+            </Feature>
           </div>
 
           {/* Quick Starters Grid */}
-          <div className="border-t border-border/50 pt-5">
-            <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block mb-3 flex items-center gap-1.5">
-              <IconSparkles className="size-3 text-amber-700 dark:text-amber-400" />
-              <span>Or click a popular template to start instantly:</span>
-            </span>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {STARTER_TEMPLATES.map((tpl) => (
-                <button
-                  key={tpl.title}
-                  type="button"
-                  onClick={() => onCreateOpen(tpl.title)}
-                  className="text-left p-3 rounded-xl border border-border/50 bg-background/50 hover:bg-muted/40 hover:border-lime-500/40 transition-all group cursor-pointer"
-                >
-                  <span className="font-semibold text-xs text-foreground block group-hover:text-lime-700 dark:group-hover:text-brand transition-colors">
-                    {tpl.title}
-                  </span>
-                  <span className="text-[11px] text-muted-foreground block mt-0.5">{tpl.desc}</span>
-                </button>
-              ))}
+          <Feature name="formCreation">
+            <div className="border-t border-border/50 pt-5">
+              <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block mb-3 flex items-center gap-1.5">
+                <IconSparkles className="size-3 text-amber-700 dark:text-amber-400" />
+                <span>Or click a popular template to start instantly:</span>
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {STARTER_TEMPLATES.map((tpl) => (
+                  <button
+                    key={tpl.title}
+                    type="button"
+                    onClick={() => onCreateOpen(tpl.title)}
+                    className="text-left p-3 rounded-xl border border-border/50 bg-background/50 hover:bg-muted/40 hover:border-lime-500/40 transition-all group cursor-pointer"
+                  >
+                    <span className="font-semibold text-xs text-foreground block group-hover:text-lime-700 dark:group-hover:text-brand transition-colors">
+                      {tpl.title}
+                    </span>
+                    <span className="text-[11px] text-muted-foreground block mt-0.5">
+                      {tpl.desc}
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          </Feature>
         </Card>
       ) : filteredForms.length === 0 ? (
         <Card className="flex flex-col items-center justify-center p-8 text-center border-dashed rounded-2xl bg-card/40">

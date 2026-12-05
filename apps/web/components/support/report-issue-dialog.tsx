@@ -1,5 +1,7 @@
 "use client";
 
+import { useFeatures } from "~/hooks/api/features";
+
 import { useEffect, useState } from "react";
 import { IconBug, IconHelpCircle, IconBulb, IconCheck, IconLoader2 } from "@tabler/icons-react";
 import { toast } from "sonner";
@@ -45,6 +47,8 @@ export function ReportIssueDialog() {
   const { user } = useUser();
   const report = trpc.support.reportIssue.useMutation();
 
+  const isOn = useFeatures();
+  const enabled = isOn("issueReports");
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState<Category>("BUG");
   const [message, setMessage] = useState("");
@@ -53,6 +57,10 @@ export function ReportIssueDialog() {
 
   useEffect(() => {
     const handler = (e: Event) => {
+      if (!enabled) {
+        toast.info("Issue reports are turned off right now.");
+        return;
+      }
       const detail = (e as CustomEvent<{ category?: Category }>).detail;
       setCategory(detail?.category ?? "BUG");
       setSent(false);
@@ -60,7 +68,7 @@ export function ReportIssueDialog() {
     };
     window.addEventListener(REPORT_ISSUE_EVENT, handler);
     return () => window.removeEventListener(REPORT_ISSUE_EVENT, handler);
-  }, []);
+  }, [enabled]);
 
   const handleOpenChange = (next: boolean) => {
     setOpen(next);

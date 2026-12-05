@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import Link from "next/link";
 import { IconPlus, IconCompass, IconPencil, IconRocket, IconShare3 } from "@tabler/icons-react";
 import { Card } from "~/components/ui/card";
@@ -50,23 +52,27 @@ export function DashboardOnboarding({ onCreate }: DashboardOnboardingProps) {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
-          <Button
-            onClick={() => onCreate()}
-            className="h-11 cursor-pointer gap-1.5 rounded-full bg-[#12100b] px-6 text-sm text-white hover:bg-[#12100b]/85"
-          >
-            <IconPlus className="size-4" />
-            Create blank form
-          </Button>
-          <Button
-            asChild
-            variant="outline"
-            className="h-11 gap-1.5 rounded-full border-[#12100b]/20 bg-white px-5 text-sm text-[#12100b] hover:bg-white/80 hover:text-[#12100b] dark:bg-white dark:hover:bg-white/80"
-          >
-            <Link href="/explore">
-              <IconCompass className="size-4" />
-              Browse templates
-            </Link>
-          </Button>
+          <Feature name="formCreation">
+            <Button
+              onClick={() => onCreate()}
+              className="h-11 cursor-pointer gap-1.5 rounded-full bg-[#12100b] px-6 text-sm text-white hover:bg-[#12100b]/85"
+            >
+              <IconPlus className="size-4" />
+              Create blank form
+            </Button>
+          </Feature>
+          <Feature name="publicTemplates">
+            <Button
+              asChild
+              variant="outline"
+              className="h-11 gap-1.5 rounded-full border-[#12100b]/20 bg-white px-5 text-sm text-[#12100b] hover:bg-white/80 hover:text-[#12100b] dark:bg-white dark:hover:bg-white/80"
+            >
+              <Link href="/explore">
+                <IconCompass className="size-4" />
+                Browse templates
+              </Link>
+            </Button>
+          </Feature>
         </div>
       </div>
 
@@ -85,19 +91,21 @@ export function DashboardOnboarding({ onCreate }: DashboardOnboardingProps) {
         ))}
       </ol>
 
-      <div className="flex flex-wrap items-center gap-2 border-t border-border/60 bg-secondary/40 px-5 py-3.5 sm:px-8">
-        <span className="mr-1 text-xs font-semibold text-muted-foreground">Quick start:</span>
-        {QUICK_STARTS.map((title) => (
-          <button
-            key={title}
-            type="button"
-            onClick={() => onCreate(title)}
-            className="cursor-pointer rounded-full border border-border/70 bg-card px-3 py-1 text-xs font-medium text-foreground transition-colors hover:bg-secondary"
-          >
-            {title}
-          </button>
-        ))}
-      </div>
+      <Feature name="formCreation">
+        <div className="flex flex-wrap items-center gap-2 border-t border-border/60 bg-secondary/40 px-5 py-3.5 sm:px-8">
+          <span className="mr-1 text-xs font-semibold text-muted-foreground">Quick start:</span>
+          {QUICK_STARTS.map((title) => (
+            <button
+              key={title}
+              type="button"
+              onClick={() => onCreate(title)}
+              className="cursor-pointer rounded-full border border-border/70 bg-card px-3 py-1 text-xs font-medium text-foreground transition-colors hover:bg-secondary"
+            >
+              {title}
+            </button>
+          ))}
+        </div>
+      </Feature>
     </Card>
   );
 }

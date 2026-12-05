@@ -1,5 +1,7 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
 import { PageHeader } from "~/components/common/page-header";
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
@@ -127,19 +129,23 @@ export default function DashboardPage() {
         }
         actions={
           <>
-            <Button asChild variant="outline" className="h-11 gap-1.5 rounded-full px-5 text-sm">
-              <Link href="/explore">
-                <IconCompass className="size-4" />
-                <span>Templates</span>
-              </Link>
-            </Button>
-            <Button
-              onClick={() => handleOpenCreate()}
-              className={`h-11 gap-1.5 px-6 text-sm ${landingTheme.primaryButton}`}
-            >
-              <IconPlus className="size-4" />
-              <span>Create form</span>
-            </Button>
+            <Feature name="publicTemplates">
+              <Button asChild variant="outline" className="h-11 gap-1.5 rounded-full px-5 text-sm">
+                <Link href="/explore">
+                  <IconCompass className="size-4" />
+                  <span>Templates</span>
+                </Link>
+              </Button>
+            </Feature>
+            <Feature name="formCreation">
+              <Button
+                onClick={() => handleOpenCreate()}
+                className={`h-11 gap-1.5 px-6 text-sm ${landingTheme.primaryButton}`}
+              >
+                <IconPlus className="size-4" />
+                <span>Create form</span>
+              </Button>
+            </Feature>
           </>
         }
       />

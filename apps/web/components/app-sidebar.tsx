@@ -1,5 +1,9 @@
 "use client";
 
+import { Feature } from "~/components/common/feature";
+
+import { useFeatures, useIsAdmin } from "~/hooks/api/features";
+
 import * as React from "react";
 import Link from "next/link";
 import { ReplyFormLogo } from "~/components/brand/replyform-logo";
@@ -11,6 +15,7 @@ import {
   IconCompass,
   IconLifebuoy,
   IconPlus,
+  IconShieldLock,
 } from "@tabler/icons-react";
 
 import { NavMain, type NavMainItem } from "~/components/nav-main";
@@ -38,6 +43,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { isMobile, setOpenMobile } = useSidebar();
   const [settingsOpen, setSettingsOpen] = React.useState(false);
 
+  const isOn = useFeatures();
+  const { isAdmin } = useIsAdmin(Boolean(user));
+  const showTemplates = isOn("publicTemplates");
+
   const navMain: NavMainItem[] = React.useMemo(
     () => [
       {
@@ -57,19 +66,24 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         icon: IconInbox,
         badge: stats ? stats.totalSubmissions : null,
       },
-      {
-        title: "Templates",
-        url: "/explore",
-        icon: IconCompass,
-        badge: "40+",
-      },
+      ...(showTemplates
+        ? [
+            {
+              title: "Templates",
+              url: "/explore",
+              icon: IconCompass,
+              badge: "40+",
+            },
+          ]
+        : []),
       {
         title: "Settings",
         url: "/settings",
         icon: IconSettings,
       },
+      ...(isAdmin ? [{ title: "Admin", url: "/admin", icon: IconShieldLock }] : []),
     ],
-    [forms, stats],
+    [forms, stats, showTemplates, isAdmin],
   );
 
   const currentUser = {
@@ -108,36 +122,40 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarHeader>
 
         <SidebarContent>
-          <div className="px-2 pt-3">
-            <Link
-              href="/forms?new=1"
-              onClick={() => {
-                if (isMobile) setOpenMobile(false);
-              }}
-              className="flex h-11 items-center justify-center gap-2 rounded-full bg-brand text-sm font-semibold text-brand-ink transition hover:brightness-95"
-            >
-              <IconPlus className="size-4" />
-              New form
-            </Link>
-          </div>
+          <Feature name="formCreation">
+            <div className="px-2 pt-3">
+              <Link
+                href="/forms?new=1"
+                onClick={() => {
+                  if (isMobile) setOpenMobile(false);
+                }}
+                className="flex h-11 items-center justify-center gap-2 rounded-full bg-brand text-sm font-semibold text-brand-ink transition hover:brightness-95"
+              >
+                <IconPlus className="size-4" />
+                New form
+              </Link>
+            </div>
+          </Feature>
           <NavMain items={navMain} />
         </SidebarContent>
 
         <SidebarFooter>
           <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                tooltip="Report an issue"
-                onClick={() => {
-                  if (isMobile) setOpenMobile(false);
-                  openReportIssue("BUG");
-                }}
-                className="cursor-pointer rounded-full px-3 text-foreground/75"
-              >
-                <IconLifebuoy className="size-4 shrink-0 text-muted-foreground" />
-                <span className="text-sm font-medium">Help &amp; report an issue</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
+            {isOn("issueReports") && (
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  tooltip="Report an issue"
+                  onClick={() => {
+                    if (isMobile) setOpenMobile(false);
+                    openReportIssue("BUG");
+                  }}
+                  className="cursor-pointer rounded-full px-3 text-foreground/75"
+                >
+                  <IconLifebuoy className="size-4 shrink-0 text-muted-foreground" />
+                  <span className="text-sm font-medium">Help &amp; report an issue</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )}
           </SidebarMenu>
           <NavUser user={currentUser} onOpenSettings={() => setSettingsOpen(true)} />
         </SidebarFooter>
