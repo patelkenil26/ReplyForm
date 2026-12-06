@@ -2,17 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import {
-  IconSearch,
-  IconCompass,
-  IconX,
-  IconChartBar,
-  IconMessageDots,
-  IconCalendarEvent,
-  IconBriefcase,
-  IconBrain,
-  IconForms,
-} from "@tabler/icons-react";
+import { IconSearch, IconCompass, IconX } from "@tabler/icons-react";
 import { Skeleton } from "~/components/ui/skeleton";
 import {
   Select,
@@ -27,6 +17,7 @@ import { getSafeErrorMessage } from "~/lib/error";
 import { toast } from "sonner";
 import { cn } from "~/lib/utils";
 import { CONTAINER, Marker, PageHero } from "~/components/marketing/primitives";
+import { TEMPLATE_CATEGORIES as CATEGORY_LIST } from "~/config/template-categories";
 import { MarketingTemplateCard } from "~/components/marketing/template-card";
 import { CtaSection } from "~/components/landing/cta-section";
 import type { PublicTemplateItem } from "./template-card";
@@ -34,12 +25,7 @@ import { TemplatePreviewSheet } from "./template-preview-sheet";
 
 const TEMPLATE_CATEGORIES = [
   { id: "ALL", label: "All templates", icon: IconCompass },
-  { id: "SURVEYS", label: "Surveys & NPS", icon: IconChartBar },
-  { id: "FEEDBACK", label: "Feedback", icon: IconMessageDots },
-  { id: "EVENTS", label: "Events & RSVPs", icon: IconCalendarEvent },
-  { id: "APPLICATIONS", label: "Job applications", icon: IconBriefcase },
-  { id: "QUIZZES", label: "Quizzes", icon: IconBrain },
-  { id: "GENERAL", label: "General forms", icon: IconForms },
+  ...CATEGORY_LIST.map((c) => ({ id: c.id, label: c.label, icon: c.icon })),
 ];
 
 export function TemplatesView() {

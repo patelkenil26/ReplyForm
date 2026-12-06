@@ -1,5 +1,6 @@
 "use client";
 
+import { getTemplateCategory } from "~/config/template-categories";
 import { Feature } from "~/components/common/feature";
 
 import { useMemo } from "react";
@@ -15,11 +16,6 @@ import {
   IconCheck,
   IconSparkles,
   IconForms,
-  IconChartBar,
-  IconMessageDots,
-  IconCalendarEvent,
-  IconBriefcase,
-  IconBrain,
 } from "@tabler/icons-react";
 import {
   Sheet,
@@ -46,46 +42,8 @@ export interface TemplatePreviewSheetProps {
 }
 
 export function getCategoryMeta(category?: string | null) {
-  const cat = category?.toUpperCase() || "GENERAL";
-  switch (cat) {
-    case "SURVEYS":
-      return {
-        label: "Survey & NPS",
-        icon: IconChartBar,
-        badgeClass: "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/25",
-      };
-    case "FEEDBACK":
-      return {
-        label: "Product Feedback",
-        icon: IconMessageDots,
-        badgeClass:
-          "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25",
-      };
-    case "EVENTS":
-      return {
-        label: "Event & RSVP",
-        icon: IconCalendarEvent,
-        badgeClass: "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/25",
-      };
-    case "APPLICATIONS":
-      return {
-        label: "Job Application",
-        icon: IconBriefcase,
-        badgeClass: "bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/25",
-      };
-    case "QUIZZES":
-      return {
-        label: "Knowledge Quiz",
-        icon: IconBrain,
-        badgeClass: "bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/25",
-      };
-    default:
-      return {
-        label: "General Form",
-        icon: IconForms,
-        badgeClass: "bg-muted text-muted-foreground border-border/70",
-      };
-  }
+  const { label, icon, badgeClass } = getTemplateCategory(category);
+  return { label, icon, badgeClass };
 }
 
 export function TemplatePreviewSheet({

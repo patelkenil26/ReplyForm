@@ -10,6 +10,11 @@ export const formCategorySchema = z.enum([
   "QUIZZES",
   "EVENTS",
   "APPLICATIONS",
+  "BUSINESS",
+  "HEALTH",
+  "BOOKINGS",
+  "REAL_ESTATE",
+  "HR",
 ]);
 export type FormCategoryType = z.infer<typeof formCategorySchema>;
 

@@ -6,18 +6,7 @@ import { PageHeader } from "~/components/common/page-header";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  IconSearch,
-  IconCompass,
-  IconPlus,
-  IconX,
-  IconChartBar,
-  IconMessageDots,
-  IconCalendarEvent,
-  IconBriefcase,
-  IconBrain,
-  IconForms,
-} from "@tabler/icons-react";
+import { IconSearch, IconCompass, IconPlus, IconX } from "@tabler/icons-react";
 import { toast } from "sonner";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
@@ -37,6 +26,7 @@ import { useListForms, useListPublicForms, useUseTemplate } from "~/hooks/api/fo
 import { useUser } from "~/hooks/api/auth";
 import { getSafeErrorMessage } from "~/lib/error";
 import { landingTheme } from "~/config/landing-theme";
+import { TEMPLATE_CATEGORIES as CATEGORY_LIST } from "~/config/template-categories";
 
 interface CategoryDefinition {
   id: string;
@@ -50,44 +40,14 @@ const TEMPLATE_CATEGORIES: CategoryDefinition[] = [
     id: "ALL",
     name: "All Templates",
     icon: IconCompass,
-    description: "Browse all curated community templates",
+    description: "Browse every template",
   },
-  {
-    id: "SURVEYS",
-    name: "Surveys & NPS",
-    icon: IconChartBar,
-    description: "CSAT, NPS & community questionnaires",
-  },
-  {
-    id: "FEEDBACK",
-    name: "Feedback",
-    icon: IconMessageDots,
-    description: "User sentiment & feature requests",
-  },
-  {
-    id: "EVENTS",
-    name: "Events & RSVPs",
-    icon: IconCalendarEvent,
-    description: "Conferences, meetups & workshops",
-  },
-  {
-    id: "APPLICATIONS",
-    name: "Job Applications",
-    icon: IconBriefcase,
-    description: "Candidate screening & portfolios",
-  },
-  {
-    id: "QUIZZES",
-    name: "Quizzes",
-    icon: IconBrain,
-    description: "Technical assessments & skills tests",
-  },
-  {
-    id: "GENERAL",
-    name: "General Forms",
-    icon: IconForms,
-    description: "Contact inquiries & multi-purpose forms",
-  },
+  ...CATEGORY_LIST.map((c) => ({
+    id: c.id,
+    name: c.label,
+    icon: c.icon,
+    description: c.description,
+  })),
 ];
 
 export default function DashboardExplorePage() {

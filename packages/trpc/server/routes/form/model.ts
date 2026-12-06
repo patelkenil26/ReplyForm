@@ -9,6 +9,11 @@ export const formCategoryEnum = z.enum([
   "QUIZZES",
   "EVENTS",
   "APPLICATIONS",
+  "BUSINESS",
+  "HEALTH",
+  "BOOKINGS",
+  "REAL_ESTATE",
+  "HR",
 ]);
 
 /** Only http(s) URLs are allowed (blocks javascript:, data: etc.). Empty string means "unset". */
