@@ -9,7 +9,7 @@ RUN npm install -g pnpm@9.0.0
 WORKDIR /app
 
 # 1. Monorepo dependencies & config files
-COPY .npmrc package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
 
 # 2. Shared packages & api app source
 COPY packages ./packages

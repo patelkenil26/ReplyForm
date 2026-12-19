@@ -76,7 +76,6 @@ jobs:
             api:
               - 'apps/api/**'
               - 'packages/**'
-              - '.npmrc'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'Dockerfile.api'
