@@ -1,8 +1,8 @@
 import { useEffect, useSyncExternalStore } from "react";
-import type { RouterOutputs } from "@repo/trpc/client";
+import type { FeatureKey } from "@repo/trpc/client";
 import { trpc } from "~/trpc/client";
 
-export type FeatureKey = keyof RouterOutputs["admin"]["features"];
+export type { FeatureKey };
 
 const CACHE_KEY = "replyform:features";
 const noSubscribe = () => () => {};

@@ -76,6 +76,7 @@ jobs:
             api:
               - 'apps/api/**'
               - 'packages/**'
+              - '.npmrc'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'Dockerfile.api'
@@ -83,6 +84,7 @@ jobs:
             web:
               - 'apps/web/**'
               - 'packages/**'
+              - '.npmrc'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'Dockerfile.web'
