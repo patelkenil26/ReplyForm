@@ -4,19 +4,19 @@ import Link from "next/link";
 import { IconArrowLeft } from "@tabler/icons-react";
 import { ForgotPasswordForm as ChaiAuthForgotPasswordForm } from "@chaiauth/react";
 import { cn } from "~/lib/utils";
-import { ChaiAuthBoundary } from "~/components/auth/chaiauth-boundary";
-import { CHAIAUTH_THEME_CLASS } from "~/components/auth/chaiauth-theme";
-import { TURNSTILE_SITE_KEY } from "~/lib/chaiauth";
+import { ZenAuthBoundary } from "~/components/auth/zenauth-boundary";
+import { ZENAUTH_THEME_CLASS } from "~/components/auth/zenauth-theme";
+import { TURNSTILE_SITE_KEY } from "~/lib/zenauth";
 
 /**
- * Accounts live in ChaiAuth, but the user never sees it: the reset email goes out as ReplyForm and its
+ * Accounts live in ZenAuth, but the user never sees it: the reset email goes out as ReplyForm and its
  * link opens our own /reset-password page.
  */
 export function ForgotPasswordForm({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div className={cn("flex flex-col gap-5", className)} {...props}>
-      <ChaiAuthBoundary>
-        <div className={CHAIAUTH_THEME_CLASS}>
+      <ZenAuthBoundary>
+        <div className={ZENAUTH_THEME_CLASS}>
           <ChaiAuthForgotPasswordForm
             turnstileSiteKey={TURNSTILE_SITE_KEY}
             footer={
@@ -30,7 +30,7 @@ export function ForgotPasswordForm({ className, ...props }: React.ComponentProps
             }
           />
         </div>
-      </ChaiAuthBoundary>
+      </ZenAuthBoundary>
     </div>
   );
 }

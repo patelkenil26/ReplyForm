@@ -4,37 +4,41 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { IconArrowRight, IconBrandGoogle, IconLoader2 } from "@tabler/icons-react";
-import { SignUpForm as ChaiAuthSignUpForm, useChaiAuth } from "@chaiauth/react";
+import { SignUpForm as ChaiAuthSignUpForm } from "@chaiauth/react";
 import { toast } from "sonner";
 import { cn, safeRedirectPath } from "~/lib/utils";
 import { Button } from "~/components/ui/button";
 import { AuthErrorBanner } from "~/components/auth/auth-error-banner";
 import { useUser } from "~/hooks/api/auth";
-import { ChaiAuthBoundary } from "~/components/auth/chaiauth-boundary";
-import { CHAIAUTH_THEME_CLASS } from "~/components/auth/chaiauth-theme";
-import { fetchAuthContext, TURNSTILE_SITE_KEY } from "~/lib/chaiauth";
+import { ZenAuthBoundary } from "~/components/auth/zenauth-boundary";
+import { ZENAUTH_THEME_CLASS } from "~/components/auth/zenauth-theme";
+import {
+  formatClientAuthError,
+  getCallbackAuthError,
+  getProviderOAuthUrl,
+  TURNSTILE_SITE_KEY,
+} from "~/lib/zenauth";
 
 /**
- * Accounts live in ChaiAuth. Sign-up is either Google (one click; Google already verified the email)
- * or the embedded email form below (ChaiAuth emails a verification link; afterwards the user signs in).
+ * Accounts live in ZenAuth. Sign-up is either Google (one click; Google already verified the email)
+ * or the embedded email form below (ZenAuth emails a verification link; afterwards the user signs in).
  */
-type Props = React.ComponentProps<"div"> & { redirectUrl?: string };
+type Props = React.ComponentProps<"div"> & { redirectUrl?: string; oauthError?: string };
 
 export function SignupForm(props: Props) {
   return (
-    <ChaiAuthBoundary>
+    <ZenAuthBoundary>
       <SignupFormInner {...props} />
-    </ChaiAuthBoundary>
+    </ZenAuthBoundary>
   );
 }
 
-function SignupFormInner({ className, redirectUrl = "/dashboard", ...props }: Props) {
-  const { signInWithProvider } = useChaiAuth();
+function SignupFormInner({ className, redirectUrl = "/dashboard", oauthError, ...props }: Props) {
   const { user, isLoading: isUserLoading } = useUser();
   const router = useRouter();
 
   const [errorBanner, setErrorBanner] = useState<{ title: string; description: string } | null>(
-    null,
+    () => getCallbackAuthError(oauthError),
   );
   const [googleLoading, setGoogleLoading] = useState(false);
 
@@ -44,16 +48,16 @@ function SignupFormInner({ className, redirectUrl = "/dashboard", ...props }: Pr
     }
   }, [user, isUserLoading, router, redirectUrl]);
 
-  const onGoogle = async () => {
+  const onGoogle = () => {
     setErrorBanner(null);
     setGoogleLoading(true);
     try {
-      const context = await fetchAuthContext(safeRedirectPath(redirectUrl));
-      await signInWithProvider("google", { context });
+      window.location.assign(
+        getProviderOAuthUrl("google", safeRedirectPath(redirectUrl), "signup"),
+      );
     } catch (err: unknown) {
       setGoogleLoading(false);
-      const description =
-        err instanceof Error ? err.message : "Something went wrong. Please try again.";
+      const description = formatClientAuthError(err);
       setErrorBanner({ title: "Google sign-up failed", description });
       toast.error("Google sign-up failed", { description });
     }
@@ -103,8 +107,8 @@ function SignupFormInner({ className, redirectUrl = "/dashboard", ...props }: Pr
           <span className="h-px flex-1 bg-border" />
         </div>
 
-        {/* Email + password: embedded ChaiAuth sign-up, themed with ReplyForm's colours */}
-        <div className={CHAIAUTH_THEME_CLASS}>
+        {/* Email + password: embedded ZenAuth sign-up, themed with ReplyForm's colours */}
+        <div className={ZENAUTH_THEME_CLASS}>
           <ChaiAuthSignUpForm
             title={null}
             turnstileSiteKey={TURNSTILE_SITE_KEY}

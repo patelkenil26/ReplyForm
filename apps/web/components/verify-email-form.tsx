@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { VerifyEmail } from "@chaiauth/react";
 import { cn } from "~/lib/utils";
-import { ChaiAuthBoundary } from "~/components/auth/chaiauth-boundary";
-import { CHAIAUTH_THEME_CLASS } from "~/components/auth/chaiauth-theme";
+import { ZenAuthBoundary } from "~/components/auth/zenauth-boundary";
+import { ZENAUTH_THEME_CLASS } from "~/components/auth/zenauth-theme";
 
 /** Opens from the link in the verification email (`/verify-email?token=…`). */
 export function VerifyEmailForm({
@@ -23,11 +23,11 @@ export function VerifyEmailForm({
 
   return (
     <div className={cn("flex flex-col gap-5", className)} {...props}>
-      <ChaiAuthBoundary>
-        <div className={CHAIAUTH_THEME_CLASS}>
+      <ZenAuthBoundary>
+        <div className={ZENAUTH_THEME_CLASS}>
           <VerifyEmail token={token} footer={signIn} successFooter={signIn} />
         </div>
-      </ChaiAuthBoundary>
+      </ZenAuthBoundary>
     </div>
   );
 }

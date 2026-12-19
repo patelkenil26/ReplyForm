@@ -10,8 +10,8 @@ import {
 import { usersTable } from "./user";
 
 /**
- * Where and how each user signed in, as reported by ChaiAuth (the `login_context` claim of the ID token).
- * ChaiAuth derives it from the sign-in request itself, so ReplyForm does not collect any of it.
+ * Where and how each user signed in, as reported by ZenAuth (the `login_context` claim of the ID token).
+ * ZenAuth derives it from the sign-in request itself, so ReplyForm does not collect any of it.
  */
 export const loginEventsTable = pgTable(
   "login_events",
@@ -20,7 +20,7 @@ export const loginEventsTable = pgTable(
     userId: uuid("user_id")
       .notNull()
       .references(() => usersTable.id, { onDelete: "cascade" }),
-    /** ChaiAuth's id for this sign-in. Unique, so replaying the same callback cannot add a duplicate. */
+    /** ZenAuth's id for this sign-in. Unique, so replaying the same callback cannot add a duplicate. */
     chaiauthEventId: varchar("chaiauth_event_id", { length: 64 }).notNull().unique(),
     /** password | email_code | mfa | google | github ... */
     method: varchar("method", { length: 30 }).notNull(),
@@ -41,7 +41,7 @@ export const loginEventsTable = pgTable(
     longitude: doublePrecision("longitude"),
 
     isNewDevice: boolean("is_new_device").default(false).notNull(),
-    /** When ChaiAuth says the sign-in happened. */
+    /** When ZenAuth says the sign-in happened. */
     signedInAt: timestamp("signed_in_at").notNull(),
     createdAt: timestamp("created_at").defaultNow().notNull(),
   },

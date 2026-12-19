@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { ResetPasswordForm as ChaiAuthResetPasswordForm } from "@chaiauth/react";
 import { cn } from "~/lib/utils";
-import { ChaiAuthBoundary } from "~/components/auth/chaiauth-boundary";
-import { CHAIAUTH_THEME_CLASS } from "~/components/auth/chaiauth-theme";
+import { ZenAuthBoundary } from "~/components/auth/zenauth-boundary";
+import { ZENAUTH_THEME_CLASS } from "~/components/auth/zenauth-theme";
 
 const signInLink = (
   <Link
@@ -23,15 +23,15 @@ export function ResetPasswordForm({
 }: React.ComponentProps<"div"> & { initialToken?: string }) {
   return (
     <div className={cn("flex flex-col gap-5", className)} {...props}>
-      <ChaiAuthBoundary>
-        <div className={CHAIAUTH_THEME_CLASS}>
+      <ZenAuthBoundary>
+        <div className={ZENAUTH_THEME_CLASS}>
           <ChaiAuthResetPasswordForm
             token={initialToken}
             footer={signInLink}
             successFooter={signInLink}
           />
         </div>
-      </ChaiAuthBoundary>
+      </ZenAuthBoundary>
     </div>
   );
 }

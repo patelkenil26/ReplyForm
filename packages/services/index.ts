@@ -4,4 +4,4 @@ export { default as FormService } from "./forms";
 export { default as FormFieldService } from "./form-field";
 export { default as FormSubmissionService } from "./form-submission";
 export { default as SupportService } from "./support";
-export type { ChaiAuthLoginContext } from "./user";
+export type { ZenAuthLoginContext, ZenAuthLoginContext as ChaiAuthLoginContext } from "./user";

@@ -10,7 +10,7 @@ import { apiReference } from "@scalar/express-api-reference";
 import { serverRouter, createContext } from "@repo/trpc/server";
 
 import { env } from "./env";
-import { chaiAuthRouter } from "./chaiauth";
+import { zenAuthRouter } from "./zenauth";
 import { submitFormRateLimit, supportRateLimit } from "./rate-limit";
 import { notifyServerError } from "@repo/services/clients/discord";
 import { isAppError } from "@repo/services/errors";
@@ -99,7 +99,9 @@ app.use(submitFormRateLimit);
 // Anti-abuse: limit issue reports per IP so nobody can flood your Discord
 app.use(supportRateLimit);
 
-app.use("/auth/chaiauth", chaiAuthRouter);
+app.use("/auth/zenauth", zenAuthRouter);
+// Legacy mount kept so already-registered /auth/chaiauth/callback URIs keep working seamlessly.
+app.use("/auth/chaiauth", zenAuthRouter);
 
 app.get("/", (req, res) => {
   return res.json({ message: " is up and running..." });

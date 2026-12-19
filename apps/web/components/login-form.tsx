@@ -10,18 +10,15 @@ import { cn, safeRedirectPath } from "~/lib/utils";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { AuthErrorBanner } from "~/components/auth/auth-error-banner";
-import { ChaiAuthBoundary } from "~/components/auth/chaiauth-boundary";
+import { ZenAuthBoundary } from "~/components/auth/zenauth-boundary";
 import { PasswordInput } from "~/components/auth/password-input";
 import { useUser } from "~/hooks/api/auth";
-import { fetchAuthContext } from "~/lib/chaiauth";
-
-const CHAIAUTH_ERRORS: Record<string, string> = {
-  chaiauth_not_configured: "ChaiAuth login is not configured on the server yet.",
-  chaiauth_denied: "ChaiAuth sign-in was cancelled or denied.",
-  chaiauth_expired: "Your sign-in attempt expired. Please try again.",
-  chaiauth_no_email: "ChaiAuth did not share an email address with us.",
-  signups_closed: "New sign-ups are closed right now. Only existing accounts can sign in.",
-};
+import {
+  fetchAuthContext,
+  formatClientAuthError,
+  getCallbackAuthError,
+  getProviderOAuthUrl,
+} from "~/lib/zenauth";
 
 type Step = "credentials" | "code" | "mfa";
 
@@ -36,17 +33,16 @@ type Props = React.ComponentProps<"div"> & { redirectUrl?: string; oauthError?: 
 
 export function LoginForm(props: Props) {
   return (
-    <ChaiAuthBoundary>
+    <ZenAuthBoundary>
       <LoginFormInner {...props} />
-    </ChaiAuthBoundary>
+    </ZenAuthBoundary>
   );
 }
 
 function LoginFormInner({ className, redirectUrl = "/dashboard", oauthError, ...props }: Props) {
   const { user, isLoading: isUserLoading } = useUser();
   const router = useRouter();
-  const { signInWithPassword, signInWithEmailCode, sendEmailCode, verifyMfa, signInWithProvider } =
-    useChaiAuth();
+  const { signInWithPassword, signInWithEmailCode, sendEmailCode, verifyMfa } = useChaiAuth();
 
   const target = safeRedirectPath(redirectUrl);
 
@@ -60,14 +56,7 @@ function LoginFormInner({ className, redirectUrl = "/dashboard", oauthError, ...
   const [pending, setPending] = useState<"submit" | "google" | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [errorBanner, setErrorBanner] = useState<{ title: string; description: string } | null>(
-    oauthError
-      ? {
-          title: "ChaiAuth sign-in failed",
-          description:
-            CHAIAUTH_ERRORS[oauthError] ??
-            "We could not sign you in with ChaiAuth. Please try again.",
-        }
-      : null,
+    () => getCallbackAuthError(oauthError),
   );
 
   useEffect(() => {
@@ -77,8 +66,7 @@ function LoginFormInner({ className, redirectUrl = "/dashboard", oauthError, ...
   const busy = pending !== null;
 
   const fail = (err: unknown, title: string) => {
-    const description =
-      err instanceof Error ? err.message : "Something went wrong. Please try again.";
+    const description = formatClientAuthError(err);
     setErrorBanner({ title, description });
     toast.error(title, { description });
     setPending(null);
@@ -96,7 +84,7 @@ function LoginFormInner({ className, redirectUrl = "/dashboard", oauthError, ...
   };
 
   /** A fresh authorization context per attempt: our API keeps the PKCE verifier and client secret. */
-  const getContext = () => fetchAuthContext(target);
+  const getContext = (method?: "password" | "email_code") => fetchAuthContext(target, method);
 
   const handleResult = (result: SignInResult) => {
     if (result.status === "mfa_required") {
@@ -112,7 +100,7 @@ function LoginFormInner({ className, redirectUrl = "/dashboard", oauthError, ...
     e.preventDefault();
     if (busy) return;
     void run("submit", "Sign-in failed", async () => {
-      const context = await getContext();
+      const context = await getContext("password");
       handleResult(
         await signInWithPassword({ email: email.trim().toLowerCase(), password }, { context }),
       );
@@ -135,7 +123,7 @@ function LoginFormInner({ className, redirectUrl = "/dashboard", oauthError, ...
     e.preventDefault();
     if (busy) return;
     void run("submit", "Sign-in failed", async () => {
-      const context = await getContext();
+      const context = await getContext("email_code");
       handleResult(
         await signInWithEmailCode({ email: email.trim().toLowerCase(), code }, { context }),
       );
@@ -154,8 +142,7 @@ function LoginFormInner({ className, redirectUrl = "/dashboard", oauthError, ...
 
   const onGoogle = () =>
     void run("google", "Google sign-in failed", async () => {
-      const context = await getContext();
-      await signInWithProvider("google", { context });
+      window.location.assign(getProviderOAuthUrl("google", target, "login"));
     });
 
   const backToStart = () => {

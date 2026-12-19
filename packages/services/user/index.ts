@@ -28,8 +28,8 @@ import {
   AppError,
 } from "../errors";
 
-/** The `login_context` claim ChaiAuth puts in the ID token (device, IP and approximate location of a sign-in). */
-export interface ChaiAuthLoginContext {
+/** The `login_context` claim ZenAuth puts in the ID token (device, IP and approximate location of a sign-in). */
+export interface ZenAuthLoginContext {
   event_id?: unknown;
   method?: unknown;
   at?: unknown;
@@ -47,7 +47,7 @@ export interface ChaiAuthLoginContext {
   };
 }
 
-/** Claims are signed by ChaiAuth, but stay defensive: keep only well-formed values, cut to the column size. */
+/** Claims are signed by ZenAuth, but stay defensive: keep only well-formed values, cut to the column size. */
 const text = (value: unknown, max: number): string | null =>
   typeof value === "string" && value ? value.slice(0, max) : null;
 const num = (value: unknown): number | null =>
@@ -55,12 +55,34 @@ const num = (value: unknown): number | null =>
 
 const featureService = new FeatureService();
 
-function formatAuthMethod(base: string, loginContext?: ChaiAuthLoginContext): string {
-  const providerMethod = text(loginContext?.method, 30);
-  return providerMethod ? `${base} (${providerMethod})` : base;
+const AUTH_METHOD_LABELS: Record<string, string> = {
+  google: "Google",
+  github: "GitHub",
+  password: "Email & Password",
+  email_password: "Email & Password",
+  email_code: "Email Code",
+  otp: "Email Code",
+  mfa: "Two-Factor Auth",
+};
+
+function formatAuthMethod(fallbackMethod: string, loginContext?: ZenAuthLoginContext): string {
+  const rawMethod = text(loginContext?.method, 30);
+  if (rawMethod) {
+    const normalized = rawMethod.toLowerCase();
+    return (
+      AUTH_METHOD_LABELS[normalized] ??
+      rawMethod
+        .split(/[_\s-]+/)
+        .filter(Boolean)
+        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+        .join(" ")
+    );
+  }
+  const fallbackKey = fallbackMethod.trim().toLowerCase();
+  return AUTH_METHOD_LABELS[fallbackKey] ?? fallbackMethod;
 }
 
-function formatLocation(loginContext?: ChaiAuthLoginContext): string {
+function formatLocation(loginContext?: ZenAuthLoginContext): string {
   const loc = loginContext?.location;
   if (!loc) return "";
   return [text(loc.city, 100), text(loc.region, 100), text(loc.country, 2)]
@@ -68,7 +90,7 @@ function formatLocation(loginContext?: ChaiAuthLoginContext): string {
     .join(", ");
 }
 
-function formatDevice(loginContext?: ChaiAuthLoginContext): string {
+function formatDevice(loginContext?: ZenAuthLoginContext): string {
   const dev = loginContext?.device;
   if (!dev) return "";
   const browser = text(dev.browser, 100);
@@ -83,7 +105,7 @@ function notifyUserAuth(params: {
   email: string;
   fullName: string;
   method: string;
-  loginContext?: ChaiAuthLoginContext;
+  loginContext?: ZenAuthLoginContext;
 }): void {
   const eventId = text(params.loginContext?.event_id, 64);
   const location = formatLocation(params.loginContext);
@@ -245,7 +267,7 @@ class UserService {
   }
 
   /**
-   * Sign in (or auto-register) a user authenticated by an external identity provider (ChaiAuth).
+   * Sign in (or auto-register) a user authenticated by an external identity provider (ZenAuth).
    * The provider must have verified the email; otherwise we refuse, because accounts are
    * matched by email and an unverified address would allow account takeover.
    */
@@ -255,12 +277,15 @@ class UserService {
       fullName?: string | null;
       emailVerified: boolean;
     },
-    loginContext?: ChaiAuthLoginContext,
+    loginContext?: ZenAuthLoginContext,
+    fallbackMethod = "Email / OAuth",
   ) {
     const email = profile.email.trim().toLowerCase();
     if (!email) throw new BadRequestError("Identity provider did not return an email address");
     if (!profile.emailVerified)
-      throw new UnauthorizedError("Your email address is not verified with ChaiAuth");
+      throw new UnauthorizedError(
+        "Your email address is not verified yet. Please verify your email and try again.",
+      );
 
     const existingUser = await this.getUserByEmail(email);
     if (existingUser) {
@@ -269,7 +294,7 @@ class UserService {
         action: "login",
         email: existingUser.email,
         fullName: existingUser.fullName,
-        method: "ChaiAuth",
+        method: fallbackMethod,
         loginContext,
       });
       return { id: existingUser.id, token, isNewUser: false };
@@ -301,17 +326,17 @@ class UserService {
       action: "register",
       email,
       fullName,
-      method: "ChaiAuth",
+      method: fallbackMethod,
       loginContext,
     });
     return { id: userId, token, isNewUser: true };
   }
 
   /**
-   * Stores the sign-in details ChaiAuth reported. Never throws: losing a history row must not block a
-   * login. Replaying the same callback is harmless (the ChaiAuth event id is unique).
+   * Stores the sign-in details ZenAuth reported. Never throws: losing a history row must not block a
+   * login. Replaying the same callback is harmless (the ZenAuth event id is unique).
    */
-  public async recordLoginEvent(userId: string, context: ChaiAuthLoginContext | undefined) {
+  public async recordLoginEvent(userId: string, context: ZenAuthLoginContext | undefined) {
     const eventId = text(context?.event_id, 64);
     if (!context || !eventId) return;
 

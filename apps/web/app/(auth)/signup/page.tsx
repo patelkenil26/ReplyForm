@@ -8,7 +8,7 @@ export const metadata = signupMetadata;
 export default async function SignupPage({
   searchParams,
 }: {
-  searchParams: Promise<{ redirect?: string }>;
+  searchParams: Promise<{ redirect?: string; error?: string }>;
 }) {
   const params = await searchParams;
   const redirectUrl = params?.redirect || "/dashboard";
@@ -23,7 +23,7 @@ export default async function SignupPage({
       />
       <Feature name="signups" redirectTo="/login">
         <AuthShell tab="signup" redirectUrl={redirectUrl}>
-          <SignupForm redirectUrl={redirectUrl} />
+          <SignupForm redirectUrl={redirectUrl} oauthError={params?.error} />
         </AuthShell>
       </Feature>
     </>

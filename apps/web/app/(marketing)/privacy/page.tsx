@@ -39,7 +39,7 @@ export default function PrivacyPage() {
               <>
                 <p>
                   <strong>For Creators:</strong> When you sign up, we collect your name and email
-                  address. Sign-in is handled by ChaiAuth, our identity provider, which also records
+                  address. Sign-in is handled by ZenAuth, our identity provider, which also records
                   basic sign-in details such as device, browser and approximate location to keep
                   accounts safe. We also collect metadata about forms you create, publish, or
                   archive.
