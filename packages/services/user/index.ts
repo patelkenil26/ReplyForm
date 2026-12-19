@@ -18,6 +18,7 @@ import { usersTable } from "@repo/database/models/user";
 import { loginEventsTable } from "@repo/database/models/login-event";
 import { env } from "../env";
 import * as JWT from "jsonwebtoken";
+import { sendDiscordAlert } from "../clients/discord";
 import {
   BadRequestError,
   UnauthorizedError,
@@ -53,6 +54,54 @@ const num = (value: unknown): number | null =>
   typeof value === "number" && Number.isFinite(value) ? value : null;
 
 const featureService = new FeatureService();
+
+function formatAuthMethod(base: string, loginContext?: ChaiAuthLoginContext): string {
+  const providerMethod = text(loginContext?.method, 30);
+  return providerMethod ? `${base} (${providerMethod})` : base;
+}
+
+function formatLocation(loginContext?: ChaiAuthLoginContext): string {
+  const loc = loginContext?.location;
+  if (!loc) return "";
+  return [text(loc.city, 100), text(loc.region, 100), text(loc.country, 2)]
+    .filter((part): part is string => Boolean(part))
+    .join(", ");
+}
+
+function formatDevice(loginContext?: ChaiAuthLoginContext): string {
+  const dev = loginContext?.device;
+  if (!dev) return "";
+  const browser = text(dev.browser, 100);
+  const os = text(dev.os, 100);
+  if (browser && os) return `${browser} on ${os}`;
+  return browser ?? os ?? text(dev.type, 20) ?? "";
+}
+
+/** Best-effort Discord notification when a user registers or logs in; never blocks auth. */
+function notifyUserAuth(params: {
+  action: "login" | "register";
+  email: string;
+  fullName: string;
+  method: string;
+  loginContext?: ChaiAuthLoginContext;
+}): void {
+  const eventId = text(params.loginContext?.event_id, 64);
+  const location = formatLocation(params.loginContext);
+  const device = formatDevice(params.loginContext);
+
+  void sendDiscordAlert({
+    title: params.action === "register" ? "New user registered" : "User logged in",
+    level: "info",
+    fields: [
+      { name: "Name", value: params.fullName, inline: true },
+      { name: "Email", value: params.email, inline: true },
+      { name: "Method", value: formatAuthMethod(params.method, params.loginContext), inline: true },
+      ...(location ? [{ name: "Location", value: location, inline: true }] : []),
+      ...(device ? [{ name: "Device", value: device, inline: true }] : []),
+    ],
+    dedupeKey: eventId ? `auth:${params.action}:${eventId}` : undefined,
+  });
+}
 
 class UserService {
   private async getUserByEmail(email: string) {
@@ -152,6 +201,13 @@ class UserService {
     const userId = userInsertResult[0].id;
     const { token } = await this.generateUserToken({ id: userId });
 
+    notifyUserAuth({
+      action: "register",
+      email,
+      fullName,
+      method: "Email & Password",
+    });
+
     return {
       id: userId,
       token,
@@ -175,6 +231,13 @@ class UserService {
 
     const { token } = await this.generateUserToken({ id: existingUser.id });
 
+    notifyUserAuth({
+      action: "login",
+      email: existingUser.email,
+      fullName: existingUser.fullName,
+      method: "Email & Password",
+    });
+
     return {
       id: existingUser.id,
       token,
@@ -186,11 +249,14 @@ class UserService {
    * The provider must have verified the email; otherwise we refuse, because accounts are
    * matched by email and an unverified address would allow account takeover.
    */
-  public async signInWithExternalIdentity(profile: {
-    email: string;
-    fullName?: string | null;
-    emailVerified: boolean;
-  }) {
+  public async signInWithExternalIdentity(
+    profile: {
+      email: string;
+      fullName?: string | null;
+      emailVerified: boolean;
+    },
+    loginContext?: ChaiAuthLoginContext,
+  ) {
     const email = profile.email.trim().toLowerCase();
     if (!email) throw new BadRequestError("Identity provider did not return an email address");
     if (!profile.emailVerified)
@@ -199,6 +265,13 @@ class UserService {
     const existingUser = await this.getUserByEmail(email);
     if (existingUser) {
       const { token } = await this.generateUserToken({ id: existingUser.id });
+      notifyUserAuth({
+        action: "login",
+        email: existingUser.email,
+        fullName: existingUser.fullName,
+        method: "ChaiAuth",
+        loginContext,
+      });
       return { id: existingUser.id, token, isNewUser: false };
     }
 
@@ -224,6 +297,13 @@ class UserService {
       throw new AppError("Something went wrong while creating a user", "INTERNAL_SERVER_ERROR");
 
     const { token } = await this.generateUserToken({ id: userId });
+    notifyUserAuth({
+      action: "register",
+      email,
+      fullName,
+      method: "ChaiAuth",
+      loginContext,
+    });
     return { id: userId, token, isNewUser: true };
   }
 

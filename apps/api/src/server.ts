@@ -133,13 +133,88 @@ app.use(
   }),
 );
 
+const BODY_PARSER_ERROR_TYPES = new Set([
+  "entity.parse.failed",
+  "entity.too.large",
+  "encoding.unsupported",
+  "charset.unsupported",
+  "request.aborted",
+  "request.size.invalid",
+  "stream.not.readable",
+]);
+
+function getBodyParserClientError(err: unknown): {
+  status: number;
+  message: string;
+  code: string;
+} | null {
+  if (!(err instanceof Error)) return null;
+
+  const { status, statusCode, type } = err as Error & {
+    status?: number;
+    statusCode?: number;
+    type?: string;
+  };
+  const httpStatus = statusCode ?? status;
+
+  if (
+    typeof httpStatus !== "number" ||
+    httpStatus < 400 ||
+    httpStatus >= 500 ||
+    (typeof type !== "string" && !(err instanceof SyntaxError))
+  ) {
+    return null;
+  }
+
+  if (type && !BODY_PARSER_ERROR_TYPES.has(type) && !(err instanceof SyntaxError)) {
+    return null;
+  }
+
+  if (httpStatus === 413 || type === "entity.too.large") {
+    return {
+      status: 413,
+      message: "Request payload is too large.",
+      code: "PAYLOAD_TOO_LARGE",
+    };
+  }
+
+  if (err instanceof SyntaxError || type === "entity.parse.failed") {
+    return {
+      status: 400,
+      message: "Invalid JSON payload.",
+      code: "BAD_REQUEST",
+    };
+  }
+
+  return {
+    status: httpStatus,
+    message: "Invalid request body.",
+    code: "BAD_REQUEST",
+  };
+}
+
 // Global Express Error Handler (Never leak stack traces, internal paths, or SQL to clients)
 app.use((err: unknown, req: express.Request, res: express.Response, next: express.NextFunction) => {
-  logger.error("Unhandled server exception:", err);
-  notifyServerError({ where: `${req.method} ${req.path}`, error: err });
   if (res.headersSent) {
     return next(err);
   }
+
+  const clientBodyError = getBodyParserClientError(err);
+  if (clientBodyError) {
+    logger.warn(`Rejected malformed request body on ${req.method} ${req.path}:`, {
+      status: clientBodyError.status,
+      code: clientBodyError.code,
+    });
+    return res.status(clientBodyError.status).json({
+      error: {
+        message: clientBodyError.message,
+        code: clientBodyError.code,
+      },
+    });
+  }
+
+  logger.error("Unhandled server exception:", err);
+  notifyServerError({ where: `${req.method} ${req.path}`, error: err });
   return res.status(500).json({
     error: {
       message: "An unexpected server error occurred. Please try again later.",

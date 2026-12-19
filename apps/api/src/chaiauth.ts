@@ -196,15 +196,16 @@ chaiAuthRouter.get("/callback", async (req: Request, res: Response) => {
     if (!email) return failToLogin(res, "chaiauth_no_email");
 
     // 5. Map to a local user and issue the normal session cookie
-    const { id: userId, token } = await userService.signInWithExternalIdentity({
-      email,
-      fullName: name,
-      emailVerified: emailVerified === true,
-    });
-    await userService.recordLoginEvent(
-      userId,
-      claims.login_context as ChaiAuthLoginContext | undefined,
+    const loginContext = claims.login_context as ChaiAuthLoginContext | undefined;
+    const { id: userId, token } = await userService.signInWithExternalIdentity(
+      {
+        email,
+        fullName: name,
+        emailVerified: emailVerified === true,
+      },
+      loginContext,
     );
+    await userService.recordLoginEvent(userId, loginContext);
 
     res.clearCookie(FLOW_COOKIE, { path: "/" });
     res.cookie(AUTH_COOKIE, token, {
